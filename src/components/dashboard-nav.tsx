@@ -2,6 +2,7 @@ import {
   Building2,
   FileSpreadsheet,
   Folder,
+  Handshake,
   Landmark,
   LayoutDashboard,
   MapPinned,
@@ -19,7 +20,7 @@ import {
 export type NavKey =
   | "overview" | "transactions" | "registrations" | "upgrades" | "imports" | "reports" | "targets"
   | "districts" | "branches" | "agents"
-  | "fsps" | "service-types" | "commission-rules"
+  | "fsps" | "service-types" | "commission-rules" | "crm"
   | "commission-rates" // legacy page, kept so existing `active` props still type-check
   | "users" | "roles";
 
@@ -84,6 +85,10 @@ export const navSections: NavSection[] = [
       { label: "Users", href: "/users", key: "users", icon: UserCog },
       // { label: "Roles & permissions", href: "/roles", key: "roles", icon: ShieldCheck },
     ],
+  },
+    {
+    title: "Partnerships",
+    items: [{ label: "Partnerships", href: "/crm", key: "crm", icon: Handshake }],
   },
 ];
 

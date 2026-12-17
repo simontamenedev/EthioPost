@@ -1,6 +1,13 @@
 from app.crud.base import CRUDBase
 from app.models import Agent, AuditLog, Branch, District,CommissionRate, User,FinancialServiceProvider,ServiceType,CommissionRule,ServiceTypeTargetPeriod
 from app.models import ImportBatch, ServiceTypeTarget
+from app.models import CrmAction, CrmContact, CrmOrganization, CrmStageHistory, CrmUseCase
+
+organization_crud = CRUDBase(CrmOrganization)
+use_case_crud = CRUDBase(CrmUseCase)
+contact_crud = CRUDBase(CrmContact)
+action_crud = CRUDBase(CrmAction)
+stage_history_crud = CRUDBase(CrmStageHistory, audited=False)  # history is itself the trail
 
 commission_rate_crud = CRUDBase(CommissionRate)
 import_batch_crud = CRUDBase(ImportBatch)
@@ -27,4 +34,10 @@ __all__ = [
     "service_type_crud",
     "commission_rule_crud",
     "service_type_target_crud",
+
+     "organization_crud",
+        "use_case_crud",
+        "contact_crud",
+        "action_crud",
+        "stage_history_crud",
 ]
