@@ -72,11 +72,11 @@ const columns = useMemo<Column<CrmOrganization>[]>(
         </div>
       ),
     },
-    { key: "type", header: "Type", className: LONG, cell: (o) => (o.org_type ? stageLabel(o.org_type) : "—") },
-    { key: "owner", header: "Owner", className: `${LONG} min-w-[9rem]`, cell: (o) => o.owner?.full_name ?? "—" },
-    { key: "stage", header: "Stage", className: `${LONG} min-w-[11rem]`, cell: (o) => stageLabel(o.stage) },
+    { key: "type", header: "Type", className: "whitespace-nowrap", cell: (o) => (o.org_type ? stageLabel(o.org_type) : "—") },
+    { key: "owner", header: "Owner", className: "whitespace-nowrap min-w-[9rem]", cell: (o) => o.owner?.full_name ?? "—" },
+    { key: "stage", header: "Stage", className: "whitespace-nowrap min-w-[11rem]", cell: (o) => stageLabel(o.stage) },
     {
-      key: "tier", header: "Tier", className: LONG,
+      key: "tier", header: "Tier", className: "whitespace-nowrap",
       cell: (o) =>
         o.tier ? (
           <span className="inline-flex items-center gap-1.5 font-medium">
@@ -85,15 +85,31 @@ const columns = useMemo<Column<CrmOrganization>[]>(
           </span>
         ) : "—",
     },
-    { key: "score", header: "Score", className: LONG, cell: (o) => dash(o.weighted_score) },
-    { key: "value", header: "Annual value (ETB)", className: LONG, cell: (o) => money(o.annual_value_etb) },
+    { key: "score", header: "Weighted score", className: "whitespace-nowrap", cell: (o) => dash(o.weighted_score) },
+    { key: "value", header: "Annual value (ETB)", className: "whitespace-nowrap", cell: (o) => money(o.annual_value_etb) },
     {
-      key: "next_action", header: "Next action", className: "min-w-[18rem]",
-      cell: (o) => (o.next_action ? <span className="block max-w-[24rem] truncate" title={o.next_action}>{o.next_action}</span> : "—"),
+      key: "use_cases", header: "Use cases", className: "min-w-[22rem]",
+      cell: (o) =>
+        o.use_cases.length ? (
+          <ul className="space-y-0.5">
+            {o.use_cases.map((u) => (
+              <li key={u.id} className="max-w-[30rem] truncate" title={u.name}>• {u.name}</li>
+            ))}
+          </ul>
+        ) : "—",
     },
-    { key: "next_date", header: "Due", className: LONG, cell: (o) => dash(o.next_action_date) },
     {
-      key: "url", header: "Website", className: `${LONG} min-w-[18rem]`,
+      key: "next_action", header: "Next action expected", className: "min-w-[18rem]",
+      cell: (o) => (o.next_action ? <span className="block max-w-[26rem] truncate" title={o.next_action}>{o.next_action}</span> : "—"),
+    },
+    { key: "next_date", header: "Next action date", className: "whitespace-nowrap", cell: (o) => dash(o.next_action_date) },
+    {
+      key: "status", header: "Status description", className: "min-w-[18rem]",
+      cell: (o) => (o.status_description ? <span className="block max-w-[26rem] truncate" title={o.status_description}>{o.status_description}</span> : "—"),
+    },
+    { key: "last_contact", header: "Last contact person", className: "whitespace-nowrap min-w-[11rem]", cell: (o) => o.last_contact_name ?? "—" },
+    {
+      key: "url", header: "Website", className: "whitespace-nowrap min-w-[18rem]",
       cell: (o) =>
         o.url ? (
           <a href={href(o.url)} target="_blank" rel="noreferrer" title={o.url}

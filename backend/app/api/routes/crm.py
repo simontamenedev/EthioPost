@@ -38,6 +38,80 @@ LIVE_ORG = ORG.deleted_at.is_(None)
 LIVE_ORG_ACTION = CrmAction.organization_id.in_(select(ORG.id).where(LIVE_ORG))
 ACTION_LOADS = [selectinload(CrmAction.assigned_to), selectinload(CrmAction.workstream)]
 
+WORKFLOW_FIELDS = ("next_action", "next_action_date", "last_contact_name")
+
+
+def _pop_workflow(data: dict) -> dict:
+    """Remove the workflow fields from `data` (they are not organization columns to set directly)."""
+    return {k: data.pop(k) for k in WORKFLOW_FIELDS if k in data}
+
+
+def _set_next_action(db, org: CrmOrganization, wf: dict, actor_id: uuid.UUID) -> None:
+    """Edit the organization's next action through its open actions, so the action log stays real.
+    Text + date change the earliest open action (or create one). Empty text completes it."""
+    has_text, has_due = "next_action" in wf, "next_action_date" in wf
+    if not (has_text or has_due):
+        return
+    text, due = wf.get("next_action"), wf.get("next_action_date")
+    current = db.scalars(
+        select(CrmAction)
+        .where(CrmAction.organization_id == org.id, CrmAction.completed_at.is_(None), CrmAction.deleted_at.is_(None))
+        .order_by(CrmAction.due_date.asc().nulls_last(), CrmAction.created_at)
+        .limit(1)
+    ).first()
+
+    if has_text and not text:
+        if current:
+            action_crud.update(db, current, {"completed_at": datetime.now(UTC)}, actor_id=actor_id, commit=False)
+    elif current:
+        changes = {}
+        if has_text and text != current.description:
+            changes["description"] = text
+        if has_due and due != current.due_date:
+            changes["due_date"] = due
+        if changes:
+            if current.start_date and changes.get("due_date") and changes["due_date"] < current.start_date:
+                raise conflict("due_date cannot be before start_date")
+            action_crud.update(db, current, changes, actor_id=actor_id, commit=False)
+    else:
+        if not text:
+            raise conflict("Next action text is required to set a next action date")
+        action_crud.create(
+            db, {"organization_id": org.id, "description": text, "due_date": due},
+            actor_id=actor_id, commit=False,
+        )
+    _sync_next_action(db, org.id, actor_id, commit=False)
+
+
+def _set_last_contact(db, org: CrmOrganization, name: str | None, actor_id: uuid.UUID) -> None:
+    """Make the named person the organization's last contact (registering them if new)."""
+    if not name:
+        _clear_last_contact(db, org.id, actor_id)
+        return
+    match = db.scalars(
+        select(CrmContact).where(
+            CrmContact.organization_id == org.id, CrmContact.deleted_at.is_(None),
+            func.lower(CrmContact.full_name) == name.lower(),
+        )
+    ).first()
+    if match is None:
+        _clear_last_contact(db, org.id, actor_id)
+        contact_crud.create(
+            db, {"organization_id": org.id, "full_name": name, "is_last_contact": True},
+            actor_id=actor_id, commit=False,
+        )
+    else:
+        _clear_last_contact(db, org.id, actor_id, keep_id=match.id)
+        if not match.is_last_contact:
+            contact_crud.update(db, match, {"is_last_contact": True}, actor_id=actor_id, commit=False)
+
+
+def _apply_workflow(db, org: CrmOrganization, wf: dict, actor_id: uuid.UUID) -> None:
+    if not wf:
+        return
+    _set_next_action(db, org, wf, actor_id)
+    if "last_contact_name" in wf:
+        _set_last_contact(db, org, wf["last_contact_name"], actor_id)
 
 # ───────────────────────── helpers ─────────────────────────
 def _resolve_use_cases(db, ids: list[uuid.UUID]) -> list[CrmUseCase]:
@@ -129,7 +203,7 @@ def _check_action_refs(db, data: dict) -> None:
     _exists(workstream_crud, db, data.get("workstream_id"), "Workstream")
 
 
-def _sync_next_action(db, organization_id: uuid.UUID, actor_id: uuid.UUID) -> None:
+def _sync_next_action(db, organization_id: uuid.UUID, actor_id: uuid.UUID, *, commit: bool = True) -> None:
     """Keep the organization's Next Action / Next Action Date equal to its earliest open action.
     The change is audited, in the same commit."""
     org = organization_crud.get(db, organization_id)
@@ -146,7 +220,10 @@ def _sync_next_action(db, organization_id: uuid.UUID, actor_id: uuid.UUID) -> No
             old_values={"next_action": before[0], "next_action_date": before[1]},
             new_values={"next_action": after[0], "next_action_date": after[1]},
         )
-        db.commit()
+        if commit:
+            db.commit()
+        else:
+            db.flush()
 
 
 def _clear_last_contact(
@@ -204,8 +281,9 @@ def _build_create_data(db, payload, rules, actor_id, ref_no: int, cache: dict, c
 
 
 def _create_org(db, data: dict, actor_id: uuid.UUID, *, commit: bool) -> CrmOrganization:
-    """Create an organization and audit everything that goes with it: the organization itself,
-    its first stage-history row and its use-case links. One transaction."""
+    """Create an organization and audit everything that goes with it: the organization, its first
+    stage-history row, its use-case links, its first action and its last contact. One transaction."""
+    workflow = _pop_workflow(data)
     org = organization_crud.create(db, data, actor_id=actor_id, commit=False)
     for h in org.stage_history:
         db.refresh(h)
@@ -215,6 +293,7 @@ def _create_org(db, data: dict, actor_id: uuid.UUID, *, commit: bool) -> CrmOrga
             db, action=AuditAction.UPDATE, obj=org, actor_id=actor_id,
             new_values={"use_case_ids": sorted(str(u.id) for u in org.use_cases)},
         )
+    _apply_workflow(db, org, workflow, actor_id)
     if commit:
         db.commit()
         db.refresh(org)
@@ -227,12 +306,13 @@ def _apply_update(
     db, org, data: dict, use_case_ids, rules, actor_id, cache: dict, created: list, *, commit: bool
 ) -> CrmOrganization:
     """Shared by the single PATCH and the bulk PATCH. With commit=False the caller commits."""
+    workflow = _pop_workflow(data)
     _owner_from_name(db, actor_id, data, cache, created)
     if any(f in data for f in SCORE_FIELDS):
         data.update(_scoring({f: getattr(org, f) for f in SCORE_FIELDS}, data, rules))
     use_cases = _resolve_use_cases(db, use_case_ids) if use_case_ids is not None else None
 
-    org = organization_crud.update(db, org, data, actor_id=actor_id, commit=commit)
+    org = organization_crud.update(db, org, data, actor_id=actor_id, commit=False)
 
     if use_cases is not None and {u.id for u in use_cases} != {u.id for u in org.use_cases}:
         # Set outside CRUDBase.update: its audit values must be JSON-safe, and ORM objects are not.
@@ -243,11 +323,13 @@ def _apply_update(
             old_values={"use_case_ids": old_ids},
             new_values={"use_case_ids": sorted(str(u.id) for u in use_cases)},
         )
-        if commit:
-            db.commit()
-            db.refresh(org)
-        else:
-            db.flush()
+
+    _apply_workflow(db, org, workflow, actor_id)
+    if commit:
+        db.commit()
+        db.refresh(org)
+    else:
+        db.flush()
     return org
 
 
@@ -328,7 +410,7 @@ def _reload(db, ids: list[uuid.UUID]) -> list[CrmOrganization]:
     """Fresh rows with owner and use cases loaded, in matrix order, for the bulk responses."""
     return organization_crud.get_multi(
         db, ORG.id.in_(ids), skip=0, limit=len(ids),
-        options=[selectinload(ORG.use_cases), selectinload(ORG.owner)],
+        options=[selectinload(ORG.use_cases), selectinload(ORG.owner), selectinload(ORG.contacts)],
         order_by=[ORG.ref_no.asc().nulls_last(), ORG.name],
     )
 
@@ -365,7 +447,7 @@ def list_organizations(
         conditions.append(ORG.name.ilike(f"%{q}%"))
     return organization_crud.get_multi(
         db, *conditions, skip=skip, limit=limit,
-        options=[selectinload(ORG.use_cases), selectinload(ORG.owner)],
+        options=[selectinload(ORG.use_cases), selectinload(ORG.owner), selectinload(ORG.contacts)],
         order_by=[ORG.ref_no.asc().nulls_last(), ORG.name],  # matrix order
     )
 

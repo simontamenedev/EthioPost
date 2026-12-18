@@ -15,7 +15,7 @@ HEX_COLOR = r"^#[0-9A-Fa-f]{6}$"
 class _Read(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-
+ 
 # ── Use cases ──
 class UseCaseCreate(BaseModel):
     name: str = Field(min_length=1, max_length=200)
@@ -206,8 +206,23 @@ class _OwnerByName(BaseModel):
             raise ValueError("Send either owner_id or owner_name, not both")
         return self
 
+class _Workflow(_OwnerByName):
+    """Next action and last contact person. They are not columns the client sets directly:
+    the next action is saved as an open action, the last contact as a contact."""
+    next_action: str | None = None
+    next_action_date: date | None = None
+    last_contact_name: str | None = Field(None, max_length=150)
 
-class OrganizationCreate(_OwnerByName):
+    @field_validator("next_action")
+    @classmethod
+    def _clean_next_action(cls, v: str | None) -> str | None:
+        return (v.strip() or None) if v else None
+
+    @field_validator("last_contact_name")
+    @classmethod
+    def _clean_contact(cls, v: str | None) -> str | None:
+        return (" ".join(v.split()) or None) if v else None   
+class OrganizationCreate(_Workflow):
     """ref_no, next_action and next_action_date are not accepted: the ID is assigned and the
     next action comes from the organization's open actions (POST /crm/actions)."""
     name: str = Field(min_length=1, max_length=200)
@@ -227,9 +242,14 @@ class OrganizationCreate(_OwnerByName):
     url: str | None = Field(None, max_length=500)
     notes: str | None = None
     use_case_ids: list[uuid.UUID] = []
+    @model_validator(mode="after")
+    def _date_needs_action(self):
+        if self.next_action_date and not self.next_action:
+            raise ValueError("next_action is required when next_action_date is set")
+        return self
 
 
-class OrganizationUpdate(_OwnerByName):
+class OrganizationUpdate(_Workflow):
     """No `stage` here: use POST /organizations/{id}/stage so history is recorded."""
     name: str | None = Field(None, min_length=1, max_length=200)
     org_type: OrganizationType | None = None
@@ -275,6 +295,7 @@ class OrganizationRead(_Read):
     notes: str | None
     use_cases: list[UseCaseRead] = []
     use_cases_text: str = ""
+    last_contact_name: str | None = None
 
 
 class OrganizationDetail(OrganizationRead):
@@ -354,3 +375,4 @@ class CrmOverview(BaseModel):
     actions: OverviewActions
     top_organizations: list[TopOrganization]
     recent_stage_changes: list[RecentStageChange]
+

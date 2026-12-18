@@ -12,21 +12,23 @@ import { Button } from "../../../../components/ui/button";
 import { api, errorMessage } from "../../../../lib/api/client";
 import { cn } from "../../../../lib/utils";
 import type {
-  BulkCreateItem, BulkRowError, BulkUpdateItem, CrmOrganization, CrmTier,
+  BulkCreateItem, BulkRowError, BulkUpdateItem, CrmOrganization, CrmScoringConfig, CrmTier,
 } from "../../../../lib/api/types";
 import {
-  useBulkCreateOrganizations, useBulkUpdateOrganizations, useCrmOwners, useCrmUseCases, useTierColors,
+  useBulkCreateOrganizations, useBulkUpdateOrganizations, useCrmOwners, useCrmUseCases,
+  useScoringConfig, useTierColors,
 } from "../hooks";
 import { ORG_TYPE_OPTIONS, STAGE_OPTIONS, TIER_OPTIONS } from "../options";
 
 type Mode = "create" | "update";
-type Kind = "text" | "number" | "select" | "multi";
+type Kind = "text" | "number" | "select" | "multi" | "date" | "readonly";
 type Opt = { value: string; label: string };
 
 const KEYS = [
   "name", "org_type", "stage", "stage_note", "tier", "owner", "annual_value_etb", "success_probability",
-  "reach_score", "need_score", "network_fit_score", "ease_score", "revenue_score", "use_cases",
-  "status_description", "blocker", "url", "notes",
+  "reach_score", "need_score", "network_fit_score", "ease_score", "revenue_score", "weighted_score",
+  "use_cases", "next_action", "next_action_date", "status_description", "last_contact_name",
+  "blocker", "url", "notes",
 ] as const;
 type ColKey = (typeof KEYS)[number];
 type Col = { key: ColKey; label: string; kind: Kind; w: number; options?: Opt[]; modes?: Mode[] };
@@ -40,7 +42,7 @@ const COLUMNS: Col[] = [
   { key: "stage", label: "Stage", kind: "select", w: 170, options: STAGE_OPTIONS },
   { key: "stage_note", label: "Stage note", kind: "text", w: 160, modes: ["update"] },
   { key: "tier", label: "Tier", kind: "select", w: 100, options: TIER_OPTIONS },
-  { key: "owner", label: "Owner", kind: "select", w: 170 },           // options = registered owners
+  { key: "owner", label: "Owner", kind: "select", w: 170 },
   { key: "annual_value_etb", label: "Annual value (ETB)", kind: "number", w: 140 },
   { key: "success_probability", label: "Success %", kind: "number", w: 90 },
   { key: "reach_score", label: "Reach", kind: "number", w: 70 },
@@ -48,10 +50,14 @@ const COLUMNS: Col[] = [
   { key: "network_fit_score", label: "Network fit", kind: "number", w: 90 },
   { key: "ease_score", label: "Ease", kind: "number", w: 70 },
   { key: "revenue_score", label: "Revenue", kind: "number", w: 80 },
-  { key: "use_cases", label: "Use cases", kind: "multi", w: 220 },     // options = configured use cases
-  { key: "status_description", label: "Status", kind: "text", w: 220 },
+  { key: "weighted_score", label: "Weighted score", kind: "readonly", w: 110 },
+  { key: "use_cases", label: "Use cases", kind: "multi", w: 240 },
+  { key: "next_action", label: "Next action expected", kind: "text", w: 260 },
+  { key: "next_action_date", label: "Next action date", kind: "date", w: 150 },
+  { key: "status_description", label: "Status description", kind: "text", w: 260 },
+  { key: "last_contact_name", label: "Last contact person", kind: "text", w: 190 },
   { key: "blocker", label: "Blocker", kind: "text", w: 200 },
-  { key: "url", label: "Website", kind: "text", w: 180 },
+  { key: "url", label: "Website", kind: "text", w: 220 },
   { key: "notes", label: "Notes", kind: "text", w: 220 },
 ];
 
@@ -59,9 +65,14 @@ const NUM_FIELDS = [
   "annual_value_etb", "success_probability", "reach_score", "need_score",
   "network_fit_score", "ease_score", "revenue_score",
 ] as const;
+const SCORE_KEYS = ["reach_score", "need_score", "network_fit_score", "ease_score", "revenue_score"] as const;
 const TEXT_FIELDS = ["status_description", "blocker", "url", "notes"] as const;
-const SERVER_FIELD_TO_COL: Record<string, ColKey> = { owner_id: "owner", use_case_ids: "use_cases", name: "name" };
+const SERVER_FIELD_TO_COL: Record<string, ColKey> = {
+  owner_id: "owner", use_case_ids: "use_cases", name: "name",
+  next_action: "next_action", next_action_date: "next_action_date", last_contact_name: "last_contact_name",
+};
 const MAX_ROWS = 500;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 let seq = 0;
 const newKey = () => `r${++seq}`;
@@ -81,10 +92,30 @@ function orgToCells(o: CrmOrganization): Cells {
     owner: o.owner?.full_name ?? "", annual_value_etb: s(o.annual_value_etb),
     success_probability: s(o.success_probability), reach_score: s(o.reach_score),
     need_score: s(o.need_score), network_fit_score: s(o.network_fit_score),
-    ease_score: s(o.ease_score), revenue_score: s(o.revenue_score),
+    ease_score: s(o.ease_score), revenue_score: s(o.revenue_score), weighted_score: "",
     use_cases: o.use_cases.map((u) => u.id).join("|"),
-    status_description: s(o.status_description), blocker: s(o.blocker), url: s(o.url), notes: s(o.notes),
+    next_action: s(o.next_action), next_action_date: s(o.next_action_date),
+    status_description: s(o.status_description), last_contact_name: s(o.last_contact_name),
+    blocker: s(o.blocker), url: s(o.url), notes: s(o.notes),
   };
+}
+
+/** Weighted score preview from the five scores and the saved weights (the server computes the real one). */
+function previewScore(c: Cells, cfg: CrmScoringConfig | undefined): string {
+  if (!cfg) return "—";
+  const w: Record<(typeof SCORE_KEYS)[number], number> = {
+    reach_score: Number(cfg.reach_weight), need_score: Number(cfg.need_weight),
+    network_fit_score: Number(cfg.network_fit_weight), ease_score: Number(cfg.ease_weight),
+    revenue_score: Number(cfg.revenue_weight),
+  };
+  let total = 0;
+  for (const k of SCORE_KEYS) {
+    const v = c[k].trim();
+    const n = Number(v);
+    if (!v || !Number.isInteger(n) || n < 1 || n > 5) return "—";
+    total += n * w[k];
+  }
+  return total.toFixed(2);
 }
 
 /** "bank", "Bank", "Humanitarian NGO" -> option value; anything else is kept as typed. */
@@ -95,6 +126,14 @@ function normalizeSelect(options: Opt[], raw: string): string {
     (o) => o.value.toLowerCase() === v || o.label.toLowerCase() === v || o.value === v.replace(/[\s-]+/g, "_"),
   );
   return hit ? hit.value : raw.trim();
+}
+
+/** yyyy-mm-dd stays; d/m/yyyy, d-m-yyyy and d.m.yyyy (day first) become yyyy-mm-dd. */
+function normalizeDate(raw: string): string {
+  const v = raw.trim();
+  if (!v || ISO_DATE.test(v)) return v;
+  const m = v.match(/^(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4})$/);
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : v;
 }
 
 /** Pasted text -> ids. A whole cell can be one name; several names are separated by "|" or new lines. */
@@ -127,11 +166,14 @@ function validate(cells: Cells, mode: Mode): CellErrors {
   };
   range("annual_value_etb", 0, Infinity, false);
   range("success_probability", 0, 100, true);
-  for (const k of ["reach_score", "need_score", "network_fit_score", "ease_score", "revenue_score"] as const) {
-    range(k, 1, 5, true);
-  }
+  for (const k of SCORE_KEYS) range(k, 1, 5, true);
   const unknown = ids(cells.use_cases).filter((x) => x.startsWith("!")).map((x) => x.slice(1));
   if (unknown.length) e.use_cases = `Unknown use case: ${unknown.join(", ")}`;
+
+  const date = cells.next_action_date.trim();
+  if (date && (!ISO_DATE.test(date) || Number.isNaN(Date.parse(date)))) e.next_action_date = "Use a valid date (yyyy-mm-dd)";
+  else if (date && !cells.next_action.trim()) e.next_action = "Required when a date is set";
+  if (cells.last_contact_name.trim().length > 150) e.last_contact_name = "Max 150 characters";
   return e;
 }
 
@@ -151,6 +193,9 @@ function toCreateItem(c: Cells): BulkCreateItem {
     status_description: orNull(c.status_description), blocker: orNull(c.blocker),
     url: orNull(c.url), notes: orNull(c.notes),
     use_case_ids: goodIds(c.use_cases),
+    next_action: orNull(c.next_action),
+    next_action_date: orNull(c.next_action_date),
+    last_contact_name: orNull(c.last_contact_name),
   };
 }
 
@@ -177,6 +222,12 @@ function toUpdateItem(row: Row): BulkUpdateItem | null {
   for (const k of NUM_FIELDS) if (changed(k)) set(k, num(c[k]));
   for (const k of TEXT_FIELDS) if (changed(k)) set(k, c[k].trim() || null);
   if (sortedKey(c.use_cases) !== sortedKey(o.use_cases)) set("use_case_ids", goodIds(c.use_cases));
+  // text and date are always sent together: the server edits the earliest open action
+  if (changed("next_action") || changed("next_action_date")) {
+    set("next_action", c.next_action.trim() || null);
+    set("next_action_date", c.next_action_date.trim() || null);
+  }
+  if (changed("last_contact_name")) set("last_contact_name", c.last_contact_name.trim() || null);
   return dirty ? (item as BulkUpdateItem) : null;
 }
 
@@ -304,7 +355,8 @@ export function BulkOrganizationsDialog({ mode, onClose }: { mode: Mode; onClose
               {mode === "create"
                 ? "Type or paste from Excel. Owner and Use cases are picked from your lists. All or nothing."
                 : "Edit cells or paste over them. Only changed cells are sent. All or nothing."}
-              {" "}In Excel, separate several use cases with “ | ”.
+              {" "}Several use cases in Excel: separate with “ | ”. Dates: yyyy-mm-dd or d/m/yyyy.
+              Next action and last contact person are saved as an open action and a contact.
             </p>
           </div>
           <button type="button" aria-label="Close" onClick={onClose} className="p-1 text-slate-500 hover:text-slate-900 dark:text-white/70">
@@ -343,6 +395,7 @@ function Grid({
   const create = useBulkCreateOrganizations();
   const update = useBulkUpdateOrganizations();
   const tierColors = useTierColors();
+  const scoring = useScoringConfig().data;
   const cols = useMemo(() => COLUMNS.filter((c) => !c.modes || c.modes.includes(mode)), [mode]);
   const byName = useMemo(() => new Map(useCaseOpts.map((o) => [o.label.toLowerCase(), o.value])), [useCaseOpts]);
   const optionsFor = (c: Col) => (c.key === "owner" ? ownerOpts : c.options ?? []);
@@ -363,20 +416,22 @@ function Grid({
 
   const focusCell = (r: number, c: number) => refs.current.get(`${r}:${c}`)?.focus();
   function onKeyDown(e: KeyboardEvent, r: number, c: number, kind: Kind) {
+    const typing = kind === "text" || kind === "number";
     if (e.key === "Enter") { e.preventDefault(); focusCell(r + 1, c); }
-    else if (kind !== "select" && e.key === "ArrowDown") { e.preventDefault(); focusCell(r + 1, c); }
-    else if (kind !== "select" && e.key === "ArrowUp") { e.preventDefault(); focusCell(r - 1, c); }
+    else if (typing && e.key === "ArrowDown") { e.preventDefault(); focusCell(r + 1, c); }
+    else if (typing && e.key === "ArrowUp") { e.preventDefault(); focusCell(r - 1, c); }
   }
 
   /** Paste a block copied from Excel, starting at the focused cell. A header row maps columns by name. */
   function onPaste(e: ClipboardEvent, r: number, c: number) {
     const text = e.clipboardData.getData("text");
     const multiCell = /[\t\n]/.test(text.replace(/\r?\n$/, ""));
-    const isMulti = cols[c]?.kind === "multi";
-    if (!multiCell && !isMulti) return; // plain single value into a text cell: normal paste
+    const kind = cols[c]?.kind;
+    const special = kind === "multi" || kind === "date";
+    if (!multiCell && !special) return; // plain single value into a text cell: normal paste
     e.preventDefault();
     let lines = text.replace(/\r/g, "").replace(/\n+$/, "").split("\n").map((l) => l.split("\t"));
-    if (!multiCell) lines = [[text.trim()]]; // one pasted value into a use-case picker
+    if (!multiCell) lines = [[text.trim()]];
 
     const byLabel = new Map(cols.map((x) => [x.label.toLowerCase(), x]));
     const header = lines[0].map((h) => byLabel.get(h.trim().toLowerCase()));
@@ -396,10 +451,11 @@ function Grid({
         }
         line.forEach((val, j) => {
           const col = targets[j];
-          if (!col) return;
+          if (!col || col.kind === "readonly") return;
           row.cells[col.key] =
             col.kind === "select" ? normalizeSelect(optionsFor(col), val)
             : col.kind === "multi" ? parseUseCases(val, byName)
+            : col.kind === "date" ? normalizeDate(val)
             : val.trim();
         });
       });
@@ -489,7 +545,7 @@ function Grid({
                   {mode === "update" && <td className="border-b border-slate-100 px-2 text-slate-500 dark:border-white/10">{row.refNo ?? "—"}</td>}
                   {cols.map((c, ci) => {
                     const err = errs[c.key];
-                    const edited = !!row.original && (c.kind === "multi"
+                    const edited = !!row.original && c.kind !== "readonly" && (c.kind === "multi"
                       ? sortedKey(row.cells[c.key]) !== sortedKey(row.original[c.key])
                       : row.cells[c.key].trim() !== row.original[c.key].trim());
                     const cls = cn(
@@ -509,7 +565,11 @@ function Grid({
                     const opts = optionsFor(c);
                     return (
                       <td key={c.key} className="border-b border-slate-100 p-0 dark:border-white/10">
-                        {c.kind === "multi" ? (
+                        {c.kind === "readonly" ? (
+                          <div className="px-2 py-1.5 font-medium text-slate-600 dark:text-white/70" title="Calculated from the five scores">
+                            {previewScore(row.cells, scoring)}
+                          </div>
+                        ) : c.kind === "multi" ? (
                           <UseCasePicker
                             value={val} options={useCaseOpts} invalid={!!err} title={err}
                             onChange={(v) => setCell(row.key, c.key, v)} setRef={setRef}
@@ -521,12 +581,13 @@ function Grid({
                             style={c.key === "tier" && tierColor && !err ? { backgroundColor: `${tierColor}33` } : undefined}
                           >
                             <option value="">—</option>
-                            {/* pasted value not in the list: owner = will be registered, others = flagged */}
                             {val && !opts.some((o) => o.value === val) && (
                               <option value={val}>{c.key === "owner" ? `${val} (new)` : val}</option>
                             )}
                             {opts.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
                           </select>
+                        ) : c.kind === "date" ? (
+                          <input {...common} type="date" value={val} onChange={(e) => setCell(row.key, c.key, e.target.value)} />
                         ) : (
                           <input
                             {...common} type="text" inputMode={c.kind === "number" ? "decimal" : undefined}

@@ -377,6 +377,7 @@ export type CrmOrganization = {
   use_cases_text: string;
   created_at: string;
   updated_at: string;
+  last_contact_name: string | null;
 };
 
 export type CrmOrganizationPayload = {
@@ -398,6 +399,9 @@ export type CrmOrganizationPayload = {
   url: string | null;
   notes: string | null;
   use_case_ids?: string[];
+  next_action?: string | null;
+  next_action_date?: string | null;
+  last_contact_name?: string | null;
 };
 
 // ---- bulk ----

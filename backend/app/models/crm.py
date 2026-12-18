@@ -289,6 +289,13 @@ class CrmOrganization(BaseEntity):
         self.weighted_score = score
         if tier is not None:
             self.tier = tier
+    @property
+    def last_contact_name(self) -> str | None:
+        """Full name of the contact flagged as the last contact person."""
+        for c in self.contacts:
+            if c.deleted_at is None and c.is_last_contact:
+                return c.full_name
+        return None         
 
 
 class CrmContact(BaseEntity):

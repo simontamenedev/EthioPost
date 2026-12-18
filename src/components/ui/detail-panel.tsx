@@ -79,7 +79,7 @@ export function DetailPanel({
 }: DetailPanelProps) {
   return (
     <aside className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 lg:sticky lg:top-6 lg:w-[26rem] lg:self-start ">
-      <div className="flex items-start justify-between gap-3 border-4 border-black">
+      <div className="flex items-start justify-between gap-3 ">
         <div className="min-w-0">
           <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white">{title}</h2>
           {subtitle && <p className={cn("text-xs", muted)}>{subtitle}</p>}
@@ -98,7 +98,7 @@ export function DetailPanel({
       {error && <p className="mt-6 text-sm text-red-600 dark:text-red-300">{error}</p>}
 
       {!isLoading && !error && (
-        <div className="mt-5 max-h-[calc(100vh-10rem)] space-y-6 overflow-y-auto pr-1">
+        <div className="mt-5 space-y-6 overflow-y-auto pr-1 ">
           <dl className="space-y-3">
             {items.map((i) => (
               <div key={i.label}>
