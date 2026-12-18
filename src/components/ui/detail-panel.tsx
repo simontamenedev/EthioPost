@@ -78,8 +78,8 @@ export function DetailPanel({
   showAudit = false, audit, logs, logsLoading, logsError,
 }: DetailPanelProps) {
   return (
-    <aside className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 lg:sticky lg:top-6 lg:w-[26rem] lg:self-start">
-      <div className="flex items-start justify-between gap-3">
+    <aside className="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-white/5 lg:sticky lg:top-6 lg:w-[26rem] lg:self-start ">
+      <div className="flex items-start justify-between gap-3 border-4 border-black">
         <div className="min-w-0">
           <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-white">{title}</h2>
           {subtitle && <p className={cn("text-xs", muted)}>{subtitle}</p>}

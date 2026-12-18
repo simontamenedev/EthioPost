@@ -9,23 +9,19 @@ import { stagger, rise } from "../../components/dashboard-motion";
 import { StatCard } from "../../components/stat-card";
 import { RankedBars } from "../../components/ranked-bars";
 import { DistrictDonut } from "../../components/district-donut";
-import { HighlightsCard } from "../../components/highlights-card";
 import { DashboardTabs } from "../../components/dashboard-tabs";
 import { CrmDashboard } from "../../components/crm-dashboard";
-import { useDashboardOverview, useDashboardStats } from "../features/dashboard/hooks/hooks";
+import { useDashboardOverview } from "../features/dashboard/hooks/hooks";
 import { DateRangeFilter } from "../features/analytics/components/date-range-filter";
 import { DateRange, presetRange } from "../features/analytics/lib/date-range";
 import type { OverallRow, TopRow } from "../../lib/api/analytics-types";
 import { TargetAchievement } from "../../components/target-achievement";
+import { OrganizationsView } from "../features/crm/components/organizations-view";
+import { CrmSettings } from "../features/crm/components/crm-settings";
+import { useIsAdmin } from "../../lib/auth/use-auth";
 
-type Tab = "commission" | "crm";
+type Tab = "commission" | "crm" | "partnerships" | "settings";
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: "commission", label: "Commission" },
-  { id: "crm", label: "CRM" },
-];
-
-const avg = (total: number, n: number) => (n > 0 ? total / n : 0);
 const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 const shortName = (s: string) => s.replace("Ethiopia Postal Service Enterprise ", "");
 
@@ -38,11 +34,21 @@ const toEntries = (rows: (OverallRow | TopRow)[] | undefined, short = false) =>
   }));
 
 export default function HomePage() {
+  const isAdmin = useIsAdmin();
   const [tab, setTab] = useState<Tab>("commission");
   const [range, setRange] = useState<DateRange>(presetRange("last30"));
   const overview = useDashboardOverview(range, 10);
-  const { data: stats, isLoading: statsLoading } = useDashboardStats();
   const d = overview.data;
+
+  const tabs = useMemo<{ id: Tab; label: string }[]>(
+    () => [
+      { id: "commission", label: "Commission" },
+      { id: "crm", label: "CRM" },
+      { id: "partnerships", label: "Partnerships" },
+      ...(isAdmin ? [{ id: "settings" as const, label: "CRM settings" }] : []),
+    ],
+    [isAdmin],
+  );
 
   const total = d?.totals.ethiopost_commission ?? 0;
   const counts = {
@@ -51,10 +57,9 @@ export default function HomePage() {
     districts: d?.active.districts ?? 0,
   };
 
-  const { agents, branches, districts, providers } = useMemo(
+  const { agents, districts, providers } = useMemo(
     () => ({
       agents: toEntries(d?.overall?.agents, true),
-      branches: toEntries(d?.overall?.branches, true),
       districts: toEntries(d?.overall?.districts),
       providers: (d?.by_fsp ?? []).map((r) => ({
         name: r.fsp_name,
@@ -81,10 +86,19 @@ export default function HomePage() {
         /
       </motion.p>
 
-      <DashboardTabs tabs={TABS} value={tab} onChange={setTab} />
+      <DashboardTabs tabs={tabs} value={tab} onChange={(id) => setTab(id as Tab)} />
 
       {tab === "crm" ? (
         <CrmDashboard />
+      ) : tab === "partnerships" ? (
+        // These views bring their own page padding, so cancel the outer one.
+        <div className="-mx-5 sm:-mx-8 lg:-mx-10">
+          <OrganizationsView />
+        </div>
+      ) : tab === "settings" && isAdmin ? (
+        <div className="-mx-5 sm:-mx-8 lg:-mx-10">
+          <CrmSettings />
+        </div>
       ) : (
         <>
           <div className="mb-5">
@@ -152,9 +166,6 @@ export default function HomePage() {
                 />
               </section>
 
-              {/* Explicit 3-column grid: every child states how many columns it takes, so nothing
-                  is left empty. (A col-span-2 in a grid with no columns creates a hidden extra column
-                  and shrinks the other cards.) */}
               <div className="grid w-full gap-5 xl:grid-cols-3">
                 <motion.div variants={rise} className="min-w-0 xl:col-span-3">
                   <TargetAchievement />
@@ -167,7 +178,6 @@ export default function HomePage() {
                 </motion.div>
               </div>
 
-              {/* Financial service providers: full width */}
               <motion.div variants={rise} className="w-full min-w-0">
                 <RankedBars title="Top providers" noun="provider" icon={Trophy} entries={providers} total={total} />
               </motion.div>

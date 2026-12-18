@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, type ReactNode } from "react";
+import { CSSProperties, Fragment, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Inbox, TriangleAlert } from "lucide-react";
 import { cn } from "../../lib/utils";
 import { Button } from "./button";
@@ -29,6 +29,8 @@ type DataTableProps<T> = {
   renderExpandToggle?: (row: T) => ReactNode;
   /** Return content to show a full-width row under `row`; return null/undefined while collapsed. */
   renderExpanded?: (row: T) => ReactNode;
+  /** Inline style for a data row, e.g. a tint taken from a status color. */
+  rowStyle?: (row: T) => CSSProperties | undefined;
   page: number; // zero-based
   pageSize: number;
   hasNext: boolean;
@@ -40,7 +42,7 @@ const cellBase = "px-4 py-3.5 text-sm text-slate-700 dark:text-white/80";
 export function DataTable<T>({
   columns, rows, getRowId, isLoading, isError, errorMessage, onRetry,
   emptyTitle = "Nothing here yet", emptyHint, renderActions, renderExpandToggle, renderExpanded,
-  page, pageSize, hasNext, onPageChange,
+  rowStyle, page, pageSize, hasNext, onPageChange,
 }: DataTableProps<T>) {
   const hasActions = Boolean(renderActions);
   const hasToggle = Boolean(renderExpandToggle);
@@ -70,7 +72,7 @@ export function DataTable<T>({
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={`sk-${i}`} aria-hidden>
                   {Array.from({ length: colSpan }).map((__, j) => (
-                    <td key={j} className="px-4 py-4"><div className="h-4 w-full max-w-[160px] animate-pulse  bg-slate-200 dark:bg-white/10" /></td>
+                    <td key={j} className="px-4 py-4"><div className="h-4 w-full max-w-[160px] animate-pulse bg-slate-200 dark:bg-white/10" /></td>
                   ))}
                 </tr>
               ))}
@@ -98,9 +100,17 @@ export function DataTable<T>({
 
             {!isLoading && !isError && rows?.map((row) => {
               const expanded = renderExpanded?.(row);
+              const style = rowStyle?.(row);
               return (
                 <Fragment key={getRowId(row)}>
-                  <tr className="transition-colors  dark:hover:bg-white/5">
+                  <tr
+                    style={style}
+                    className={cn(
+                      "transition-colors",
+                      // an inline tint overrides hover:bg-*, so tinted rows darken slightly instead
+                      style ? "hover:brightness-95 dark:hover:brightness-110" : "hover:bg-slate-50 dark:hover:bg-white/5",
+                    )}
+                  >
                     {hasToggle && <td className="w-px py-3.5 pl-3 pr-0">{renderExpandToggle?.(row)}</td>}
                     {columns.map((c) => (
                       <td key={c.key} className={cn(cellBase, c.className)}>{c.cell(row)}</td>

@@ -2,9 +2,10 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "../../../lib/api/client";
 import { createCrudHooks } from "../../../lib/api/crud-hooks";
 import type {
-  CrmAction, CrmContact, CrmOrganization, CrmOrganizationDetail, CrmOrganizationPayload,
-  CrmOverview, CrmStage, CrmStageHistory,
+  CrmAction, CrmContact, CrmOrganization, CrmOrganizationDetail, CrmOrganizationPayload,CrmScoringConfig, CrmScoringConfigPayload, CrmTier,
+  CrmOverview, CrmStage, CrmStageHistory,BulkCreateItem, BulkOrganizationResult, BulkUpdateItem, CrmOwner, CrmUseCase,
 } from "../../../lib/api/types";
+import { useMemo } from "react";
 
 type OrgFilters = { stage?: string; tier?: string; org_type?: string; owner_id?: string; use_case_id?: string };
 
@@ -68,4 +69,84 @@ export function useCrmOverview() {
     queryKey: ["crm", "overview"],
     queryFn: () => api<CrmOverview>("/crm/overview"),
   });
+}
+
+
+export function useCrmOwners() {
+  return useQuery({
+    queryKey: ["crm", "owners"],
+    queryFn: () => api<CrmOwner[]>("/crm/owners", { query: { limit: 200 } }),
+  });
+}
+
+export function useCrmUseCases() {
+  return useQuery({
+    queryKey: ["crm", "use-cases"],
+    queryFn: () => api<CrmUseCase[]>("/crm/use-cases", { query: { limit: 200 } }),
+  });
+}
+
+export function useBulkCreateOrganizations() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (items: BulkCreateItem[]) =>
+      api<BulkOrganizationResult>("/crm/organizations/bulk", { method: "POST", json: { items } }),
+    onSuccess: () => qc.invalidateQueries(), // organizations, owners, overview
+  });
+}
+
+export function useBulkUpdateOrganizations() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (items: BulkUpdateItem[]) =>
+      api<BulkOrganizationResult>("/crm/organizations/bulk", { method: "PATCH", json: { items } }),
+    onSuccess: () => qc.invalidateQueries(),
+  });
+}
+
+export function useScoringConfig() {
+  return useQuery({
+    queryKey: ["crm", "scoring-config"],
+    queryFn: () => api<CrmScoringConfig>("/crm/scoring-config"),
+    staleTime: 5 * 60_000,
+  });
+}
+
+/** { tier_1: "#22C55E", ... } from the saved configuration. Empty until loaded. */
+export function useTierColors(): Partial<Record<CrmTier, string>> {
+  const { data } = useScoringConfig();
+  return useMemo(
+    () => (data ? { tier_1: data.tier_1_color, tier_2: data.tier_2_color, tier_3: data.tier_3_color } : {}),
+    [data],
+  );
+}
+
+export function useSaveScoringConfig() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ config, recalculate }: { config: CrmScoringConfigPayload; recalculate: boolean }) =>
+      api<CrmScoringConfig>("/crm/scoring-config", { method: "PUT", query: { recalculate }, json: config }),
+    onSuccess: () => qc.invalidateQueries(), // colors, scores and tiers change everywhere
+  });
+}
+
+/** Create / rename / delete for the small name lists (owners: full_name, use cases: name). */
+export function useLookupCrud(path: "owners" | "use-cases", field: "full_name" | "name") {
+  const qc = useQueryClient();
+  const done = () => qc.invalidateQueries({ queryKey: ["crm", path] });
+  return {
+    create: useMutation({
+      mutationFn: (value: string) => api(`/crm/${path}`, { method: "POST", json: { [field]: value } }),
+      onSuccess: done,
+    }),
+    rename: useMutation({
+      mutationFn: ({ id, value }: { id: string; value: string }) =>
+        api(`/crm/${path}/${id}`, { method: "PATCH", json: { [field]: value } }),
+      onSuccess: done,
+    }),
+    remove: useMutation({
+      mutationFn: (id: string) => api(`/crm/${path}/${id}`, { method: "DELETE" }),
+      onSuccess: done,
+    }),
+  };
 }

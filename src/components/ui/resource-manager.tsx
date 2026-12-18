@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState, type ReactNode } from "react";
+import { CSSProperties, useCallback, useState, type ReactNode } from "react";
 import { ChevronRight, Eye, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import type { DefaultValues, FieldValues } from "react-hook-form";
 import { toast } from "sonner";
@@ -65,6 +65,17 @@ type ResourceManagerProps<TRow extends { id: string }, TForm extends FieldValues
   renderDetail?: (row: TRow, close: () => void) => ReactNode;
   /** When provided, a chevron in the first column toggles a collapsible full-width row under each table row. */
   renderExpanded?: (row: TRow) => ReactNode;
+  /** Inline style for a table row (e.g. a tint from a status color). */
+  rowStyle?: (row: TRow) => CSSProperties | undefined;
+
+  /** false hides the single "Add …" button (default true). */
+  allowCreate?: boolean;
+  /** false hides the pencil icon in the actions column (default true). */
+  allowEdit?: boolean;
+  /** Extra buttons in the page header for admins (e.g. Bulk add / Bulk edit). */
+  headerActions?: ReactNode;
+  /** false hides the Active/Inactive filter (default true). */
+  showStatusFilter?: boolean;
 };
 
 type ModalState<TRow> = { mode: "create" } | { mode: "edit"; row: TRow } | null;
@@ -73,7 +84,9 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
   title, description, singular, searchPlaceholder = "Search…",
   columns, useList, createMutation, updateMutation, deleteMutation,
   createSchema, updateSchema, fields, emptyValues, toFormValues, toCreatePayload, toUpdatePayload,
-  rowLabel, canDeleteRow, toolbarExtra, summary, resetPageKey, modalSize = "md", renderDetail, renderExpanded,
+  rowLabel, canDeleteRow, toolbarExtra, summary, resetPageKey,
+  modalSize = "md", renderDetail, renderExpanded, rowStyle,
+  allowCreate = true, allowEdit = true, headerActions, showStatusFilter = true,
 }: ResourceManagerProps<TRow, TForm, TCreate, TUpdate>) {
   const isAdmin = useIsAdmin();
 
@@ -165,17 +178,22 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
 
   return (
     <div className="mx-auto w-full max-w-[90rem] space-y-5 px-5 py-8 sm:px-8 lg:px-10">
-      {/* Page header: title + description on the left, primary action on the right */}
+      {/* Page header: title + description on the left, primary actions on the right */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className="text-2xl font-bold tracking-tight text-[#2c317b] dark:text-white">{title}</h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-white/70">{description}</p>
         </div>
-        <div className="shrink-0">
+        <div className="flex shrink-0 flex-wrap gap-2">
           {isAdmin ? (
-            <Button variant="primary" icon={<Plus size={16} />} onClick={() => setModal({ mode: "create" })}>
-              Add {singular}
-            </Button>
+            <>
+              {headerActions}
+              {allowCreate && (
+                <Button variant="primary" icon={<Plus size={16} />} onClick={() => setModal({ mode: "create" })}>
+                  Add {singular}
+                </Button>
+              )}
+            </>
           ) : (
             <Badge tone="blue">View only</Badge>
           )}
@@ -201,18 +219,20 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
             className={cn(inputBase, "h-10 pl-10")}
           />
         </div>
-        <div className="w-full sm:w-44">
-          <select
-            aria-label="Filter by status"
-            value={status}
-            onChange={(e) => { setStatus(e.target.value as Status | ""); setPage(0); }}
-            className={cn(inputBase, "h-10")}
-          >
-            <option value="">All statuses</option>
-            <option value="active">Active</option>
-            <option value="inactive">Inactive</option>
-          </select>
-        </div>
+        {showStatusFilter && (
+          <div className="w-full sm:w-44">
+            <select
+              aria-label="Filter by status"
+              value={status}
+              onChange={(e) => { setStatus(e.target.value as Status | ""); setPage(0); }}
+              className={cn(inputBase, "h-10")}
+            >
+              <option value="">All statuses</option>
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        )}
         {toolbarExtra && <div>{toolbarExtra}</div>}
       </div>
 
@@ -223,13 +243,20 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
           <DataTable
             columns={columns}
             rows={rows}
+            rowStyle={rowStyle}
             getRowId={(r) => r.id}
             isLoading={query.isLoading}
             isError={query.isError}
             errorMessage={query.error?.message}
             onRetry={() => void query.refetch()}
             emptyTitle={q || status ? "No matches" : `No ${title.toLowerCase()} yet`}
-            emptyHint={q || status ? "Try a different search or filter." : isAdmin ? `Use “Add ${singular}” to create the first one.` : undefined}
+            emptyHint={
+              q || status
+                ? "Try a different search or filter."
+                : isAdmin
+                  ? allowCreate ? `Use “Add ${singular}” to create the first one.` : "Use Bulk add to create the first ones."
+                  : undefined
+            }
             page={page}
             pageSize={PAGE_SIZE}
             hasNext={hasNext}
@@ -278,14 +305,16 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
                       )}
                       {isAdmin && (
                         <>
-                          <button
-                            type="button"
-                            aria-label={`Edit ${rowLabel(row)}`}
-                            onClick={() => setModal({ mode: "edit", row })}
-                            className={cn("p-2 text-slate-600 transition hover:bg-slate-100 dark:text-white/75 dark:hover:bg-white/10", focusRing)}
-                          >
-                            <Pencil size={16} />
-                          </button>
+                          {allowEdit && (
+                            <button
+                              type="button"
+                              aria-label={`Edit ${rowLabel(row)}`}
+                              onClick={() => setModal({ mode: "edit", row })}
+                              className={cn("p-2 text-slate-600 transition hover:bg-slate-100 dark:text-white/75 dark:hover:bg-white/10", focusRing)}
+                            >
+                              <Pencil size={16} />
+                            </button>
+                          )}
                           {(canDeleteRow?.(row) ?? true) && (
                             <button
                               type="button"

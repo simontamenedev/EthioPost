@@ -1,4 +1,3 @@
-
 import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime
@@ -24,6 +23,9 @@ class CRUDBase(Generic[ModelT]):
     - Deletes are soft deletes.
     - Writes are audited unless audited=False
       (used for the audit log itself).
+    - Writes commit by default. Pass commit=False to batch several writes into one
+      transaction (the row is flushed, so ids and audit entries exist); the caller must
+      then call db.commit(), or db.rollback() on failure.
     """
 
     def __init__(
@@ -97,12 +99,20 @@ class CRUDBase(Generic[ModelT]):
 
         return db.scalar(stmt) or 0
 
+    def _finish(self, db: Session, obj: ModelT, commit: bool) -> None:
+        if commit:
+            db.commit()
+        else:
+            db.flush()
+        db.refresh(obj)
+
     def create(
         self,
         db: Session,
         data: dict[str, Any],
         *,
         actor_id: uuid.UUID,
+        commit: bool = True,
     ) -> ModelT:
         obj = self.model(
             **data,
@@ -124,8 +134,7 @@ class CRUDBase(Generic[ModelT]):
                 new_values=snapshot(obj),
             )
 
-        db.commit()
-        db.refresh(obj)
+        self._finish(db, obj, commit)
 
         return obj
 
@@ -136,6 +145,7 @@ class CRUDBase(Generic[ModelT]):
         data: dict[str, Any],
         *,
         actor_id: uuid.UUID,
+        commit: bool = True,
     ) -> ModelT:
         old: dict[str, Any] = {}
         new: dict[str, Any] = {}
@@ -161,8 +171,7 @@ class CRUDBase(Generic[ModelT]):
                 new_values=new,
             )
 
-        db.commit()
-        db.refresh(obj)
+        self._finish(db, obj, commit)
 
         return obj
 
@@ -172,6 +181,7 @@ class CRUDBase(Generic[ModelT]):
         obj: ModelT,
         *,
         actor_id: uuid.UUID,
+        commit: bool = True,
     ) -> None:
         before = snapshot(obj) if self.audited else None
 
@@ -193,4 +203,7 @@ class CRUDBase(Generic[ModelT]):
                 },
             )
 
-        db.commit()
+        if commit:
+            db.commit()
+        else:
+            db.flush()

@@ -1674,3 +1674,501 @@
 2026-12-17 17:26:15,911 INFO [uvicorn.access] 127.0.0.1:63533 - "GET /api/v1/crm/overview HTTP/1.1" 401
 2026-12-17 17:26:15,932 INFO [uvicorn.access] 127.0.0.1:49296 - "GET /api/v1/dashboard/overview?date_from=2026-11-18&date_to=2026-12-17&top=10 HTTP/1.1" 401
 2026-12-17 17:26:15,935 INFO [uvicorn.access] 127.0.0.1:56265 - "GET /api/v1/dashboard/stats HTTP/1.1" 401
+2026-12-17 17:30:02,031 INFO [uvicorn.error] Shutting down
+2026-12-17 17:30:02,031 INFO [uvicorn.error] Shutting down
+2026-12-17 17:30:02,142 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-17 17:30:02,142 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-17 17:30:02,145 INFO [uvicorn.error] Application shutdown complete.
+2026-12-17 17:30:02,145 INFO [uvicorn.error] Application shutdown complete.
+2026-12-17 17:30:02,146 INFO [uvicorn.error] Finished server process [27204]
+2026-12-17 17:30:02,146 INFO [uvicorn.error] Finished server process [27204]
+2026-12-18 08:40:45,418 INFO [uvicorn.error] Started server process [9768]
+2026-12-18 08:40:45,418 INFO [uvicorn.error] Started server process [9768]
+2026-12-18 08:40:45,418 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 08:40:45,418 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 08:40:45,422 INFO [uvicorn.error] Application startup complete.
+2026-12-18 08:40:45,422 INFO [uvicorn.error] Application startup complete.
+2026-12-18 08:41:11,458 INFO [uvicorn.error] Shutting down
+2026-12-18 08:41:11,458 INFO [uvicorn.error] Shutting down
+2026-12-18 08:41:11,629 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 08:41:11,629 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 08:41:11,630 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 08:41:11,630 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 08:41:11,633 INFO [uvicorn.error] Finished server process [9768]
+2026-12-18 08:41:11,633 INFO [uvicorn.error] Finished server process [9768]
+2026-12-18 08:41:30,200 INFO [uvicorn.error] Started server process [4544]
+2026-12-18 08:41:30,200 INFO [uvicorn.error] Started server process [4544]
+2026-12-18 08:41:30,201 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 08:41:30,201 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 08:41:30,207 INFO [uvicorn.error] Application startup complete.
+2026-12-18 08:41:30,207 INFO [uvicorn.error] Application startup complete.
+2026-12-18 08:43:53,565 INFO [uvicorn.access] 127.0.0.1:50924 - "POST /api/v1/auth/login HTTP/1.1" 200
+2026-12-18 08:43:53,576 INFO [uvicorn.access] 127.0.0.1:50924 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 08:43:53,626 INFO [uvicorn.access] 127.0.0.1:50924 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 08:43:54,115 INFO [uvicorn.access] 127.0.0.1:50924 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 08:43:54,149 INFO [uvicorn.access] 127.0.0.1:51388 - "OPTIONS /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 08:43:54,586 INFO [uvicorn.access] 127.0.0.1:65035 - "OPTIONS /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 08:43:55,248 INFO [uvicorn.access] 127.0.0.1:65035 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 08:43:55,473 INFO [uvicorn.access] 127.0.0.1:52884 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 08:43:55,903 INFO [uvicorn.access] 127.0.0.1:53074 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 08:43:56,437 INFO [uvicorn.access] 127.0.0.1:53074 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 08:43:57,378 INFO [uvicorn.access] 127.0.0.1:53074 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 09:09:55,931 INFO [uvicorn.error] Shutting down
+2026-12-18 09:09:55,931 INFO [uvicorn.error] Shutting down
+2026-12-18 09:09:56,040 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:09:56,040 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:09:56,042 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:09:56,042 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:09:56,042 INFO [uvicorn.error] Finished server process [4544]
+2026-12-18 09:09:56,042 INFO [uvicorn.error] Finished server process [4544]
+2026-12-18 09:39:22,771 INFO [__main__] district created: GPO District
+2026-12-18 09:39:22,773 INFO [__main__] district created: Addis Ababa District
+2026-12-18 09:39:22,774 INFO [__main__] district created: Debre Berhan District
+2026-12-18 09:39:22,776 INFO [__main__] district created: Ambo District
+2026-12-18 09:39:22,777 INFO [__main__] district created: North District
+2026-12-18 09:39:22,779 INFO [__main__] district created: Hawassa District
+2026-12-18 09:39:22,783 INFO [__main__] district created: South District
+2026-12-18 09:39:22,785 INFO [__main__] district created: Central Ethiopia District
+2026-12-18 09:39:22,787 INFO [__main__] district created: Dire Dawa District
+2026-12-18 09:39:22,788 INFO [__main__] district created: Somali District
+2026-12-18 09:39:22,789 INFO [__main__] district created: Adama District
+2026-12-18 09:39:22,791 INFO [__main__] district created: Bale District
+2026-12-18 09:39:22,792 INFO [__main__] district created: Gojam District
+2026-12-18 09:39:22,793 INFO [__main__] district created: Gonder District
+2026-12-18 09:39:22,796 INFO [__main__] district created: Dessie District
+2026-12-18 09:39:22,800 INFO [__main__] district created: Afar District
+2026-12-18 09:39:22,801 INFO [__main__] district created: Nekemte District
+2026-12-18 09:39:22,803 INFO [__main__] district created: Assosa District
+2026-12-18 09:39:22,805 INFO [__main__] district created: Jimma District
+2026-12-18 09:39:22,807 INFO [__main__] district created: Gambela District
+2026-12-18 09:39:22,810 INFO [__main__] district created: South West District
+2026-12-18 09:39:22,857 INFO [__main__] seed done: 21 created, 0 already existed
+2026-12-18 09:40:55,486 INFO [uvicorn.error] Started server process [1876]
+2026-12-18 09:40:55,486 INFO [uvicorn.error] Started server process [1876]
+2026-12-18 09:40:55,487 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:40:55,487 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:40:55,491 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:40:55,491 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:52:42,770 INFO [uvicorn.error] Shutting down
+2026-12-18 09:52:42,770 INFO [uvicorn.error] Shutting down
+2026-12-18 09:52:42,880 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:52:42,880 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:52:42,882 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:52:42,882 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:52:42,882 INFO [uvicorn.error] Finished server process [1876]
+2026-12-18 09:52:42,882 INFO [uvicorn.error] Finished server process [1876]
+2026-12-18 09:52:48,763 INFO [uvicorn.error] Started server process [3956]
+2026-12-18 09:52:48,763 INFO [uvicorn.error] Started server process [3956]
+2026-12-18 09:52:48,763 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:52:48,763 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:52:48,767 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:52:48,767 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:53:00,053 INFO [uvicorn.error] Shutting down
+2026-12-18 09:53:00,053 INFO [uvicorn.error] Shutting down
+2026-12-18 09:53:00,162 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:53:00,162 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:53:00,163 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:53:00,163 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:53:00,164 INFO [uvicorn.error] Finished server process [3956]
+2026-12-18 09:53:00,164 INFO [uvicorn.error] Finished server process [3956]
+2026-12-18 09:53:06,623 INFO [uvicorn.error] Started server process [14708]
+2026-12-18 09:53:06,623 INFO [uvicorn.error] Started server process [14708]
+2026-12-18 09:53:06,624 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:53:06,624 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:53:06,627 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:53:06,627 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:53:35,041 INFO [uvicorn.error] Shutting down
+2026-12-18 09:53:35,041 INFO [uvicorn.error] Shutting down
+2026-12-18 09:53:35,151 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:53:35,151 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 09:53:35,151 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:53:35,151 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 09:53:35,152 INFO [uvicorn.error] Finished server process [14708]
+2026-12-18 09:53:35,152 INFO [uvicorn.error] Finished server process [14708]
+2026-12-18 09:53:42,361 INFO [uvicorn.error] Started server process [8292]
+2026-12-18 09:53:42,361 INFO [uvicorn.error] Started server process [8292]
+2026-12-18 09:53:42,363 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:53:42,363 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 09:53:42,367 INFO [uvicorn.error] Application startup complete.
+2026-12-18 09:53:42,367 INFO [uvicorn.error] Application startup complete.
+2026-12-18 10:05:47,872 INFO [uvicorn.access] 127.0.0.1:63751 - "POST /api/v1/auth/login HTTP/1.1" 200
+2026-12-18 10:05:47,879 INFO [uvicorn.access] 127.0.0.1:63751 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:05:47,899 INFO [uvicorn.access] 127.0.0.1:63751 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:05:48,203 INFO [uvicorn.access] 127.0.0.1:63751 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:05:48,376 INFO [uvicorn.access] 127.0.0.1:53856 - "OPTIONS /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:05:48,379 INFO [uvicorn.access] 127.0.0.1:60709 - "OPTIONS /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:05:48,571 INFO [uvicorn.access] 127.0.0.1:50931 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:05:48,842 INFO [uvicorn.access] 127.0.0.1:60709 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:05:48,853 INFO [uvicorn.access] 127.0.0.1:57869 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:05:52,913 INFO [uvicorn.access] 127.0.0.1:57869 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:05:53,629 INFO [uvicorn.access] 127.0.0.1:60709 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:05:57,237 INFO [uvicorn.access] 127.0.0.1:60709 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:05:57,262 INFO [uvicorn.access] 127.0.0.1:60709 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:06:20,667 INFO [uvicorn.access] 127.0.0.1:63618 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:06:20,672 INFO [uvicorn.access] 127.0.0.1:60793 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:06:20,677 INFO [uvicorn.access] 127.0.0.1:63618 - "OPTIONS /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:06:20,678 INFO [uvicorn.access] 127.0.0.1:56491 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:06:20,681 INFO [uvicorn.access] 127.0.0.1:60793 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:06:20,815 INFO [uvicorn.access] 127.0.0.1:63618 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:06:20,828 INFO [uvicorn.access] 127.0.0.1:60793 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:06:20,860 INFO [uvicorn.access] 127.0.0.1:64041 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:06:20,904 INFO [uvicorn.access] 127.0.0.1:62815 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:06:27,092 INFO [uvicorn.access] 127.0.0.1:50900 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:06:27,158 INFO [uvicorn.access] 127.0.0.1:50900 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:07:46,390 INFO [uvicorn.access] 127.0.0.1:61422 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:07:46,393 INFO [uvicorn.access] 127.0.0.1:57591 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:07:46,450 INFO [uvicorn.access] 127.0.0.1:51085 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:07:46,555 INFO [uvicorn.access] 127.0.0.1:53285 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:08:03,181 INFO [uvicorn.access] 127.0.0.1:61120 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:08:03,332 INFO [uvicorn.access] 127.0.0.1:52678 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:08:04,061 INFO [uvicorn.access] 127.0.0.1:52678 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:08:04,314 INFO [uvicorn.access] 127.0.0.1:52678 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:09:00,976 INFO [uvicorn.access] 127.0.0.1:62331 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:09:06,327 INFO [uvicorn.access] 127.0.0.1:60091 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:09:06,334 INFO [uvicorn.access] 127.0.0.1:51809 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:09:06,371 INFO [uvicorn.access] 127.0.0.1:54237 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:09:06,410 INFO [uvicorn.access] 127.0.0.1:58403 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:09:37,449 INFO [uvicorn.access] 127.0.0.1:61705 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:09:37,467 INFO [uvicorn.access] 127.0.0.1:54743 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:11:15,456 INFO [uvicorn.access] 127.0.0.1:62148 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:15:25,852 INFO [uvicorn.access] 127.0.0.1:57433 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2026-12-18 10:15:25,903 INFO [uvicorn.access] 127.0.0.1:57433 - "POST /api/v1/crm/organizations/bulk HTTP/1.1" 422
+2026-12-18 10:24:02,216 INFO [uvicorn.access] 127.0.0.1:53173 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:24:02,220 INFO [uvicorn.access] 127.0.0.1:62906 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:24:02,247 INFO [uvicorn.access] 127.0.0.1:62906 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:24:02,253 INFO [uvicorn.access] 127.0.0.1:53173 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:24:02,321 INFO [uvicorn.access] 127.0.0.1:53173 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:36:00,522 INFO [uvicorn.access] 127.0.0.1:62114 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:36:00,527 INFO [uvicorn.access] 127.0.0.1:60366 - "OPTIONS /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:36:00,530 INFO [uvicorn.access] 127.0.0.1:62114 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:36:00,575 INFO [uvicorn.access] 127.0.0.1:62114 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:36:00,767 INFO [uvicorn.access] 127.0.0.1:56681 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:36:00,831 INFO [uvicorn.access] 127.0.0.1:62114 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:37:32,512 INFO [uvicorn.access] 127.0.0.1:54865 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:37:32,517 INFO [uvicorn.access] 127.0.0.1:62385 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:37:32,745 INFO [uvicorn.access] 127.0.0.1:54865 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:37:32,749 INFO [uvicorn.access] 127.0.0.1:62385 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:37:32,808 INFO [uvicorn.access] 127.0.0.1:65220 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:37:52,217 INFO [uvicorn.access] 127.0.0.1:61590 - "OPTIONS /api/v1/crm/organizations?skip=10&limit=11 HTTP/1.1" 200
+2026-12-18 10:37:52,244 INFO [uvicorn.access] 127.0.0.1:61590 - "GET /api/v1/crm/organizations?skip=10&limit=11 HTTP/1.1" 200
+2026-12-18 10:37:58,333 INFO [uvicorn.access] 127.0.0.1:51985 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:37:58,335 INFO [uvicorn.access] 127.0.0.1:61496 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:37:58,365 INFO [uvicorn.access] 127.0.0.1:51985 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:37:58,367 INFO [uvicorn.access] 127.0.0.1:61496 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:38:01,668 INFO [uvicorn.access] 127.0.0.1:51985 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:38:01,714 INFO [uvicorn.access] 127.0.0.1:51985 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:38:15,470 INFO [uvicorn.access] 127.0.0.1:55702 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2026-12-18 10:38:15,602 INFO [uvicorn.access] 127.0.0.1:55702 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2026-12-18 10:38:15,694 INFO [uvicorn.access] 127.0.0.1:55702 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:38:15,715 INFO [uvicorn.access] 127.0.0.1:54481 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:38:15,728 INFO [uvicorn.access] 127.0.0.1:54557 - "GET /api/v1/crm/organizations?skip=10&limit=11 HTTP/1.1" 200
+2026-12-18 10:38:15,754 INFO [uvicorn.access] 127.0.0.1:58121 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:38:15,776 INFO [uvicorn.access] 127.0.0.1:58457 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:38:15,830 INFO [uvicorn.access] 127.0.0.1:53325 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:38:22,200 INFO [uvicorn.access] 127.0.0.1:60370 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:38:28,110 INFO [uvicorn.access] 127.0.0.1:60564 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:38:28,111 INFO [uvicorn.access] 127.0.0.1:55881 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:38:28,113 INFO [uvicorn.access] 127.0.0.1:62955 - "OPTIONS /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:38:28,114 INFO [uvicorn.access] 127.0.0.1:55143 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:38:28,118 INFO [uvicorn.access] 127.0.0.1:60564 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:38:28,120 INFO [uvicorn.access] 127.0.0.1:55358 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:38:28,206 INFO [uvicorn.access] 127.0.0.1:55881 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:38:28,232 INFO [uvicorn.access] 127.0.0.1:62955 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:38:28,239 INFO [uvicorn.access] 127.0.0.1:60564 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:38:28,324 INFO [uvicorn.access] 127.0.0.1:55358 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:38:45,749 INFO [uvicorn.access] 127.0.0.1:54538 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:39:36,516 INFO [uvicorn.access] 127.0.0.1:52255 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:39:36,645 INFO [uvicorn.access] 127.0.0.1:55722 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:39:37,376 INFO [uvicorn.access] 127.0.0.1:55722 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:39:37,439 INFO [uvicorn.access] 127.0.0.1:55722 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:39:45,126 INFO [uvicorn.access] 127.0.0.1:58490 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:43:30,872 INFO [uvicorn.access] 127.0.0.1:63398 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:43:30,908 INFO [uvicorn.access] 127.0.0.1:54969 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:43:30,914 INFO [uvicorn.access] 127.0.0.1:65442 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:43:31,013 INFO [uvicorn.access] 127.0.0.1:63398 - "GET /api/v1/dashboard/stats HTTP/1.1" 200
+2026-12-18 10:43:31,055 INFO [uvicorn.access] 127.0.0.1:54969 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:43:39,309 INFO [uvicorn.access] 127.0.0.1:52916 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:43:39,504 INFO [uvicorn.access] 127.0.0.1:52916 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:43:41,771 INFO [uvicorn.access] 127.0.0.1:54335 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:43:41,793 INFO [uvicorn.access] 127.0.0.1:65262 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:43:42,979 INFO [uvicorn.access] 127.0.0.1:54335 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:43:42,982 INFO [uvicorn.access] 127.0.0.1:65262 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:45:18,845 INFO [uvicorn.access] 127.0.0.1:62815 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:46:38,619 INFO [uvicorn.access] 127.0.0.1:53375 - "OPTIONS /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226 HTTP/1.1" 200
+2026-12-18 10:46:38,624 INFO [uvicorn.access] 127.0.0.1:61137 - "OPTIONS /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226/history HTTP/1.1" 200
+2026-12-18 10:46:38,630 INFO [uvicorn.access] 127.0.0.1:53375 - "OPTIONS /api/v1/crm/actions?organization_id=678f1f53-2111-4209-ac34-36f785c8f226&limit=50 HTTP/1.1" 200
+2026-12-18 10:46:38,633 INFO [uvicorn.access] 127.0.0.1:61137 - "OPTIONS /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 10:46:38,636 INFO [uvicorn.access] 127.0.0.1:63664 - "OPTIONS /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 10:46:38,735 INFO [uvicorn.access] 127.0.0.1:63664 - "GET /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226/history HTTP/1.1" 200
+2026-12-18 10:46:38,753 INFO [uvicorn.access] 127.0.0.1:51673 - "GET /api/v1/crm/actions?organization_id=678f1f53-2111-4209-ac34-36f785c8f226&limit=50 HTTP/1.1" 200
+2026-12-18 10:46:38,764 INFO [uvicorn.access] 127.0.0.1:58209 - "GET /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 10:46:38,768 INFO [uvicorn.access] 127.0.0.1:53375 - "GET /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226 HTTP/1.1" 200
+2026-12-18 10:47:12,440 INFO [uvicorn.access] 127.0.0.1:49795 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2026-12-18 10:47:12,489 INFO [uvicorn.access] 127.0.0.1:49574 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2026-12-18 10:47:12,590 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None
+2026-12-18 10:47:12,591 WARNING [app.api.routes.districts] Hi
+2026-12-18 10:47:12,602 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None
+2026-12-18 10:47:12,603 WARNING [app.api.routes.districts] Hi
+2026-12-18 10:47:12,619 INFO [uvicorn.access] 127.0.0.1:49574 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2026-12-18 10:47:12,624 INFO [uvicorn.access] 127.0.0.1:49795 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2026-12-18 10:47:16,590 INFO [uvicorn.access] 127.0.0.1:49574 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:48:06,512 INFO [uvicorn.access] 127.0.0.1:64103 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:48:06,515 INFO [uvicorn.access] 127.0.0.1:58912 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:48:06,519 INFO [uvicorn.access] 127.0.0.1:64103 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:48:06,567 INFO [uvicorn.access] 127.0.0.1:64103 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:48:06,576 INFO [uvicorn.access] 127.0.0.1:54431 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:48:06,593 INFO [uvicorn.access] 127.0.0.1:58912 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:48:47,509 INFO [uvicorn.access] 127.0.0.1:57029 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:48:47,524 INFO [uvicorn.access] 127.0.0.1:63893 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:48:47,526 INFO [uvicorn.access] 127.0.0.1:64616 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:48:48,364 INFO [uvicorn.access] 127.0.0.1:64616 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:48:48,385 INFO [uvicorn.access] 127.0.0.1:64616 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:49:42,489 INFO [uvicorn.access] 127.0.0.1:63995 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:49:42,496 INFO [uvicorn.access] 127.0.0.1:64463 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:49:42,498 INFO [uvicorn.access] 127.0.0.1:63995 - "OPTIONS /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:49:42,500 INFO [uvicorn.access] 127.0.0.1:55433 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:49:42,506 INFO [uvicorn.access] 127.0.0.1:64463 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:49:42,577 INFO [uvicorn.access] 127.0.0.1:62231 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:49:42,590 INFO [uvicorn.access] 127.0.0.1:63995 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:49:42,603 INFO [uvicorn.access] 127.0.0.1:64463 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:49:42,607 INFO [uvicorn.access] 127.0.0.1:55989 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:49:52,239 INFO [uvicorn.access] 127.0.0.1:60709 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:49:52,263 INFO [uvicorn.access] 127.0.0.1:49605 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:49:52,479 INFO [uvicorn.access] 127.0.0.1:61360 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:49:52,482 INFO [uvicorn.access] 127.0.0.1:58178 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:49:52,722 INFO [uvicorn.access] 127.0.0.1:49605 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 10:50:19,624 INFO [uvicorn.access] 127.0.0.1:58060 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:50:19,626 INFO [uvicorn.access] 127.0.0.1:63046 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:50:19,676 INFO [uvicorn.access] 127.0.0.1:63046 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:50:21,332 INFO [uvicorn.access] 127.0.0.1:63046 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:50:21,405 INFO [uvicorn.access] 127.0.0.1:63046 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2026-12-18 10:50:35,433 INFO [uvicorn.access] 127.0.0.1:58107 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:50:35,434 INFO [uvicorn.access] 127.0.0.1:50309 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:50:59,132 INFO [uvicorn.access] 127.0.0.1:52023 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:50:59,161 INFO [uvicorn.access] 127.0.0.1:51377 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:50:59,172 INFO [uvicorn.access] 127.0.0.1:55878 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:50:59,307 INFO [uvicorn.access] 127.0.0.1:49301 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:50:59,420 INFO [uvicorn.access] 127.0.0.1:62977 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:52:02,436 INFO [uvicorn.access] 127.0.0.1:64135 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:52:02,442 INFO [uvicorn.access] 127.0.0.1:54791 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:52:02,458 INFO [uvicorn.access] 127.0.0.1:51521 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:52:02,617 INFO [uvicorn.access] 127.0.0.1:56069 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 10:53:50,805 INFO [uvicorn.access] 127.0.0.1:58616 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:53:50,814 INFO [uvicorn.access] 127.0.0.1:58752 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:53:50,833 INFO [uvicorn.access] 127.0.0.1:54125 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2026-12-18 10:53:51,752 INFO [uvicorn.access] 127.0.0.1:54125 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:56:01,495 INFO [uvicorn.access] 127.0.0.1:58287 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:56:01,503 INFO [uvicorn.access] 127.0.0.1:51717 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:56:31,986 INFO [uvicorn.access] 127.0.0.1:51066 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2026-12-18 10:56:32,105 INFO [uvicorn.access] 127.0.0.1:51066 - "POST /api/v1/crm/organizations/bulk HTTP/1.1" 201
+2026-12-18 10:56:32,116 INFO [uvicorn.access] 127.0.0.1:51066 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:56:32,167 INFO [uvicorn.access] 127.0.0.1:60002 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 10:56:32,189 INFO [uvicorn.access] 127.0.0.1:57387 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2026-12-18 10:56:32,197 INFO [uvicorn.access] 127.0.0.1:51066 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 10:56:32,206 INFO [uvicorn.access] 127.0.0.1:64186 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 10:56:32,208 INFO [uvicorn.access] 127.0.0.1:59693 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2026-12-18 10:56:32,232 INFO [uvicorn.access] 127.0.0.1:60002 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 10:56:32,242 INFO [uvicorn.access] 127.0.0.1:57387 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 10:56:32,246 INFO [uvicorn.access] 127.0.0.1:51066 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 10:56:32,350 INFO [uvicorn.access] 127.0.0.1:53826 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 11:02:28,864 INFO [uvicorn.error] Shutting down
+2026-12-18 11:02:28,864 INFO [uvicorn.error] Shutting down
+2026-12-18 11:02:28,975 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:02:28,975 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:02:28,980 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:02:28,980 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:02:28,982 INFO [uvicorn.error] Finished server process [8292]
+2026-12-18 11:02:28,982 INFO [uvicorn.error] Finished server process [8292]
+2026-12-18 11:02:38,072 INFO [uvicorn.error] Started server process [20888]
+2026-12-18 11:02:38,072 INFO [uvicorn.error] Started server process [20888]
+2026-12-18 11:02:38,073 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:02:38,073 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:02:38,077 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:02:38,077 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:03:13,935 INFO [uvicorn.error] Shutting down
+2026-12-18 11:03:13,935 INFO [uvicorn.error] Shutting down
+2026-12-18 11:03:14,045 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:03:14,045 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:03:14,046 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:03:14,046 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:03:14,047 INFO [uvicorn.error] Finished server process [20888]
+2026-12-18 11:03:14,047 INFO [uvicorn.error] Finished server process [20888]
+2026-12-18 11:03:21,710 INFO [uvicorn.error] Started server process [12172]
+2026-12-18 11:03:21,710 INFO [uvicorn.error] Started server process [12172]
+2026-12-18 11:03:21,711 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:03:21,711 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:03:21,715 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:03:21,715 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:03:21,716 INFO [uvicorn.error] Shutting down
+2026-12-18 11:03:21,716 INFO [uvicorn.error] Shutting down
+2026-12-18 11:03:21,821 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:03:21,821 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:03:21,822 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:03:21,822 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:03:21,824 INFO [uvicorn.error] Finished server process [12172]
+2026-12-18 11:03:21,824 INFO [uvicorn.error] Finished server process [12172]
+2026-12-18 11:03:29,130 INFO [uvicorn.error] Started server process [5140]
+2026-12-18 11:03:29,130 INFO [uvicorn.error] Started server process [5140]
+2026-12-18 11:03:29,131 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:03:29,131 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:03:29,136 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:03:29,136 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:03:37,792 INFO [uvicorn.error] Shutting down
+2026-12-18 11:03:37,792 INFO [uvicorn.error] Shutting down
+2026-12-18 11:03:37,901 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:03:37,901 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:03:37,903 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:03:37,903 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:03:37,904 INFO [uvicorn.error] Finished server process [5140]
+2026-12-18 11:03:37,904 INFO [uvicorn.error] Finished server process [5140]
+2026-12-18 11:03:53,221 INFO [uvicorn.error] Started server process [16576]
+2026-12-18 11:03:53,221 INFO [uvicorn.error] Started server process [16576]
+2026-12-18 11:03:53,223 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:03:53,223 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:03:53,228 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:03:53,228 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:04:25,124 INFO [uvicorn.error] Shutting down
+2026-12-18 11:04:25,124 INFO [uvicorn.error] Shutting down
+2026-12-18 11:04:25,233 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:04:25,233 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:04:25,235 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:04:25,235 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:04:25,235 INFO [uvicorn.error] Finished server process [16576]
+2026-12-18 11:04:25,235 INFO [uvicorn.error] Finished server process [16576]
+2026-12-18 11:04:33,961 INFO [uvicorn.error] Started server process [15028]
+2026-12-18 11:04:33,961 INFO [uvicorn.error] Started server process [15028]
+2026-12-18 11:04:33,962 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:04:33,962 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:04:33,965 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:04:33,965 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:04:46,982 INFO [uvicorn.error] Shutting down
+2026-12-18 11:04:46,982 INFO [uvicorn.error] Shutting down
+2026-12-18 11:04:47,091 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:04:47,091 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:04:47,092 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:04:47,092 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:04:47,093 INFO [uvicorn.error] Finished server process [15028]
+2026-12-18 11:04:47,093 INFO [uvicorn.error] Finished server process [15028]
+2026-12-18 11:04:55,745 INFO [uvicorn.error] Started server process [19188]
+2026-12-18 11:04:55,745 INFO [uvicorn.error] Started server process [19188]
+2026-12-18 11:04:55,746 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:04:55,746 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:04:55,751 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:04:55,751 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:04:55,752 INFO [uvicorn.error] Shutting down
+2026-12-18 11:04:55,752 INFO [uvicorn.error] Shutting down
+2026-12-18 11:04:55,863 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:04:55,863 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:04:55,864 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:04:55,864 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:04:55,865 INFO [uvicorn.error] Finished server process [19188]
+2026-12-18 11:04:55,865 INFO [uvicorn.error] Finished server process [19188]
+2026-12-18 11:05:03,544 INFO [uvicorn.error] Started server process [2188]
+2026-12-18 11:05:03,544 INFO [uvicorn.error] Started server process [2188]
+2026-12-18 11:05:03,545 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:05:03,545 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:05:03,549 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:05:03,549 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:05:33,463 INFO [uvicorn.error] Shutting down
+2026-12-18 11:05:33,463 INFO [uvicorn.error] Shutting down
+2026-12-18 11:05:33,571 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:05:33,571 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:05:33,573 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:05:33,573 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:05:33,574 INFO [uvicorn.error] Finished server process [2188]
+2026-12-18 11:05:33,574 INFO [uvicorn.error] Finished server process [2188]
+2026-12-18 11:05:42,316 INFO [uvicorn.error] Started server process [21092]
+2026-12-18 11:05:42,316 INFO [uvicorn.error] Started server process [21092]
+2026-12-18 11:05:42,317 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:05:42,317 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:05:42,322 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:05:42,322 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:06:03,776 INFO [uvicorn.error] Shutting down
+2026-12-18 11:06:03,776 INFO [uvicorn.error] Shutting down
+2026-12-18 11:06:03,885 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:06:03,885 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:06:03,886 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:06:03,886 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:06:03,887 INFO [uvicorn.error] Finished server process [21092]
+2026-12-18 11:06:03,887 INFO [uvicorn.error] Finished server process [21092]
+2026-12-18 11:06:11,515 INFO [uvicorn.error] Started server process [6000]
+2026-12-18 11:06:11,515 INFO [uvicorn.error] Started server process [6000]
+2026-12-18 11:06:11,516 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:06:11,516 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:06:11,520 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:06:11,520 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:06:32,671 INFO [uvicorn.error] Shutting down
+2026-12-18 11:06:32,671 INFO [uvicorn.error] Shutting down
+2026-12-18 11:06:32,781 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:06:32,781 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:06:32,783 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:06:32,783 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:06:32,784 INFO [uvicorn.error] Finished server process [6000]
+2026-12-18 11:06:32,784 INFO [uvicorn.error] Finished server process [6000]
+2026-12-18 11:06:41,078 INFO [uvicorn.error] Started server process [2100]
+2026-12-18 11:06:41,078 INFO [uvicorn.error] Started server process [2100]
+2026-12-18 11:06:41,080 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:06:41,080 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:06:41,086 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:06:41,086 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:08:32,242 INFO [uvicorn.error] Shutting down
+2026-12-18 11:08:32,242 INFO [uvicorn.error] Shutting down
+2026-12-18 11:08:32,352 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:08:32,352 INFO [uvicorn.error] Waiting for application shutdown.
+2026-12-18 11:08:32,354 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:08:32,354 INFO [uvicorn.error] Application shutdown complete.
+2026-12-18 11:08:32,355 INFO [uvicorn.error] Finished server process [2100]
+2026-12-18 11:08:32,355 INFO [uvicorn.error] Finished server process [2100]
+2026-12-18 11:08:39,843 INFO [uvicorn.error] Started server process [18272]
+2026-12-18 11:08:39,843 INFO [uvicorn.error] Started server process [18272]
+2026-12-18 11:08:39,844 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:08:39,844 INFO [uvicorn.error] Waiting for application startup.
+2026-12-18 11:08:39,850 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:08:39,850 INFO [uvicorn.error] Application startup complete.
+2026-12-18 11:10:58,362 INFO [uvicorn.access] 127.0.0.1:50634 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 11:10:58,989 INFO [uvicorn.access] 127.0.0.1:50634 - "GET /api/v1/crm/scoring-config HTTP/1.1" 401
+2026-12-18 11:11:59,245 INFO [uvicorn.access] 127.0.0.1:61502 - "POST /api/v1/auth/login HTTP/1.1" 200
+2026-12-18 11:11:59,252 INFO [uvicorn.access] 127.0.0.1:61502 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 11:11:59,272 INFO [uvicorn.access] 127.0.0.1:61502 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 11:11:59,885 INFO [uvicorn.access] 127.0.0.1:61502 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 11:12:00,458 INFO [uvicorn.access] 127.0.0.1:57871 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 11:12:00,706 INFO [uvicorn.access] 127.0.0.1:54170 - "GET /api/v1/dashboard/overview?date_from=2026-11-19&date_to=2026-12-18&top=10 HTTP/1.1" 200
+2026-12-18 11:12:02,565 INFO [uvicorn.access] 127.0.0.1:54170 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 11:12:02,602 INFO [uvicorn.access] 127.0.0.1:57871 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 11:12:02,673 INFO [uvicorn.access] 127.0.0.1:52165 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 11:12:12,984 INFO [uvicorn.access] 127.0.0.1:57822 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 11:12:12,992 INFO [uvicorn.access] 127.0.0.1:63077 - "OPTIONS /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 11:12:12,994 INFO [uvicorn.access] 127.0.0.1:58264 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 11:12:12,996 INFO [uvicorn.access] 127.0.0.1:57822 - "OPTIONS /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 11:12:13,004 INFO [uvicorn.access] 127.0.0.1:63077 - "OPTIONS /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 11:12:13,142 INFO [uvicorn.access] 127.0.0.1:57822 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 11:12:13,150 INFO [uvicorn.access] 127.0.0.1:58264 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 11:12:13,203 INFO [uvicorn.access] 127.0.0.1:63134 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 11:12:13,236 INFO [uvicorn.access] 127.0.0.1:63077 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 11:12:43,505 INFO [uvicorn.access] 127.0.0.1:50175 - "OPTIONS /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226 HTTP/1.1" 200
+2026-12-18 11:12:43,513 INFO [uvicorn.access] 127.0.0.1:50175 - "OPTIONS /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226/history HTTP/1.1" 200
+2026-12-18 11:12:43,514 INFO [uvicorn.access] 127.0.0.1:64796 - "OPTIONS /api/v1/crm/actions?organization_id=678f1f53-2111-4209-ac34-36f785c8f226&limit=50 HTTP/1.1" 200
+2026-12-18 11:12:43,516 INFO [uvicorn.access] 127.0.0.1:50885 - "OPTIONS /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 11:12:43,521 INFO [uvicorn.access] 127.0.0.1:50175 - "OPTIONS /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 11:12:43,621 INFO [uvicorn.access] 127.0.0.1:50885 - "GET /api/v1/crm/actions?organization_id=678f1f53-2111-4209-ac34-36f785c8f226&limit=50 HTTP/1.1" 200
+2026-12-18 11:12:43,639 INFO [uvicorn.access] 127.0.0.1:64796 - "GET /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226/history HTTP/1.1" 200
+2026-12-18 11:12:43,656 INFO [uvicorn.access] 127.0.0.1:50175 - "GET /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 11:12:43,784 INFO [uvicorn.access] 127.0.0.1:60295 - "GET /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226 HTTP/1.1" 200
+2026-12-18 11:13:08,172 INFO [uvicorn.access] 127.0.0.1:55932 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 11:18:43,575 INFO [uvicorn.access] 127.0.0.1:54187 - "GET /api/v1/crm/actions?organization_id=678f1f53-2111-4209-ac34-36f785c8f226&limit=50 HTTP/1.1" 200
+2026-12-18 11:18:43,597 INFO [uvicorn.access] 127.0.0.1:58852 - "GET /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226/history HTTP/1.1" 200
+2026-12-18 11:18:43,601 INFO [uvicorn.access] 127.0.0.1:50495 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 11:18:43,738 INFO [uvicorn.access] 127.0.0.1:64240 - "GET /api/v1/audit-logs/CrmOrganization/678f1f53-2111-4209-ac34-36f785c8f226?limit=50 HTTP/1.1" 200
+2026-12-18 11:18:43,790 INFO [uvicorn.access] 127.0.0.1:52061 - "GET /api/v1/crm/organizations/678f1f53-2111-4209-ac34-36f785c8f226 HTTP/1.1" 200
+2026-12-18 11:19:46,736 INFO [uvicorn.access] 127.0.0.1:53345 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2026-12-18 11:19:46,740 INFO [uvicorn.access] 127.0.0.1:62259 - "GET /api/v1/auth/me HTTP/1.1" 200
+2026-12-18 11:19:46,744 INFO [uvicorn.access] 127.0.0.1:53913 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 11:19:46,777 INFO [uvicorn.access] 127.0.0.1:53913 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2026-12-18 11:19:52,121 INFO [uvicorn.access] 127.0.0.1:61800 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 11:19:52,146 INFO [uvicorn.access] 127.0.0.1:50763 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 11:19:52,165 INFO [uvicorn.access] 127.0.0.1:57301 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 11:19:52,269 INFO [uvicorn.access] 127.0.0.1:49421 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200
+2026-12-18 11:20:37,281 INFO [uvicorn.access] 127.0.0.1:55448 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5/history HTTP/1.1" 200
+2026-12-18 11:20:37,286 INFO [uvicorn.access] 127.0.0.1:53877 - "GET /api/v1/crm/actions?organization_id=91c9197e-afd1-41ad-bc92-914089f807d5&limit=50 HTTP/1.1" 200
+2026-12-18 11:20:37,291 INFO [uvicorn.access] 127.0.0.1:55212 - "GET /api/v1/crm/organizations/91c9197e-afd1-41ad-bc92-914089f807d5 HTTP/1.1" 200
+2026-12-18 11:20:37,297 INFO [uvicorn.access] 127.0.0.1:65293 - "GET /api/v1/audit-logs/CrmOrganization/91c9197e-afd1-41ad-bc92-914089f807d5?limit=50 HTTP/1.1" 200

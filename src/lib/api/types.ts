@@ -300,7 +300,7 @@ export interface TargetPerformance {
 // ServiceTypeTargetDetail.district_targets[]: make sure it has
 //   monthly_targets: { month: number; percent: Num; target_value: Num }[]
 export type CrmStage =
-  | "prospect" | "invitation_submitted" | "discussion_pending" | "proposal_submitted" | "under_review"
+  | "prospect" | "invitation_submitted" | "discussion_pending" | "proposal_submitted" | "under_review" | "proposal_presented"
   | "negotiation" | "agreement_pending" | "agreement_signed" | "pilot_designed" | "pilot_conducted"
   | "operating" | "postponed" | "rejected";
 export type CrmTier = "tier_1" | "tier_2" | "tier_3";
@@ -309,34 +309,12 @@ export type CrmOrgType =
 
 export type CrmUseCase = { id: string; name: string };
 
-export type CrmOrganization = {
-  id: string;
-  name: string;
-  org_type: CrmOrgType | null;
-  owner_id: string | null;
-  stage: CrmStage;
-  tier: CrmTier | null;
-  status_description: string | null;
-  blocker: string | null;
-  annual_value_etb: string | null; // Decimal arrives as a string
-  success_probability: number | null;
-  reach_score: number | null;
-  need_score: number | null;
-  network_fit_score: number | null;
-  ease_score: number | null;
-  revenue_score: number | null;
-  weighted_score: string | null;
-  url: string | null;
-  notes: string | null;
-  use_cases: CrmUseCase[];
-  created_at: string;
-  updated_at: string;
-};
 
 export type CrmContact = {
   id: string; organization_id: string; full_name: string;
-  position: string | null; phone: string | null; email: string | null;
+  position: string | null; phone: string | null; email: string | null; is_last_contact: boolean;
 };
+
 
 export type CrmOrganizationDetail = CrmOrganization & {
   contacts: CrmContact[];
@@ -347,19 +325,67 @@ export type CrmOrganizationDetail = CrmOrganization & {
 
 export type CrmStageHistory = {
   id: string; organization_id: string; from_stage: CrmStage | null; to_stage: CrmStage;
-  created_by: string | null; created_at: string;
+  note: string | null; created_by: string | null; created_at: string;
 };
-
 export type CrmAction = {
   id: string; organization_id: string; assigned_to_id: string | null; contact_id: string | null;
-  description: string; due_date: string | null; completed_at: string | null;
+  assigned_to: CrmOwner | null; workstream: { id: string; name: string } | null;
+  description: string; priority: string | null; risk_level: string | null;
+  start_date: string | null; due_date: string | null; completed_at: string | null;
+};
+
+
+
+export type Bucket = { key: string | null; count: number; value_etb: string };
+export type CrmOverview = {
+  totals: { organizations: number; pipeline_value_etb: string; weighted_pipeline_etb: string; operating: number; agreements_signed: number };
+  by_stage: Bucket[]; by_tier: Bucket[]; by_type: Bucket[];
+  actions: { open: number; overdue: number; due_next_7_days: number; completed_last_30_days: number };
+  top_organizations: Pick<CrmOrganization, "id" | "name" | "stage" | "tier" | "weighted_score" | "annual_value_etb">[];
+  recent_stage_changes: { organization_id: string; organization_name: string; from_stage: CrmStage | null; to_stage: CrmStage; changed_at: string }[];
+};
+
+
+
+export type CrmOwner = { id: string; full_name: string; user_id: string | null };
+
+export type CrmOrganization = {
+  id: string;
+  ref_no: number | null;
+  name: string;
+  org_type: CrmOrgType | null;
+  owner_id: string | null;
+  owner: CrmOwner | null;
+  stage: CrmStage;
+  tier: CrmTier | null;
+  status_description: string | null;
+  next_action: string | null;
+  next_action_date: string | null;
+  blocker: string | null;
+  annual_value_etb: string | null;
+  success_probability: number | null;
+  weighted_value_etb: string | null;
+  reach_score: number | null;
+  need_score: number | null;
+  network_fit_score: number | null;
+  ease_score: number | null;
+  revenue_score: number | null;
+  weighted_score: string | null;
+  url: string | null;
+  notes: string | null;
+  use_cases: CrmUseCase[];
+  use_cases_text: string;
+  created_at: string;
+  updated_at: string;
 };
 
 export type CrmOrganizationPayload = {
   name: string;
   org_type: CrmOrgType | null;
-  stage?: CrmStage; // create only; changes go through POST /stage
+  stage?: CrmStage; // create only; single PATCH rejects it
   tier: CrmTier | null;
+  owner_id?: string | null;
+  owner_name?: string | null; // created on the spot if new (send owner_id OR owner_name)
   status_description: string | null;
   blocker: string | null;
   annual_value_etb: number | null;
@@ -371,13 +397,34 @@ export type CrmOrganizationPayload = {
   revenue_score: number | null;
   url: string | null;
   notes: string | null;
+  use_case_ids?: string[];
 };
 
-export type Bucket = { key: string | null; count: number; value_etb: string };
-export type CrmOverview = {
-  totals: { organizations: number; pipeline_value_etb: string; weighted_pipeline_etb: string; operating: number; agreements_signed: number };
-  by_stage: Bucket[]; by_tier: Bucket[]; by_type: Bucket[];
-  actions: { open: number; overdue: number; due_next_7_days: number; completed_last_30_days: number };
-  top_organizations: Pick<CrmOrganization, "id" | "name" | "stage" | "tier" | "weighted_score" | "annual_value_etb">[];
-  recent_stage_changes: { organization_id: string; organization_name: string; from_stage: CrmStage | null; to_stage: CrmStage; changed_at: string }[];
+// ---- bulk ----
+export type BulkCreateItem = CrmOrganizationPayload;
+export type BulkUpdateItem = Partial<CrmOrganizationPayload> & {
+  id: string;
+  stage?: CrmStage;        // allowed in bulk update; writes a stage-history row
+  stage_note?: string | null;
 };
+export type BulkOrganizationResult = { organizations: CrmOrganization[]; created_owners: CrmOwner[] };
+export type BulkRowError = { row: number; organization: string; field: string; message: string };
+
+
+// add
+export type CrmScoringConfig = {
+  id: string | null; // null = built-in defaults, nothing saved yet
+  reach_weight: string | number; need_weight: string | number; network_fit_weight: string | number;
+  ease_weight: string | number; revenue_weight: string | number;
+  tier_1_min: string | number; tier_2_min: string | number;
+  tier_1_color: string; tier_2_color: string; tier_3_color: string;
+  rescored_organizations: number;
+};
+export type CrmScoringConfigPayload = Omit<CrmScoringConfig, "id" | "rescored_organizations" | `${string}_weight` | "tier_1_min" | "tier_2_min"> & {
+  reach_weight: number; need_weight: number; network_fit_weight: number; ease_weight: number;
+  revenue_weight: number; tier_1_min: number; tier_2_min: number;
+};
+
+
+
+

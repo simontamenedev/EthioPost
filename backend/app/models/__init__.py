@@ -15,7 +15,10 @@ from app.models.service_type import ServiceType
 from app.models.commission_rule import CommissionRule
 from app.models.service_target import DistrictTarget, DistrictTargetMonth, ServiceTypeTarget, ServiceTypeTargetItem
 from app.models.service_target_period import ServiceTypeTargetPeriod
-from app.models.crm import CrmAction, CrmContact, CrmOrganization, CrmStageHistory, CrmUseCase
+from app.models.crm import (
+    CrmAccountOwner, CrmAction, CrmContact, CrmOrganization, CrmScoringConfig, CrmStageHistory,
+    CrmUseCase, CrmWorkstream,
+)
 
 __all__ = [
     "Agent", "Branch", "District", "Status", "User", "UserRole", "AuditLog",
@@ -23,5 +26,6 @@ __all__ = [
     "ImportBatch", "CommissionRate",
     "FinancialServiceProvider", "ServiceType", "CommissionRule",
     "ServiceTypeTarget", "ServiceTypeTargetItem", "DistrictTarget", "DistrictTargetMonth", "ServiceTypeTargetPeriod",
-    "CrmAction", "CrmContact", "CrmOrganization", "CrmStageHistory", "CrmUseCase",
+    "CrmAccountOwner", "CrmAction", "CrmContact", "CrmOrganization", "CrmScoringConfig",
+    "CrmStageHistory", "CrmUseCase", "CrmWorkstream",
 ]
