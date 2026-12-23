@@ -5,7 +5,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ChevronDown, Plus, Trash2, X } from "lucide-react";
+import { ChevronDown, Mail, Plus, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { Button } from "../../../../components/ui/button";
@@ -247,6 +247,26 @@ async function fetchAllOrganizations(): Promise<CrmOrganization[]> {
     if (page.length < 200) break;
   }
   return all;
+}
+
+/** Opens a pre-filled draft in the user's email app. Nothing is saved or sent automatically. */
+function blockerMailto(c: Cells): string {
+  const stage = STAGE_OPTIONS.find((o) => o.value === c.stage)?.label ?? c.stage;
+  const subject = `Intervention needed: ${c.name.trim() || "organization"}`;
+  const body = [
+    "Hello,",
+    "",
+    "We need your help with a blocker.",
+    "",
+    `Organization: ${c.name || "—"}`,
+    `Owner: ${c.owner || "—"}`,
+    `Stage: ${stage || "—"}`,
+    `Blocker: ${c.blocker.trim()}`,
+    `Next action: ${c.next_action || "—"} ${c.next_action_date}`.trim(),
+    "",
+    "Thank you.",
+  ].join("\r\n");
+  return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // ───────────────────────── use-case picker (checkbox list) ─────────────────────────
@@ -593,6 +613,14 @@ function Grid({
                             {...common} type="text" inputMode={c.kind === "number" ? "decimal" : undefined}
                             value={val} onChange={(e) => setCell(row.key, c.key, e.target.value)}
                           />
+                        )}
+                        {c.key === "blocker" && val.trim() && (
+                          <a
+                            href={blockerMailto(row.cells)}
+                            className="flex items-center gap-1 px-2 pb-1 text-[11px] font-medium text-[#2c317b] hover:underline dark:text-sky-300"
+                          >
+                            <Mail size={11} /> Email for intervention
+                          </a>
                         )}
                       </td>
                     );
