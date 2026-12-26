@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { get, useForm, useWatch, type DefaultValues, type FieldValues, type Path, type PathValue } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { z } from "zod";
@@ -13,8 +13,8 @@ export type FieldOption = { value: string; label: string };
 export type FieldConfig<T extends FieldValues> = {
   name: Path<T>;
   label: string;
-  /** "number" stores a real number (not a string); "multiselect" stores a string[] of option values. */
-  type?: "text" | "email" | "password" | "textarea" | "select" | "date" | "number" | "multiselect";
+  /** "number" stores a real number; "multiselect" stores a string[]; "custom" uses `render`. */
+  type?: "text" | "email" | "password" | "textarea" | "select" | "date" | "number" | "multiselect" | "custom";
   placeholder?: string;
   hint?: string;
   autoComplete?: string;
@@ -26,6 +26,10 @@ export type FieldConfig<T extends FieldValues> = {
   resetOn?: Path<T>;
   /** only render in these modes (e.g. password on create) */
   modes?: Array<"create" | "edit">;
+  /** hide the field unless this returns true */
+  visible?: (values: T) => boolean;
+  /** the control for type "custom"; `set` can write any form value */
+  render?: (form: { values: T; set: (name: Path<T>, value: unknown) => void }) => ReactNode;
 };
 
 type EntityFormProps<T extends FieldValues> = {
@@ -58,14 +62,18 @@ export function EntityForm<T extends FieldValues>({
     if (firstField) setFocus(firstField);
   }, [firstField, setFocus]);
 
+  const set = (name: Path<T>, value: unknown) =>
+    setValue(name, value as PathValue<T, Path<T>>, { shouldDirty: true });
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-3">
-      <div className="grid  gap-2 sm:grid-cols-2">
-        {fields.map((field) => {
+      <div className="grid gap-2 sm:grid-cols-2">
+        {fields.filter((f) => f.visible?.(values) ?? true).map((field) => {
           const id = `field-${field.name}`;
           const errorId = `${id}-error`;
           const message = (get(errors, field.name) as { message?: string } | undefined)?.message;
           const options = typeof field.options === "function" ? field.options(values) : (field.options ?? []);
+          const grouped = field.type === "multiselect" || field.type === "custom";
 
           const common = {
             id,
@@ -85,16 +93,14 @@ export function EntityForm<T extends FieldValues>({
           const selected = (get(values, field.name) as string[] | undefined) ?? [];
 
           return (
-            <div key={field.name} className={cn(field.span === 2 || field.type === "textarea" || field.type === "multiselect" ? "sm:col-span-2" : "")}>
-              <label
-                id={`${id}-label`}
-                htmlFor={field.type === "multiselect" ? undefined : id}
-                className={labelClass}
-              >
+            <div key={field.name} className={cn(field.span === 2 || field.type === "textarea" || grouped ? "sm:col-span-2" : "")}>
+              <label id={`${id}-label`} htmlFor={grouped ? undefined : id} className={labelClass}>
                 {field.label}
               </label>
 
-              {field.type === "textarea" ? (
+              {field.type === "custom" ? (
+                field.render?.({ values, set })
+              ) : field.type === "textarea" ? (
                 <textarea
                   rows={2}
                   placeholder={field.placeholder}

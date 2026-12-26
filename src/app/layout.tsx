@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import "./tenant-theme.css";
 import type { ReactNode } from "react";
 import { CommissionDataProvider } from "../components/commission-data";
 import { ThemeProvider as NextThemesProvider } from "next-themes";

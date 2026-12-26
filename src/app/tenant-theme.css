@@ -1,0 +1,76 @@
+/* Dark mode and tenant colors for pages that only have light classes.
+   An element with its own dark: class of the same kind is left alone. */
+html.dark { color-scheme: dark; --app-ink: rgb(255 255 255 / 0.9); --app-paper: #161a4f; --app-surface: #161a4f; --app-page: #0d1040; --app-line: rgb(255 255 255 / 0.12); }
+html.dark body { background-color: var(--app-page); color: rgb(255 255 255 / 0.9); }
+
+/* backgrounds */
+html.dark .bg-white:not([class*="dark:bg-"]),
+html.dark .bg-white\/90:not([class*="dark:bg-"]) { background-color: var(--app-surface); }
+html.dark .bg-slate-50:not([class*="dark:bg-"]),
+html.dark .bg-gray-50:not([class*="dark:bg-"]) { background-color: var(--app-page); }
+html.dark .bg-slate-100:not([class*="dark:bg-"]),
+html.dark .bg-gray-100:not([class*="dark:bg-"]),
+html.dark .bg-black\/\[0\.02\]:not([class*="dark:bg-"]),
+html.dark .bg-black\/\[0\.03\]:not([class*="dark:bg-"]),
+html.dark .bg-black\/\[0\.04\]:not([class*="dark:bg-"]),
+html.dark .bg-black\/5:not([class*="dark:bg-"]) { background-color: rgb(255 255 255 / 0.06); }
+html.dark .bg-black\/\[0\.06\]:not([class*="dark:bg-"]),
+html.dark .bg-black\/\[0\.07\]:not([class*="dark:bg-"]),
+html.dark .bg-black\/10:not([class*="dark:bg-"]),
+html.dark .bg-slate-200:not([class*="dark:bg-"]) { background-color: rgb(255 255 255 / 0.12); }
+html.dark .hover\:bg-black\/5:hover:not([class*="dark:hover:bg-"]),
+html.dark .hover\:bg-black\/\[0\.03\]:hover:not([class*="dark:hover:bg-"]),
+html.dark .hover\:bg-black\/\[0\.025\]:hover:not([class*="dark:hover:bg-"]),
+html.dark .hover\:bg-slate-50:hover:not([class*="dark:hover:bg-"]),
+html.dark .hover\:bg-slate-100:hover:not([class*="dark:hover:bg-"]) { background-color: rgb(255 255 255 / 0.08); }
+
+/* text */
+html.dark .text-black:not([class*="dark:text-"]),
+html.dark .text-black\/80:not([class*="dark:text-"]),
+html.dark .text-black\/70:not([class*="dark:text-"]),
+html.dark .text-slate-900:not([class*="dark:text-"]),
+html.dark .text-slate-800:not([class*="dark:text-"]),
+html.dark .text-slate-700:not([class*="dark:text-"]),
+html.dark .text-gray-900:not([class*="dark:text-"]),
+html.dark .text-gray-800:not([class*="dark:text-"]),
+html.dark .text-gray-700:not([class*="dark:text-"]) { color: rgb(255 255 255 / 0.9); }
+html.dark .text-black\/60:not([class*="dark:text-"]),
+html.dark .text-black\/55:not([class*="dark:text-"]),
+html.dark .text-black\/50:not([class*="dark:text-"]),
+html.dark .text-black\/45:not([class*="dark:text-"]),
+html.dark .text-black\/40:not([class*="dark:text-"]),
+html.dark .text-slate-600:not([class*="dark:text-"]),
+html.dark .text-slate-500:not([class*="dark:text-"]),
+html.dark .text-gray-600:not([class*="dark:text-"]),
+html.dark .text-gray-500:not([class*="dark:text-"]) { color: rgb(255 255 255 / 0.62); }
+html.dark .hover\:text-black:hover:not([class*="dark:hover:text-"]) { color: #ffffff; }
+html.dark .text-\[var\(--brand\)\]:not([class*="dark:text-"]),
+html.dark .text-\[\#2c317b\]:not([class*="dark:text-"]),
+html.dark .text-\[\#1b4d3e\]:not([class*="dark:text-"]) { color: var(--brand-accent-on-dark, #f3ad1c); }
+html.dark .text-red-600:not([class*="dark:text-"]),
+html.dark .text-red-700:not([class*="dark:text-"]) { color: #f87171; }
+
+/* borders */
+html.dark .border-black\/5:not([class*="dark:border-"]),
+html.dark .border-black\/10:not([class*="dark:border-"]),
+html.dark .border-black\/15:not([class*="dark:border-"]),
+html.dark .border-black\/20:not([class*="dark:border-"]),
+html.dark .border-slate-200:not([class*="dark:border-"]),
+html.dark .border-slate-300:not([class*="dark:border-"]) { border-color: var(--app-line); }
+html.dark .divide-black\/5 > * { border-color: var(--app-line); }
+
+/* form controls */
+html.dark :is(select, textarea, input:not([type="checkbox"], [type="radio"], [type="color"])):not([class*="dark:bg-"], .bg-transparent) {
+  background-color: var(--app-surface); color: #fff; border-color: rgb(255 255 255 / 0.2);
+}
+html.dark option { background-color: var(--app-surface); }
+
+/* hardcoded blue / green follow the tenant */
+html .bg-\[\#2c317b\] { background-color: var(--brand, #2c317b); }
+
+/* charts */
+html.dark .recharts-cartesian-axis-tick-value { fill: rgb(255 255 255 / 0.65); }
+html.dark .recharts-cartesian-grid line { stroke: var(--app-line); }
+html.dark .recharts-tooltip-cursor { fill: rgb(255 255 255 / 0.06); }
+html.dark :is(rect, path)[fill="var(--brand)"] { fill: color-mix(in srgb, var(--brand) 55%, white); }
+html.dark circle[stroke="var(--brand)"] { stroke: color-mix(in srgb, var(--brand) 55%, white); }

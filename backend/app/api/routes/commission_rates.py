@@ -3,7 +3,7 @@ import uuid
 from fastapi import APIRouter, Query, status
 from sqlalchemy import func
 
-from app.api.deps import AdminUser, CurrentUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import conflict, get_or_404
 from app.core.enums import Status
 from app.crud import commission_rate_crud
@@ -12,7 +12,17 @@ from app.schemas.commission_rate import CommissionRateCreate, CommissionRateRead
 from sqlalchemy import select
 from app.models import ServiceType
 from app.models.commission_rate import commission_rate_service_types as link
-router = APIRouter(prefix="/commission-rates", tags=["commission-rates"])
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
+router = APIRouter(prefix="/commission-rates", tags=["commission-rates"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("commission_rates", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("commission_rates", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("commission_rates", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("commission_rates", "delete"))]
 
 
 def _resolve_service_types(db, ids: list[uuid.UUID]) -> list[ServiceType]:
@@ -49,7 +59,7 @@ def _ensure_unique_name(db, name: str, exclude_id: uuid.UUID | None = None) -> N
 @router.get("", response_model=list[CommissionRateRead])
 def list_commission_rates(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     status_: Status | None = Query(None, alias="status"),
@@ -64,12 +74,12 @@ def list_commission_rates(
 
 
 @router.get("/{rate_id}", response_model=CommissionRateRead)
-def get_commission_rate(rate_id: uuid.UUID, db: DbSession, _: CurrentUser) -> CommissionRate:
+def get_commission_rate(rate_id: uuid.UUID, db: DbSession, _: CanView) -> CommissionRate:
     return get_or_404(commission_rate_crud, db, rate_id, "Commission rate")
 
 
 @router.post("", response_model=CommissionRateRead, status_code=status.HTTP_201_CREATED)
-def create_commission_rate(payload: CommissionRateCreate, db: DbSession, admin: AdminUser) -> CommissionRate:
+def create_commission_rate(payload: CommissionRateCreate, db: DbSession, admin: CanCreate) -> CommissionRate:
     _ensure_unique_name(db, payload.service_name)
     types = _resolve_service_types(db, payload.service_type_ids)
     _ensure_types_free(db, types)
@@ -81,7 +91,7 @@ def create_commission_rate(payload: CommissionRateCreate, db: DbSession, admin: 
 
 @router.patch("/{rate_id}", response_model=CommissionRateRead)
 def update_commission_rate(
-    rate_id: uuid.UUID, payload: CommissionRateUpdate, db: DbSession, admin: AdminUser
+    rate_id: uuid.UUID, payload: CommissionRateUpdate, db: DbSession, admin: CanUpdate
 ) -> CommissionRate:
     rate = get_or_404(commission_rate_crud, db, rate_id, "Commission rate")
     data = payload.model_dump(exclude_unset=True, exclude={"service_type_ids"})
@@ -96,7 +106,7 @@ def update_commission_rate(
 
 
 @router.delete("/{rate_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_commission_rate(rate_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_commission_rate(rate_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     """Safe: transactions keep their own rate snapshot."""
     rate = get_or_404(commission_rate_crud, db, rate_id, "Commission rate")
     commission_rate_crud.soft_delete(db, rate, actor_id=admin.id)

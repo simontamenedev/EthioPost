@@ -1,3 +1,5 @@
+import { UserFormValues } from "../../app/features/users/schema";
+
 export type Status = "active" | "inactive";
 export type UserRole = "admin" | "user";
 
@@ -10,7 +12,7 @@ type Audit = {
   updated_by: string | null;
 };
 
-export type User = Audit & { name: string; username: string; email: string; role: UserRole };
+
 export type District = Audit & { name: string; description: string | null,audit:AuditStamp | null,branch_count: string,agent_count:string,parent_id: string | null,parent_name: string | null,children: DistrictChild[] };
 export type Branch = Audit & { name: string; description: string | null; district_id: string,audit:AuditStamp | null,agent_count:string,district:{ id: string; name: string } };
 export type Agent = Audit & {
@@ -43,15 +45,7 @@ export type AgentPayload = {
   district_id: string;
   status: Status;
 };
-export type UserCreatePayload = {
-  name: string;
-  username: string;
-  email: string;
-  password: string;
-  role: UserRole;
-  status: Status;
-};
-export type UserUpdatePayload = Partial<UserCreatePayload>;
+
 
 export type ListParams = {
   skip?: number;
@@ -432,3 +426,51 @@ export type CrmScoringConfigPayload = Omit<CrmScoringConfig, "id" | "rescored_or
 
 
 
+// Put these in lib/api/types.ts, replacing the old User, UserCreatePayload and UserUpdatePayload.
+
+export type Role = "platform_admin" | "tenant_admin" | "fund_manager" | "field_officer" | "auditor" | "user";
+export type BranchScope = "all" | "region" | "selected";
+export type Permissions = Record<string, string[]>;
+
+export type User = {
+  id: string;
+  name: string;
+  username: string;
+  email: string;
+  role: Role;
+  status: "active" | "inactive";
+  tenant_id: string | null;
+  branch_scope: BranchScope;
+  region_ids: string[];
+  branch_ids: string[];
+  permissions: Permissions | null;
+  last_login_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type UserCreatePayload = {
+  name: string;
+  username: string;
+  email: string;
+  password: string;
+  role: Role;
+  status: User["status"];
+  tenant_id: string | null;
+  branch_scope: BranchScope;
+  region_ids: string[];
+  branch_ids: string[];
+};
+
+export type UserUpdatePayload = Partial<UserCreatePayload>;
+
+export type BranchNode = { id: string | null; name: string; branches: { id: string; name: string }[] };
+export type Activity = {
+  id: string;
+  action: string;
+  description: string | null;
+  ip_address: string | null;
+  created_at: string;
+};
+
+export type RoleInfo = { role: Role; label: string; description: string; assignable: boolean };

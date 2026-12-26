@@ -6,7 +6,7 @@ from decimal import Decimal
 from fastapi import APIRouter, Query, status
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import AdminUser, CurrentUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import bad_request, conflict, get_or_404
 from app.core.enums import CommissionType, Status, UserRole
 from app.crud import commission_rule_crud, fsp_crud, service_type_crud
@@ -15,8 +15,18 @@ from app.schemas.commission_rule import (
     CommissionRuleCreate, CommissionRuleDetail, CommissionRuleRead, CommissionRuleUpdate,
 )
 from app.services.audit_stamp import audit_stamp
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
 
-router = APIRouter(prefix="/commission-rules", tags=["commission-rules"])
+router = APIRouter(prefix="/commission-rules", tags=["commission-rules"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("commission_rules", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("commission_rules", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("commission_rules", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("commission_rules", "delete"))]
 
 _LOADS = (selectinload(CommissionRule.fsp), selectinload(CommissionRule.service_type))
 _FIELDS = (
@@ -79,7 +89,7 @@ def _validate(db, d: dict, exclude_id: uuid.UUID | None = None) -> None:
 @router.get("", response_model=list[CommissionRuleRead])
 def list_commission_rules(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     status_: Status | None = Query(None, alias="status"),
@@ -101,7 +111,7 @@ def list_commission_rules(
 
 
 @router.get("/{rule_id}", response_model=CommissionRuleDetail)
-def get_commission_rule(rule_id: uuid.UUID, db: DbSession, user: CurrentUser) -> CommissionRuleDetail:
+def get_commission_rule(rule_id: uuid.UUID, db: DbSession, user: CanView) -> CommissionRuleDetail:
     rule = get_or_404(commission_rule_crud, db, rule_id, "Commission rule")
     return CommissionRuleDetail.model_validate(rule).model_copy(update={
         "audit": audit_stamp(db, rule) if user.role == UserRole.ADMIN else None,
@@ -109,7 +119,7 @@ def get_commission_rule(rule_id: uuid.UUID, db: DbSession, user: CurrentUser) ->
 
 
 @router.post("", response_model=CommissionRuleRead, status_code=status.HTTP_201_CREATED)
-def create_commission_rule(payload: CommissionRuleCreate, db: DbSession, admin: AdminUser) -> CommissionRule:
+def create_commission_rule(payload: CommissionRuleCreate, db: DbSession, admin: CanCreate) -> CommissionRule:
     data = _clean(payload.model_dump())
     _validate(db, data)
     if data["commission_type"] is CommissionType.FLAT:
@@ -119,7 +129,7 @@ def create_commission_rule(payload: CommissionRuleCreate, db: DbSession, admin: 
 
 @router.patch("/{rule_id}", response_model=CommissionRuleRead)
 def update_commission_rule(
-    rule_id: uuid.UUID, payload: CommissionRuleUpdate, db: DbSession, admin: AdminUser
+    rule_id: uuid.UUID, payload: CommissionRuleUpdate, db: DbSession, admin: CanUpdate
 ) -> CommissionRule:
     rule = get_or_404(commission_rule_crud, db, rule_id, "Commission rule")
     data = _clean(payload.model_dump(exclude_unset=True))
@@ -131,7 +141,7 @@ def update_commission_rule(
 
 
 @router.delete("/{rule_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_commission_rule(rule_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_commission_rule(rule_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     """Safe: transactions keep their own rate snapshot."""
     rule = get_or_404(commission_rule_crud, db, rule_id, "Commission rule")
     commission_rule_crud.soft_delete(db, rule, actor_id=admin.id)

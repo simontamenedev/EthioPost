@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import selectinload
 
 from app.api.audit import build_stamp, is_admin
-from app.api.deps import AdminUser, CurrentUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import conflict, get_or_404
 from app.core.enums import AuditAction
 from app.crud import (
@@ -28,8 +28,18 @@ from app.schemas.crm import (
     ScoringConfigRead, ScoringConfigUpdate, StageChange, StageHistoryRead, TopOrganization,
     UseCaseCreate, UseCaseRead, UseCaseUpdate, WorkstreamCreate, WorkstreamRead, WorkstreamUpdate,
 )
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
 
-router = APIRouter(prefix="/crm", tags=["crm"])
+router = APIRouter(prefix="/crm", tags=["crm"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("crm", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("crm", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("crm", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("crm", "delete"))]
 
 ORG = CrmOrganization
 CLOSED_STAGES = (CrmStage.REJECTED, CrmStage.POSTPONED)
@@ -419,7 +429,7 @@ def _reload(db, ids: list[uuid.UUID]) -> list[CrmOrganization]:
 @router.get("/organizations", response_model=list[OrganizationRead])
 def list_organizations(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     stage: CrmStage | None = None,
@@ -454,7 +464,7 @@ def list_organizations(
 
 @router.post("/organizations/bulk", response_model=BulkOrganizationResult, status_code=status.HTTP_201_CREATED)
 def bulk_create_organizations(
-    payload: BulkOrganizationCreate, db: DbSession, admin: AdminUser
+    payload: BulkOrganizationCreate, db: DbSession, admin: CanCreate
 ) -> dict:
     """Create many organizations at once. All or nothing: if any row is invalid, nothing is saved and
     every bad row is listed. Owners given by `owner_name` that do not exist yet are registered."""
@@ -478,7 +488,7 @@ def bulk_create_organizations(
 
 @router.patch("/organizations/bulk", response_model=BulkOrganizationResult)
 def bulk_update_organizations(
-    payload: BulkOrganizationUpdate, db: DbSession, admin: AdminUser
+    payload: BulkOrganizationUpdate, db: DbSession, admin: CanUpdate
 ) -> dict:
     """Update many organizations at once (each item: its id plus only the fields to change).
     All or nothing. A stage change writes a stage-history row. New `owner_name`s are registered."""
@@ -505,7 +515,7 @@ def bulk_update_organizations(
 
 
 @router.get("/organizations/{organization_id}", response_model=OrganizationDetail)
-def get_organization(organization_id: uuid.UUID, db: DbSession, user: CurrentUser) -> OrganizationDetail:
+def get_organization(organization_id: uuid.UUID, db: DbSession, user: CanView) -> OrganizationDetail:
     org = get_or_404(organization_crud, db, organization_id, "Organization")
     open_ = (CrmAction.organization_id == organization_id, CrmAction.completed_at.is_(None))
     contacts = contact_crud.get_multi(
@@ -523,7 +533,7 @@ def get_organization(organization_id: uuid.UUID, db: DbSession, user: CurrentUse
 
 
 @router.post("/organizations", response_model=OrganizationRead, status_code=status.HTTP_201_CREATED)
-def create_organization(payload: OrganizationCreate, db: DbSession, admin: AdminUser) -> CrmOrganization:
+def create_organization(payload: OrganizationCreate, db: DbSession, admin: CanCreate) -> CrmOrganization:
     if _name_taken(db, organization_crud, ORG.name, payload.name):
         raise conflict("An organization with this name already exists")
     _exists(account_owner_crud, db, payload.owner_id, "Account owner")
@@ -534,7 +544,7 @@ def create_organization(payload: OrganizationCreate, db: DbSession, admin: Admin
 
 @router.patch("/organizations/{organization_id}", response_model=OrganizationRead)
 def update_organization(
-    organization_id: uuid.UUID, payload: OrganizationUpdate, db: DbSession, admin: AdminUser
+    organization_id: uuid.UUID, payload: OrganizationUpdate, db: DbSession, admin: CanUpdate
 ) -> CrmOrganization:
     org = get_or_404(organization_crud, db, organization_id, "Organization")
     data = payload.model_dump(exclude_unset=True, exclude={"use_case_ids"})
@@ -547,7 +557,7 @@ def update_organization(
 
 @router.post("/organizations/{organization_id}/stage", response_model=OrganizationRead)
 def change_stage(
-    organization_id: uuid.UUID, payload: StageChange, db: DbSession, admin: AdminUser
+    organization_id: uuid.UUID, payload: StageChange, db: DbSession, admin: CanUpdate
 ) -> CrmOrganization:
     org = get_or_404(organization_crud, db, organization_id, "Organization")
     if org.stage == payload.to_stage:
@@ -558,7 +568,7 @@ def change_stage(
 
 
 @router.get("/organizations/{organization_id}/history", response_model=list[StageHistoryRead])
-def stage_history(organization_id: uuid.UUID, db: DbSession, _: CurrentUser) -> list[CrmStageHistory]:
+def stage_history(organization_id: uuid.UUID, db: DbSession, _: CanView) -> list[CrmStageHistory]:
     get_or_404(organization_crud, db, organization_id, "Organization")
     return stage_history_crud.get_multi(
         db, CrmStageHistory.organization_id == organization_id, skip=0, limit=200,
@@ -566,14 +576,14 @@ def stage_history(organization_id: uuid.UUID, db: DbSession, _: CurrentUser) -> 
 
 
 @router.delete("/organizations/{organization_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_organization(organization_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_organization(organization_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     org = get_or_404(organization_crud, db, organization_id, "Organization")
     organization_crud.soft_delete(db, org, actor_id=admin.id)
 
 
 # ───────────────────────── contacts ─────────────────────────
 @router.get("/organizations/{organization_id}/contacts", response_model=list[ContactRead])
-def list_contacts(organization_id: uuid.UUID, db: DbSession, _: CurrentUser) -> list[CrmContact]:
+def list_contacts(organization_id: uuid.UUID, db: DbSession, _: CanView) -> list[CrmContact]:
     get_or_404(organization_crud, db, organization_id, "Organization")
     return contact_crud.get_multi(
         db, CrmContact.organization_id == organization_id, skip=0, limit=200,
@@ -586,7 +596,7 @@ def list_contacts(organization_id: uuid.UUID, db: DbSession, _: CurrentUser) -> 
     response_model=ContactRead, status_code=status.HTTP_201_CREATED,
 )
 def create_contact(
-    organization_id: uuid.UUID, payload: ContactCreate, db: DbSession, admin: AdminUser
+    organization_id: uuid.UUID, payload: ContactCreate, db: DbSession, admin: CanCreate
 ) -> CrmContact:
     get_or_404(organization_crud, db, organization_id, "Organization")
     if payload.is_last_contact:
@@ -595,7 +605,7 @@ def create_contact(
 
 
 @router.patch("/contacts/{contact_id}", response_model=ContactRead)
-def update_contact(contact_id: uuid.UUID, payload: ContactUpdate, db: DbSession, admin: AdminUser) -> CrmContact:
+def update_contact(contact_id: uuid.UUID, payload: ContactUpdate, db: DbSession, admin: CanUpdate) -> CrmContact:
     contact = get_or_404(contact_crud, db, contact_id, "Contact")
     data = payload.model_dump(exclude_unset=True)
     if data.get("is_last_contact"):
@@ -604,7 +614,7 @@ def update_contact(contact_id: uuid.UUID, payload: ContactUpdate, db: DbSession,
 
 
 @router.delete("/contacts/{contact_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_contact(contact_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_contact(contact_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     contact = get_or_404(contact_crud, db, contact_id, "Contact")
     contact_crud.soft_delete(db, contact, actor_id=admin.id)
 
@@ -613,7 +623,7 @@ def delete_contact(contact_id: uuid.UUID, db: DbSession, admin: AdminUser) -> No
 @router.get("/actions", response_model=list[ActionRead])
 def list_actions(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     organization_id: uuid.UUID | None = None,
@@ -648,7 +658,7 @@ def list_actions(
 
 
 @router.post("/actions", response_model=ActionRead, status_code=status.HTTP_201_CREATED)
-def create_action(payload: ActionCreate, db: DbSession, admin: AdminUser) -> CrmAction:
+def create_action(payload: ActionCreate, db: DbSession, admin: CanCreate) -> CrmAction:
     get_or_404(organization_crud, db, payload.organization_id, "Organization")
     _check_contact(db, payload.contact_id, payload.organization_id)
     _check_action_refs(db, payload.model_dump())
@@ -658,7 +668,7 @@ def create_action(payload: ActionCreate, db: DbSession, admin: AdminUser) -> Crm
 
 
 @router.patch("/actions/{action_id}", response_model=ActionRead)
-def update_action(action_id: uuid.UUID, payload: ActionUpdate, db: DbSession, admin: AdminUser) -> CrmAction:
+def update_action(action_id: uuid.UUID, payload: ActionUpdate, db: DbSession, admin: CanUpdate) -> CrmAction:
     action = get_or_404(action_crud, db, action_id, "Action")
     data = payload.model_dump(exclude_unset=True)
     _check_contact(db, data.get("contact_id"), action.organization_id)
@@ -673,7 +683,7 @@ def update_action(action_id: uuid.UUID, payload: ActionUpdate, db: DbSession, ad
 
 
 @router.post("/actions/{action_id}/complete", response_model=ActionRead)
-def complete_action(action_id: uuid.UUID, db: DbSession, admin: AdminUser) -> CrmAction:
+def complete_action(action_id: uuid.UUID, db: DbSession, admin: CanUpdate) -> CrmAction:
     action = get_or_404(action_crud, db, action_id, "Action")
     if action.completed_at:
         raise conflict("Action is already completed")
@@ -683,7 +693,7 @@ def complete_action(action_id: uuid.UUID, db: DbSession, admin: AdminUser) -> Cr
 
 
 @router.post("/actions/{action_id}/reopen", response_model=ActionRead)
-def reopen_action(action_id: uuid.UUID, db: DbSession, admin: AdminUser) -> CrmAction:
+def reopen_action(action_id: uuid.UUID, db: DbSession, admin: CanUpdate) -> CrmAction:
     action = get_or_404(action_crud, db, action_id, "Action")
     if not action.completed_at:
         raise conflict("Action is not completed")
@@ -693,7 +703,7 @@ def reopen_action(action_id: uuid.UUID, db: DbSession, admin: AdminUser) -> CrmA
 
 
 @router.delete("/actions/{action_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_action(action_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_action(action_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     action = get_or_404(action_crud, db, action_id, "Action")
     organization_id = action.organization_id
     action_crud.soft_delete(db, action, actor_id=admin.id)
@@ -703,7 +713,7 @@ def delete_action(action_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None
 # ───────────────────────── account owners / assignment holders ─────────────────────────
 @router.get("/owners", response_model=list[OwnerRead])
 def list_owners(
-    db: DbSession, _: CurrentUser,
+    db: DbSession, _: CanView,
     skip: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=200),
     q: str | None = None,
 ) -> list[CrmAccountOwner]:
@@ -714,14 +724,14 @@ def list_owners(
 
 
 @router.post("/owners", response_model=OwnerRead, status_code=status.HTTP_201_CREATED)
-def create_owner(payload: OwnerCreate, db: DbSession, admin: AdminUser) -> CrmAccountOwner:
+def create_owner(payload: OwnerCreate, db: DbSession, admin: CanCreate) -> CrmAccountOwner:
     if _name_taken(db, account_owner_crud, CrmAccountOwner.full_name, payload.full_name):
         raise conflict("An owner with this name already exists")
     return account_owner_crud.create(db, payload.model_dump(), actor_id=admin.id)
 
 
 @router.patch("/owners/{owner_id}", response_model=OwnerRead)
-def update_owner(owner_id: uuid.UUID, payload: OwnerUpdate, db: DbSession, admin: AdminUser) -> CrmAccountOwner:
+def update_owner(owner_id: uuid.UUID, payload: OwnerUpdate, db: DbSession, admin: CanUpdate) -> CrmAccountOwner:
     owner = get_or_404(account_owner_crud, db, owner_id, "Owner")
     data = payload.model_dump(exclude_unset=True)
     name = data.get("full_name")
@@ -731,7 +741,7 @@ def update_owner(owner_id: uuid.UUID, payload: OwnerUpdate, db: DbSession, admin
 
 
 @router.delete("/owners/{owner_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_owner(owner_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_owner(owner_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     owner = get_or_404(account_owner_crud, db, owner_id, "Owner")
     if organization_crud.count(db, ORG.owner_id == owner_id) or action_crud.count(
         db, CrmAction.assigned_to_id == owner_id
@@ -743,7 +753,7 @@ def delete_owner(owner_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
 # ───────────────────────── workstreams ─────────────────────────
 @router.get("/workstreams", response_model=list[WorkstreamRead])
 def list_workstreams(
-    db: DbSession, _: CurrentUser,
+    db: DbSession, _: CanView,
     skip: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=200),
     q: str | None = None,
 ) -> list[CrmWorkstream]:
@@ -752,7 +762,7 @@ def list_workstreams(
 
 
 @router.post("/workstreams", response_model=WorkstreamRead, status_code=status.HTTP_201_CREATED)
-def create_workstream(payload: WorkstreamCreate, db: DbSession, admin: AdminUser) -> CrmWorkstream:
+def create_workstream(payload: WorkstreamCreate, db: DbSession, admin: CanCreate) -> CrmWorkstream:
     if _name_taken(db, workstream_crud, CrmWorkstream.name, payload.name):
         raise conflict("A workstream with this name already exists")
     return workstream_crud.create(db, payload.model_dump(), actor_id=admin.id)
@@ -760,7 +770,7 @@ def create_workstream(payload: WorkstreamCreate, db: DbSession, admin: AdminUser
 
 @router.patch("/workstreams/{workstream_id}", response_model=WorkstreamRead)
 def update_workstream(
-    workstream_id: uuid.UUID, payload: WorkstreamUpdate, db: DbSession, admin: AdminUser
+    workstream_id: uuid.UUID, payload: WorkstreamUpdate, db: DbSession, admin: CanUpdate
 ) -> CrmWorkstream:
     workstream = get_or_404(workstream_crud, db, workstream_id, "Workstream")
     data = payload.model_dump(exclude_unset=True)
@@ -771,7 +781,7 @@ def update_workstream(
 
 
 @router.delete("/workstreams/{workstream_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_workstream(workstream_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_workstream(workstream_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     workstream = get_or_404(workstream_crud, db, workstream_id, "Workstream")
     if action_crud.count(db, CrmAction.workstream_id == workstream_id):
         raise conflict("Workstream is still used by actions; reassign them first")
@@ -781,7 +791,7 @@ def delete_workstream(workstream_id: uuid.UUID, db: DbSession, admin: AdminUser)
 # ───────────────────────── use cases ─────────────────────────
 @router.get("/use-cases", response_model=list[UseCaseRead])
 def list_use_cases(
-    db: DbSession, _: CurrentUser,
+    db: DbSession, _: CanView,
     skip: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=200),
     q: str | None = None,
 ) -> list[CrmUseCase]:
@@ -790,14 +800,14 @@ def list_use_cases(
 
 
 @router.post("/use-cases", response_model=UseCaseRead, status_code=status.HTTP_201_CREATED)
-def create_use_case(payload: UseCaseCreate, db: DbSession, admin: AdminUser) -> CrmUseCase:
+def create_use_case(payload: UseCaseCreate, db: DbSession, admin: CanCreate) -> CrmUseCase:
     if _name_taken(db, use_case_crud, CrmUseCase.name, payload.name):
         raise conflict("A use case with this name already exists")
     return use_case_crud.create(db, payload.model_dump(), actor_id=admin.id)
 
 
 @router.patch("/use-cases/{use_case_id}", response_model=UseCaseRead)
-def update_use_case(use_case_id: uuid.UUID, payload: UseCaseUpdate, db: DbSession, admin: AdminUser) -> CrmUseCase:
+def update_use_case(use_case_id: uuid.UUID, payload: UseCaseUpdate, db: DbSession, admin: CanUpdate) -> CrmUseCase:
     use_case = get_or_404(use_case_crud, db, use_case_id, "Use case")
     data = payload.model_dump(exclude_unset=True)
     name = data.get("name")
@@ -807,7 +817,7 @@ def update_use_case(use_case_id: uuid.UUID, payload: UseCaseUpdate, db: DbSessio
 
 
 @router.delete("/use-cases/{use_case_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_use_case(use_case_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_use_case(use_case_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     use_case = get_or_404(use_case_crud, db, use_case_id, "Use case")
     if organization_crud.count(db, ORG.use_cases.any(CrmUseCase.id == use_case_id)):
         raise conflict("Use case is still linked to organizations; unlink it first")
@@ -816,7 +826,7 @@ def delete_use_case(use_case_id: uuid.UUID, db: DbSession, admin: AdminUser) -> 
 
 # ───────────────────────── scoring configuration ─────────────────────────
 @router.get("/scoring-config", response_model=ScoringConfigRead)
-def get_scoring_config(db: DbSession, _: CurrentUser) -> ScoringConfigRead:
+def get_scoring_config(db: DbSession, _: CanView) -> ScoringConfigRead:
     """Weights, tier cut-offs and tier colors. Falls back to the matrix defaults until one is saved."""
     cfg = _current_config(db)
     return ScoringConfigRead.model_validate(cfg) if cfg else ScoringConfigRead.defaults()
@@ -824,7 +834,7 @@ def get_scoring_config(db: DbSession, _: CurrentUser) -> ScoringConfigRead:
 
 @router.put("/scoring-config", response_model=ScoringConfigRead)
 def put_scoring_config(
-    payload: ScoringConfigUpdate, db: DbSession, admin: AdminUser,
+    payload: ScoringConfigUpdate, db: DbSession, admin: CanUpdate,
     recalculate: bool = Query(
         False, description="Also re-score every organization that has all five scores (overwrites their tier)"
     ),
@@ -854,7 +864,7 @@ def _buckets(db, column, order: list | None = None) -> list[Bucket]:
 
 
 @router.get("/overview", response_model=CrmOverview)
-def overview(db: DbSession, _: CurrentUser) -> CrmOverview:
+def overview(db: DbSession, _: CanView) -> CrmOverview:
     """One call that feeds every dashboard widget. Split into smaller endpoints later if needed."""
     today = date.today()
     now = datetime.now(UTC)

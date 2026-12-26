@@ -13,10 +13,10 @@ import { EntityForm, type FieldConfig } from "./entity-form";
 import { Modal } from "./modal";
 import { focusRing, inputBase } from "./styles";
 import { ListParams, Status } from "../../lib/api/types";
-import { useIsAdmin } from "../../lib/auth/use-auth";
 import { useDebouncedValue } from "../../lib/hooks/use-debounced-value";
 import { errorMessage } from "../../lib/api/client";
 import { cn } from "../../lib/utils";
+import { usePermissions } from "../../hooks/use-permissions";
 
 const PAGE_SIZE = 10;
 
@@ -35,6 +35,8 @@ type ResourceManagerProps<TRow extends { id: string }, TForm extends FieldValues
   /** "district" → "Add district", "District created" … */
   singular: string;
   searchPlaceholder?: string;
+  /** permission module, e.g. "districts" */
+  module?: Module;
 
   columns: Column<TRow>[];
   useList: (params: ListParams) => QueryLike<TRow>;
@@ -72,7 +74,7 @@ type ResourceManagerProps<TRow extends { id: string }, TForm extends FieldValues
   allowCreate?: boolean;
   /** false hides the pencil icon in the actions column (default true). */
   allowEdit?: boolean;
-  /** Extra buttons in the page header for admins (e.g. Bulk add / Bulk edit). */
+  /** Extra buttons in the page header for users who can create (e.g. Bulk add / Bulk edit). */
   headerActions?: ReactNode;
   /** false hides the Active/Inactive filter (default true). */
   showStatusFilter?: boolean;
@@ -81,14 +83,14 @@ type ResourceManagerProps<TRow extends { id: string }, TForm extends FieldValues
 type ModalState<TRow> = { mode: "create" } | { mode: "edit"; row: TRow } | null;
 
 export function ResourceManager<TRow extends { id: string }, TForm extends FieldValues, TCreate, TUpdate>({
-  title, description, singular, searchPlaceholder = "Search…",
+  title, description, singular, searchPlaceholder = "Search…", module,
   columns, useList, createMutation, updateMutation, deleteMutation,
   createSchema, updateSchema, fields, emptyValues, toFormValues, toCreatePayload, toUpdatePayload,
   rowLabel, canDeleteRow, toolbarExtra, summary, resetPageKey,
   modalSize = "md", renderDetail, renderExpanded, rowStyle,
   allowCreate = true, allowEdit = true, headerActions, showStatusFilter = true,
 }: ResourceManagerProps<TRow, TForm, TCreate, TUpdate>) {
-  const isAdmin = useIsAdmin();
+  const { canCreate, canUpdate, canDelete } = usePermissions(module);
 
   const [page, setPage] = useState(0);
   // Reset to the first page when an external filter changes (no effect needed).
@@ -173,7 +175,8 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
   const schema = mode === "edit" ? (updateSchema ?? createSchema) : createSchema;
 
   // The expand chevron lives in its own first column, so it no longer counts as an action.
-  const showActions = isAdmin || !!renderDetail;
+  const showActions = canUpdate || canDelete || !!renderDetail;
+  const viewOnly = !canCreate && !canUpdate && !canDelete;
   const isViewing = (row: TRow) => detailOpen && viewing?.id === row.id;
 
   return (
@@ -185,7 +188,7 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
           <p className="mt-1 text-sm text-slate-600 dark:text-white/70">{description}</p>
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
-          {isAdmin ? (
+          {canCreate && (
             <>
               {headerActions}
               {allowCreate && (
@@ -194,9 +197,8 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
                 </Button>
               )}
             </>
-          ) : (
-            <Badge tone="blue">View only</Badge>
           )}
+          {viewOnly && <Badge tone="blue">View only</Badge>}
         </div>
       </div>
 
@@ -253,7 +255,7 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
             emptyHint={
               q || status
                 ? "Try a different search or filter."
-                : isAdmin
+                : canCreate
                   ? allowCreate ? `Use “Add ${singular}” to create the first one.` : "Use Bulk add to create the first ones."
                   : undefined
             }
@@ -303,29 +305,25 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
                           <Eye size={16} />
                         </button>
                       )}
-                      {isAdmin && (
-                        <>
-                          {allowEdit && (
-                            <button
-                              type="button"
-                              aria-label={`Edit ${rowLabel(row)}`}
-                              onClick={() => setModal({ mode: "edit", row })}
-                              className={cn("p-2 text-slate-600 transition hover:bg-slate-100 dark:text-white/75 dark:hover:bg-white/10", focusRing)}
-                            >
-                              <Pencil size={16} />
-                            </button>
-                          )}
-                          {(canDeleteRow?.(row) ?? true) && (
-                            <button
-                              type="button"
-                              aria-label={`Delete ${rowLabel(row)}`}
-                              onClick={() => setToDelete(row)}
-                              className={cn("p-2 text-red-600 transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10", focusRing)}
-                            >
-                              <Trash2 size={16} />
-                            </button>
-                          )}
-                        </>
+                      {canUpdate && allowEdit && (
+                        <button
+                          type="button"
+                          aria-label={`Edit ${rowLabel(row)}`}
+                          onClick={() => setModal({ mode: "edit", row })}
+                          className={cn("p-2 text-slate-600 transition hover:bg-slate-100 dark:text-white/75 dark:hover:bg-white/10", focusRing)}
+                        >
+                          <Pencil size={16} />
+                        </button>
+                      )}
+                      {canDelete && (canDeleteRow?.(row) ?? true) && (
+                        <button
+                          type="button"
+                          aria-label={`Delete ${rowLabel(row)}`}
+                          onClick={() => setToDelete(row)}
+                          className={cn("p-2 text-red-600 transition hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10", focusRing)}
+                        >
+                          <Trash2 size={16} />
+                        </button>
                       )}
                     </div>
                   )

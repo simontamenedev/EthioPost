@@ -27,7 +27,6 @@ import { Badge } from "../../../../components/ui/badge";
 import { ConfirmDialog } from "../../../../components/ui/confirm-dialog";
 import { focusRing } from "../../../../components/ui/styles";
 import { ApiError, apiDownload, errorMessage } from "../../../../lib/api/client";
-import { useIsAdmin } from "../../../../lib/auth/use-auth";
 import { cn } from "../../../../lib/utils";
 import type { DatasetKey, ImportBatch } from "../../../../lib/api/analytics-types";
 
@@ -35,6 +34,7 @@ import { uploadSchema } from "../schema";
 import { useDeleteImport, useImports, useRelinkAgents, useUploadCsv } from "../hooks/use-imports";
 import { card, pageDescription, pageShell, pageTitle } from "../../analytics/styles/styles";
 import { useFsps } from "../../../../lib/hooks/use-fsps";
+import { usePermissions } from "../../../../hooks/use-permissions";
 
 /* ───────────────────────────── constants & types ───────────────────────────── */
 
@@ -97,7 +97,7 @@ function friendlyError(error: unknown): Problem {
     if (error.status === 0)
       return { title: "Connection problem", message: "We couldn't reach the server. Check your connection and try again." };
     if (error.status === 403)
-      return { title: "Permission required", message: "Your account isn't allowed to import data. Please contact an administrator." };
+      return { title: "Permission required", message: "Your account isn't allowed to do this. Please contact an administrator." };
     if (error.status === 413)
       return { title: "File too large", message: "The file exceeds the upload limit. Split it into smaller files and try again." };
     if (error.status === 400 || error.status === 422)
@@ -332,7 +332,7 @@ const FILE_COLS: Col[] = [
 /* ───────────────────────────── main component ───────────────────────────── */
 
 export function ImportsView() {
-  const isAdmin = useIsAdmin();
+  const { canView, canCreate, canDelete } = usePermissions("imports");
   const queryClient = useQueryClient();
   const inputRef = useRef<HTMLInputElement>(null);
   const targetRef = useRef<{ fsp: string; ds: DatasetKey } | null>(null);
@@ -459,6 +459,7 @@ export function ImportsView() {
   }
 
   async function uploadFiles(fspId: string, ds: DatasetKey, files: File[]) {
+    if (!canCreate) return; // also covers drag and drop
     setFormError(null);
     for (const f of files) {
       if (!/\.csv$/i.test(f.name)) {
@@ -505,7 +506,7 @@ export function ImportsView() {
 
   /* ── delete (roll back) / relink ── */
   async function confirmRollback() {
-    if (!toRollback) return;
+    if (!toRollback || !canDelete) return;
     try {
       await remove.mutateAsync(toRollback.id);
       toast.success("File deleted", { description: `${toRollback.filename} and its imported rows were removed. You can upload it again.` });
@@ -518,7 +519,7 @@ export function ImportsView() {
   }
 
   async function handleRelink() {
-    if (!openFsp) return;
+    if (!openFsp || !canCreate) return;
     try {
       const res = await relink.mutateAsync(openFsp);
       const { linkedTotal, createdTotal, description } = summarizeRelink(res);
@@ -541,7 +542,7 @@ export function ImportsView() {
   /* ── keyboard / drag handlers ── */
   function onKeyDown(ev: React.KeyboardEvent) {
     if ((ev.target as HTMLElement).closest("input, select, textarea")) return;
-    if (ev.key === "Delete" && selected?.batch) {
+    if (ev.key === "Delete" && canDelete && selected?.batch) {
       ev.preventDefault();
       setToRollback(selected.batch);
     } else if (ev.key === "Enter" && selected && selected.kind !== "file") {
@@ -558,8 +559,8 @@ export function ImportsView() {
 
   function paneDragOver(ev: React.DragEvent) {
     if (!hasFiles(ev)) return;
-    ev.preventDefault();
-    if (openFsp && openFolder) setDropId("pane");
+    ev.preventDefault(); // stops the browser from opening a dropped file
+    if (canCreate && openFsp && openFolder) setDropId("pane");
   }
   function paneDragLeave(ev: React.DragEvent) {
     if (!ev.currentTarget.contains(ev.relatedTarget as Node | null)) setDropId(null);
@@ -568,6 +569,10 @@ export function ImportsView() {
     if (!hasFiles(ev)) return;
     ev.preventDefault();
     setDropId(null);
+    if (!canCreate) {
+      toast.info("Upload not allowed", { description: "Your account doesn't have permission to upload files." });
+      return;
+    }
     const files = Array.from(ev.dataTransfer.files);
     if (openFsp && openFolder) void uploadFiles(openFsp, openFolder, files);
     else if (openFsp)
@@ -588,7 +593,7 @@ export function ImportsView() {
         setSel(e.id);
         setCtx({ x: ev.clientX, y: ev.clientY, entry: e });
       },
-      ...(e.kind === "folder" && e.dataset
+      ...(canCreate && e.kind === "folder" && e.dataset
         ? {
             onDragOver: (ev: React.DragEvent) => {
               if (!hasFiles(ev)) return;
@@ -620,8 +625,8 @@ export function ImportsView() {
   const subtitle = (e: Entry) =>
     e.kind !== "file" ? plural(e.count) : e.batch ? `${e.batch.rows_imported.toLocaleString()} rows · ${periodText(e.batch)}` : "";
 
-  /* ── admin gate (hooks above stay unconditional) ── */
-  if (!isAdmin) {
+  /* ── permission gate (hooks above stay unconditional) ── */
+  if (!canView) {
     return (
       <div className={pageShell}>
         <h1 className={cn(pageTitle, "dark:text-white")}>Data imports</h1>
@@ -720,7 +725,11 @@ export function ImportsView() {
     <div className="flex min-h-[calc(100vh-68px)] w-full flex-col gap-5 px-5 py-7 text-slate-900 dark:text-white sm:px-8 lg:px-10">
       <div className="min-w-0">
         <h1 className={cn(pageTitle, "dark:text-white")}>Data imports</h1>
-        <p className={cn(pageDescription, "dark:text-white/70")}>Open a provider, then a folder, and upload the agent monitoring CSV reports. Re-uploading overlapping files never creates duplicates.</p>
+        <p className={cn(pageDescription, "dark:text-white/70")}>
+          {canCreate
+            ? "Open a provider, then a folder, and upload the agent monitoring CSV reports. Re-uploading overlapping files never creates duplicates."
+            : "Open a provider, then a folder, to see the imported agent monitoring CSV reports."}
+        </p>
       </div>
 
       {formError && <Alert {...formError} onDismiss={() => setFormError(null)} />}
@@ -855,45 +864,50 @@ export function ImportsView() {
 
         {/* command bar */}
         <div className="flex items-center gap-1 border-y border-slate-200 px-3 py-1.5 dark:border-white/10">
-          {!openFsp ? (
-            <button type="button" title="Open a provider first" aria-label="Upload" disabled className={cmdBtn}>
-              <Upload size={16} className="text-[#2c317b] dark:text-[#f3ad1c]" />
-              <span className="hidden sm:inline">Upload</span>
-            </button>
-          ) : uploadTarget ? (
-            <button type="button" title={`Upload to ${fspName(openFsp)} / ${LABELS[uploadTarget]}`} aria-label="Upload" disabled={upload.isPending} onClick={() => startUpload(openFsp, uploadTarget)} className={cmdBtn}>
-              <Upload size={16} className="text-[#2c317b] dark:text-[#f3ad1c]" />
-              <span className="hidden sm:inline">Upload</span>
-            </button>
-          ) : (
-            <Dropdown label="Upload" icon={<Upload size={16} className="text-[#2c317b] dark:text-[#f3ad1c]" />}>
-              {ORDER.map((ds) => (
-                <MenuItem key={ds} onClick={() => startUpload(openFsp, ds)}>{LABELS[ds]}</MenuItem>
-              ))}
-            </Dropdown>
-          )}
+          {canCreate &&
+            (!openFsp ? (
+              <button type="button" title="Open a provider first" aria-label="Upload" disabled className={cmdBtn}>
+                <Upload size={16} className="text-[#2c317b] dark:text-[#f3ad1c]" />
+                <span className="hidden sm:inline">Upload</span>
+              </button>
+            ) : uploadTarget ? (
+              <button type="button" title={`Upload to ${fspName(openFsp)} / ${LABELS[uploadTarget]}`} aria-label="Upload" disabled={upload.isPending} onClick={() => startUpload(openFsp, uploadTarget)} className={cmdBtn}>
+                <Upload size={16} className="text-[#2c317b] dark:text-[#f3ad1c]" />
+                <span className="hidden sm:inline">Upload</span>
+              </button>
+            ) : (
+              <Dropdown label="Upload" icon={<Upload size={16} className="text-[#2c317b] dark:text-[#f3ad1c]" />}>
+                {ORDER.map((ds) => (
+                  <MenuItem key={ds} onClick={() => startUpload(openFsp, ds)}>{LABELS[ds]}</MenuItem>
+                ))}
+              </Dropdown>
+            ))}
 
           <button type="button" aria-label="Download" title="Download file" disabled={!selected?.batch} onClick={() => selected?.batch && void downloadBatch(selected.batch)} className={cmdBtn}>
             <Download size={16} />
             <span className="hidden sm:inline">Download</span>
           </button>
 
-          <button type="button" aria-label="Delete" title="Delete" disabled={!selected?.batch} onClick={() => selected?.batch && setToRollback(selected.batch)} className={cmdBtn}>
-            <Trash2 size={16} className="text-red-600 dark:text-red-300" />
-            <span className="hidden sm:inline">Delete</span>
-          </button>
+          {canDelete && (
+            <button type="button" aria-label="Delete" title="Delete" disabled={!selected?.batch} onClick={() => selected?.batch && setToRollback(selected.batch)} className={cmdBtn}>
+              <Trash2 size={16} className="text-red-600 dark:text-red-300" />
+              <span className="hidden sm:inline">Delete</span>
+            </button>
+          )}
 
-          <button
-            type="button"
-            aria-label="Link agents"
-            title={openFsp ? `Create missing agents, branches and districts for ${fspName(openFsp)}, then link its imported rows to agents` : "Open a provider first"}
-            disabled={!openFsp || relink.isPending}
-            onClick={() => void handleRelink()}
-            className={cmdBtn}
-          >
-            <Link2 size={16} />
-            <span className="hidden md:inline">{relink.isPending ? "Linking…" : "Link agents"}</span>
-          </button>
+          {canCreate && (
+            <button
+              type="button"
+              aria-label="Link agents"
+              title={openFsp ? `Create missing agents, branches and districts for ${fspName(openFsp)}, then link its imported rows to agents` : "Open a provider first"}
+              disabled={!openFsp || relink.isPending}
+              onClick={() => void handleRelink()}
+              className={cmdBtn}
+            >
+              <Link2 size={16} />
+              <span className="hidden md:inline">{relink.isPending ? "Linking…" : "Link agents"}</span>
+            </button>
+          )}
 
           <span className="mx-1 h-6 w-px bg-slate-200 dark:bg-white/15" />
 
@@ -960,7 +974,7 @@ export function ImportsView() {
                       ? "Nothing here yet"
                       : "No service providers yet"}
               </p>
-              {!query && openFolder && (
+              {!query && openFolder && canCreate && (
                 <p className="text-sm text-slate-600 dark:text-white/70">Drag CSV files here, or select Upload to add your first report.</p>
               )}
               {!query && !openFsp && (
@@ -1010,15 +1024,19 @@ export function ImportsView() {
           {ctx.entry.kind === "folder" && ctx.entry.dataset && (
             <>
               <MenuItem onClick={() => { openEntry(ctx.entry); setCtx(null); }}>Open</MenuItem>
-              <MenuItem onClick={() => { startUpload(ctx.entry.fspId, ctx.entry.dataset as DatasetKey); setCtx(null); }}>Upload files here</MenuItem>
+              {canCreate && (
+                <MenuItem onClick={() => { startUpload(ctx.entry.fspId, ctx.entry.dataset as DatasetKey); setCtx(null); }}>Upload files here</MenuItem>
+              )}
             </>
           )}
           {ctx.entry.kind === "file" && (
             <>
               <MenuItem onClick={() => { if (ctx.entry.batch) void downloadBatch(ctx.entry.batch); setCtx(null); }}>Download</MenuItem>
-              <MenuItem danger onClick={() => { if (ctx.entry.batch) setToRollback(ctx.entry.batch); setCtx(null); }}>
-                Delete
-              </MenuItem>
+              {canDelete && (
+                <MenuItem danger onClick={() => { if (ctx.entry.batch) setToRollback(ctx.entry.batch); setCtx(null); }}>
+                  Delete
+                </MenuItem>
+              )}
             </>
           )}
         </div>

@@ -1,3 +1,4 @@
+"""Auth + tenant-scoping dependencies shared by every route."""
 import uuid
 from typing import Annotated
 
@@ -13,8 +14,10 @@ from app.models import User
 
 # Swagger's Authorize dialog shows a single token box (no username/password/client fields).
 bearer_scheme = HTTPBearer(auto_error=False)
+bearer = bearer_scheme  # DFS name
 
 DbSession = Annotated[Session, Depends(get_db)]
+DB = DbSession  # DFS name
 
 
 def get_token(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer_scheme)]) -> str:
@@ -43,7 +46,7 @@ def get_current_user(db: DbSession, token: Annotated[str, Depends(get_token)]) -
         raise credentials_error from None
 
     user = user_crud.get(db, user_id)
-    if user is None:
+    if user is None or user.deleted_at is not None:
         raise credentials_error
     if user.status != Status.ACTIVE:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="User account is inactive")
@@ -60,3 +63,14 @@ def require_admin(user: Annotated[User, Depends(get_current_user)]) -> User:
 CurrentUser = Annotated[User, Depends(get_current_user)]
 # Admin only (create / update / delete).
 AdminUser = Annotated[User, Depends(require_admin)]
+
+
+def require_roles(*roles: UserRole):
+    """Usage: user: Annotated[User, Depends(require_roles(UserRole.TENANT_ADMIN))]"""
+
+    def checker(user: CurrentUser) -> User:
+        if user.role not in roles:
+            raise HTTPException(status.HTTP_403_FORBIDDEN, "You don't have permission to do this")
+        return user
+
+    return checker

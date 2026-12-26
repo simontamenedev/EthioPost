@@ -6,7 +6,7 @@ from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile, sta
 from fastapi.responses import FileResponse
 from sqlalchemy import update
 
-from app.api.deps import AdminUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import conflict, get_or_404
 from app.core.datasets import Dataset
 from app.crud import import_batch_crud
@@ -15,9 +15,19 @@ from app.models import ImportBatch
 from app.schemas.agent_data import ImportBatchRead  # must now include fsp_id: uuid.UUID
 from app.services import csv_import, file_store
 from app.services.analytics import SPECS
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
 
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/imports", tags=["imports"])
+router = APIRouter(prefix="/imports", tags=["imports"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("imports", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("imports", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("imports", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("imports", "delete"))]
 
 MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
@@ -25,7 +35,7 @@ MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 @router.get("", response_model=list[ImportBatchRead])
 def list_imports(
     db: DbSession,
-    _: AdminUser,
+    _: CanView,
     fsp_id: uuid.UUID | None = None,
     dataset: Dataset | None = None,
     skip: int = Query(0, ge=0),
@@ -40,7 +50,7 @@ def list_imports(
 
 
 @router.get("/{batch_id}/file")
-def download_import(batch_id: uuid.UUID, db: DbSession, _: AdminUser) -> FileResponse:
+def download_import(batch_id: uuid.UUID, db: DbSession, _: CanView) -> FileResponse:
     """The original CSV exactly as it was uploaded."""
     batch = get_or_404(import_batch_crud, db, batch_id, "Import")
     path = file_store.path_for(batch.id)
@@ -56,7 +66,7 @@ def download_import(batch_id: uuid.UUID, db: DbSession, _: AdminUser) -> FileRes
 @router.post("", response_model=ImportBatchRead, status_code=status.HTTP_201_CREATED)
 async def upload_csv(
     db: DbSession,
-    admin: AdminUser,
+    admin: CanCreate,
     fsp_id: uuid.UUID = Form(...),
     dataset: Dataset = Form(...),
     file: UploadFile = File(...),
@@ -88,7 +98,7 @@ async def upload_csv(
 @router.post("/relink")
 def relink_agents(
     db: DbSession,
-    admin: AdminUser,
+    admin: CanUpdate,
     fsp_id: uuid.UUID = Query(...),
 ) -> dict[str, dict[str, int]]:
     """Attach one provider's imported rows to agents, creating missing agents, branches and districts first."""
@@ -98,7 +108,7 @@ def relink_agents(
 
 
 @router.delete("/{batch_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_import(batch_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_import(batch_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     """Roll back a whole upload: its rows are soft-deleted, so the file can be re-imported."""
     batch = get_or_404(import_batch_crud, db, batch_id, "Import")
     model = SPECS[batch.dataset].model

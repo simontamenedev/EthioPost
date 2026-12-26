@@ -4,15 +4,25 @@ import uuid
 from fastapi import APIRouter, Query, status
 from sqlalchemy import func
 
-from app.api.deps import AdminUser, CurrentUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import conflict, get_or_404
 from app.core.enums import Status, UserRole
 from app.crud import commission_rule_crud, fsp_crud, import_batch_crud
 from app.models import CommissionRule, FinancialServiceProvider as Fsp, ImportBatch
 from app.schemas.financial_service_provider import FspCreate, FspDetail, FspRead, FspUpdate
 from app.services.audit_stamp import audit_stamp
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
 
-router = APIRouter(prefix="/fsps", tags=["fsps"])
+router = APIRouter(prefix="/fsps", tags=["fsps"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("fsps", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("fsps", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("fsps", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("fsps", "delete"))]
 
 
 def _norm(v: str) -> str:
@@ -33,7 +43,7 @@ def _ensure_unique(db, *, code: str | None = None, name: str | None = None, excl
 @router.get("", response_model=list[FspRead])
 def list_fsps(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     status_: Status | None = Query(None, alias="status"),
@@ -49,7 +59,7 @@ def list_fsps(
 
 
 @router.get("/{fsp_id}", response_model=FspDetail)
-def get_fsp(fsp_id: uuid.UUID, db: DbSession, user: CurrentUser) -> FspDetail:
+def get_fsp(fsp_id: uuid.UUID, db: DbSession, user: CanView) -> FspDetail:
     fsp = get_or_404(fsp_crud, db, fsp_id, "Financial service provider")
     return FspDetail.model_validate(fsp).model_copy(update={
         "rule_count": commission_rule_crud.count(db, CommissionRule.fsp_id == fsp.id),
@@ -59,7 +69,7 @@ def get_fsp(fsp_id: uuid.UUID, db: DbSession, user: CurrentUser) -> FspDetail:
 
 
 @router.post("", response_model=FspRead, status_code=status.HTTP_201_CREATED)
-def create_fsp(payload: FspCreate, db: DbSession, admin: AdminUser) -> Fsp:
+def create_fsp(payload: FspCreate, db: DbSession, admin: CanCreate) -> Fsp:
     data = payload.model_dump()
     data["code"], data["name"] = _norm(data["code"]).upper().replace(" ", "_"), _norm(data["name"])
     _ensure_unique(db, code=data["code"], name=data["name"])
@@ -67,7 +77,7 @@ def create_fsp(payload: FspCreate, db: DbSession, admin: AdminUser) -> Fsp:
 
 
 @router.patch("/{fsp_id}", response_model=FspRead)
-def update_fsp(fsp_id: uuid.UUID, payload: FspUpdate, db: DbSession, admin: AdminUser) -> Fsp:
+def update_fsp(fsp_id: uuid.UUID, payload: FspUpdate, db: DbSession, admin: CanUpdate) -> Fsp:
     fsp = get_or_404(fsp_crud, db, fsp_id, "Financial service provider")
     data = payload.model_dump(exclude_unset=True)
     if data.get("code"):
@@ -79,7 +89,7 @@ def update_fsp(fsp_id: uuid.UUID, payload: FspUpdate, db: DbSession, admin: Admi
 
 
 @router.delete("/{fsp_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_fsp(fsp_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_fsp(fsp_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     fsp = get_or_404(fsp_crud, db, fsp_id, "Financial service provider")
     if commission_rule_crud.count(db, CommissionRule.fsp_id == fsp.id):
         raise conflict("This provider still has commission rules. Delete them first.")

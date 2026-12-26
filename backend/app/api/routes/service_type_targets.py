@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Query, status
 from sqlalchemy import and_, or_, select
 from sqlalchemy.orm import selectinload
 
-from app.api.deps import AdminUser, CurrentUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import conflict, get_or_404
 from app.core.enums import AuditAction, Status, UserRole
 from app.crud import service_type_target_crud
@@ -44,8 +44,18 @@ from app.services.service_target_service import (
     update_national_target,
 )
 import logging
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
 logger = logging.getLogger(__name__)
-router = APIRouter(prefix="/service-type-targets", tags=["service-type-targets"])
+router = APIRouter(prefix="/service-type-targets", tags=["service-type-targets"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("service_type_targets", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("service_type_targets", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("service_type_targets", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("service_type_targets", "delete"))]
 LABEL = "Target"
 
 # Avoids N+1 queries when listing: service types and district shares load in bulk.
@@ -142,7 +152,7 @@ def _type_ids_snapshot(target: ServiceTypeTarget) -> list[str]:
 @router.get("", response_model=list[TargetRead])
 def list_targets(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     status_: Status | None = Query(None, alias="status"),
@@ -179,7 +189,7 @@ def list_targets(
 
 
 @router.get("/{target_id}", response_model=TargetDetail)
-def get_target(target_id: uuid.UUID, db: DbSession, user: CurrentUser) -> TargetDetail:
+def get_target(target_id: uuid.UUID, db: DbSession, user: CanView) -> TargetDetail:
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
     detail = _detail(db, target, user)
     logger.info("target detail: %s", detail.model_dump_json())
@@ -187,7 +197,7 @@ def get_target(target_id: uuid.UUID, db: DbSession, user: CurrentUser) -> Target
 
 
 @router.post("", response_model=TargetDetail, status_code=status.HTTP_201_CREATED)
-def create_target(payload: TargetCreate, db: DbSession, admin: AdminUser) -> TargetDetail:
+def create_target(payload: TargetCreate, db: DbSession, admin: CanCreate) -> TargetDetail:
     service_type_ids = set(payload.service_type_ids)
     _ensure_exist(db, ServiceType, service_type_ids, "service types")
     _ensure_no_overlap(db, payload.start_date, payload.end_date, service_type_ids)
@@ -207,7 +217,7 @@ def create_target(payload: TargetCreate, db: DbSession, admin: AdminUser) -> Tar
 
 
 @router.patch("/{target_id}", response_model=TargetDetail)
-def update_target(target_id: uuid.UUID, payload: TargetUpdate, db: DbSession, admin: AdminUser) -> TargetDetail:
+def update_target(target_id: uuid.UUID, payload: TargetUpdate, db: DbSession, admin: CanUpdate) -> TargetDetail:
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
     data = payload.model_dump(exclude_unset=True)
     service_type_ids = data.pop("service_type_ids", None)
@@ -272,7 +282,7 @@ def update_target(target_id: uuid.UUID, payload: TargetUpdate, db: DbSession, ad
 
 
 @router.get("/{target_id}/districts", response_model=list[DistrictAllocationRow])
-def list_district_allocations(target_id: uuid.UUID, db: DbSession, _: CurrentUser) -> list[DistrictAllocationRow]:
+def list_district_allocations(target_id: uuid.UUID, db: DbSession, _: CanView) -> list[DistrictAllocationRow]:
     """Every active PARENT district with its current share (0 when it has none).
 
     Any district that already holds a share is included even if it is inactive or a child
@@ -307,7 +317,7 @@ def list_district_allocations(target_id: uuid.UUID, db: DbSession, _: CurrentUse
 
 @router.put("/{target_id}/districts", response_model=TargetDetail)
 def set_district_targets(
-    target_id: uuid.UUID, payload: DistrictAllocationPayload, db: DbSession, admin: AdminUser
+    target_id: uuid.UUID, payload: DistrictAllocationPayload, db: DbSession, admin: CanUpdate
 ) -> TargetDetail:
     """Replace the district split. Districts not listed are removed from the split."""
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
@@ -345,7 +355,7 @@ def set_district_targets(
 
 
 @router.delete("/{target_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_target(target_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_target(target_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
     now = datetime.now(UTC)
     district_target_ids = list(
@@ -403,7 +413,7 @@ def _month_response(dt: DistrictTarget) -> MonthAllocationResponse:
 
 @router.get("/{target_id}/districts/{district_id}/months", response_model=MonthAllocationResponse)
 def list_month_allocations(
-    target_id: uuid.UUID, district_id: uuid.UUID, db: DbSession, _: CurrentUser
+    target_id: uuid.UUID, district_id: uuid.UUID, db: DbSession, _: CanView
 ) -> MonthAllocationResponse:
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
     return _month_response(_district_target(target, district_id))
@@ -415,7 +425,7 @@ def set_month_targets(
     district_id: uuid.UUID,
     payload: MonthAllocationPayload,
     db: DbSession,
-    admin: AdminUser,
+    admin: CanUpdate,
 ) -> TargetDetail:
     """Replace the monthly phasing of one district (optionally of all districts)."""
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
@@ -461,7 +471,7 @@ def set_month_targets(
 def get_target_performance(
     target_id: uuid.UUID,
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     metric: Literal["amount", "count"] = Query("amount"),
     district_id: uuid.UUID | None = Query(None, description="Only this district"),
 ) -> dict:
@@ -471,13 +481,13 @@ def get_target_performance(
 
 
 @router.get("/{target_id}/periods", response_model=list[PeriodTargetRead])
-def list_periods(target_id: uuid.UUID, db: DbSession, _: CurrentUser) -> list[dict]:
+def list_periods(target_id: uuid.UUID, db: DbSession, _: CanView) -> list[dict]:
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
     return target.period_targets
 
 
 @router.put("/{target_id}/periods", response_model=list[PeriodTargetRead])
-def put_periods(target_id: uuid.UUID, payload: PeriodTargetsPut, db: DbSession, admin: AdminUser) -> list[dict]:
+def put_periods(target_id: uuid.UUID, payload: PeriodTargetsPut, db: DbSession, admin: CanUpdate) -> list[dict]:
     target = get_or_404(service_type_target_crud, db, target_id, LABEL)
     set_period_targets(db, target, payload.periods, actor_id=admin.id)
     db.refresh(target)

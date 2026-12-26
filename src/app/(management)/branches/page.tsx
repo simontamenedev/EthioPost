@@ -1,4 +1,4 @@
-import { BranchesView } from "../../features/branches/components/branches-view";
+import BranchesView from "../../features/branches/components/branches-view";
 
 export const metadata = { title: "Branches | EthioPost" };
 

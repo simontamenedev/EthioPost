@@ -6,6 +6,7 @@ import {
   Landmark,
   LayoutDashboard,
   MapPinned,
+  Palette,
   Percent,
   ReceiptText,
   Tags,
@@ -22,18 +23,32 @@ export type NavKey =
   | "districts" | "branches" | "agents"
   | "fsps" | "service-types" | "commission-rules" | "crm"
   | "commission-rates" // legacy page, kept so existing `active` props still type-check
-  | "users" | "roles";
+  | "users" | "roles" | "branding"
+  | "ngo-allocations" | "ngo-beneficiaries" | "ngo-contributions" | "ngo-dashboard" | "ngo-disbursements" | "ngo-donors" | "ngo-funds" | "ngo-ledger" | "ngo-programs" | "ngo-regions" | "ngo-tenants";
 
 export type NavItem = {
   label: string;
   href: string;
   key: NavKey;
   icon: LucideIcon;
+  /** Platform admins only. */
   adminOnly?: boolean;
+  /** Shown only to these roles. */
+  roles?: string[];
+  /** Also shown to users who belong to an organization. */
+  tenant?: boolean;
+  /** Shown only if the user may view this permission module. */
+  module?: string;
   /** Extra classes for icons that carry their own colour (e.g. the yellow Files folder). */
   iconClassName?: string;
 };
 export type NavSection = { title: string; items: NavItem[] };
+
+export type NavUser = {
+  role?: string;
+  tenant_id?: string | null;
+  permissions?: Record<string, string[]> | null;
+};
 
 /** Yellow filled folder used for "Files". Accepts the same props as any Lucide icon. */
 const FolderIcon = (({ size = 18, className, ...props }: LucideProps) => (
@@ -82,18 +97,76 @@ export const navSections: NavSection[] = [
   {
     title: "User management",
     items: [
-      { label: "Users", href: "/users", key: "users", icon: UserCog },
+      { label: "Users", href: "/users", key: "users", icon: UserCog, module: "users", tenant: true },
       // { label: "Roles & permissions", href: "/roles", key: "roles", icon: ShieldCheck },
     ],
   },
-    {
+  {
     title: "Partnerships",
     items: [{ label: "Partnerships", href: "/crm", key: "crm", icon: Handshake }],
   },
+  {
+    title: "NGO funds",
+    items: [
+      { label: "Fund dashboard", href: "/ngo/dashboard", key: "ngo-dashboard", icon: LayoutDashboard, module: "programs", tenant: true },
+      { label: "Programs", href: "/ngo/programs", key: "ngo-programs", icon: Target, module: "programs", tenant: true },
+      { label: "Funds", href: "/ngo/funds", key: "ngo-funds", icon: Landmark, module: "funds", tenant: true },
+      { label: "Donors", href: "/ngo/donors", key: "ngo-donors", icon: Handshake, module: "donors", tenant: true },
+      { label: "Contributions", href: "/ngo/contributions", key: "ngo-contributions", icon: ReceiptText, module: "contributions", tenant: true },
+      { label: "Allocations", href: "/ngo/allocations", key: "ngo-allocations", icon: Percent, module: "allocations", tenant: true },
+      { label: "Beneficiaries", href: "/ngo/beneficiaries", key: "ngo-beneficiaries", icon: Users, module: "beneficiaries", tenant: true },
+      { label: "Disbursements", href: "/ngo/disbursements", key: "ngo-disbursements", icon: FileSpreadsheet, module: "disbursements", tenant: true },
+      { label: "Ledger", href: "/ngo/ledger", key: "ngo-ledger", icon: Tags, module: "ledger", tenant: true },
+      { label: "Regions", href: "/ngo/regions", key: "ngo-regions", icon: MapPinned, module: "regions", tenant: true },
+      { label: "Organizations", href: "/ngo/tenants", key: "ngo-tenants", icon: Building2, adminOnly: true },
+    ],
+  },
+  {
+    title: "Settings",
+    items: [
+      { label: "Branding", href: "/settings/branding", key: "branding", icon: Palette, roles: ["tenant_admin"], tenant: true },
+    ],
+  },
 ];
+
+const allItems = navSections.flatMap((s) => s.items);
+
+/** Pages every signed-in user may open, even though they are not in the menu. */
+const ALWAYS_OPEN = ["/profile", "/account"];
+
+const matches = (href: string, pathname: string) =>
+  href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
+
+export const isTenantUser = (user?: NavUser | null) =>
+  Boolean(user?.tenant_id) && user?.role !== "platform_admin";
+
+export function canSee(user: NavUser | null | undefined, item: NavItem): boolean {
+  if (item.roles) return item.roles.includes(user?.role ?? "");
+  if (user?.role === "platform_admin") return true;
+  if (item.adminOnly) return false;
+  if (isTenantUser(user) && !item.tenant) return false;
+  return !item.module || Boolean(user?.permissions?.[item.module]?.includes("view"));
+}
+
+export function visibleSections(user?: NavUser | null): NavSection[] {
+  return navSections
+    .map((s) => ({ ...s, items: s.items.filter((i) => canSee(user, i)) }))
+    .filter((s) => s.items.length > 0);
+}
+
+export function canOpen(user: NavUser, pathname: string): boolean {
+  if (ALWAYS_OPEN.some((href) => matches(href, pathname))) return true;
+  const item = allItems.find((i) => matches(i.href, pathname));
+  if (item) return canSee(user, item);
+  return !isTenantUser(user); // organization users: menu pages only
+}
+
+export function homeFor(user: NavUser): string | undefined {
+  const items = visibleSections(user).flatMap((s) => s.items);
+  return (items.find((i) => i.key === "ngo-dashboard") ?? items[0])?.href;
+}
 
 /** Used when the `active` prop is not passed (e.g. shell placed in a layout). */
 export function resolveActive(pathname: string): NavKey | undefined {
-  const all = navSections.flatMap((s) => s.items);
-  return all.find((i) => (i.href === "/" ? pathname === "/" : pathname === i.href || pathname.startsWith(i.href + "/")))?.key;
+  return allItems.find((i) => matches(i.href, pathname))?.key;
 }

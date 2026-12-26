@@ -9,7 +9,7 @@ import { useAuthStore } from "./auth-store";
 export const useIsAuthenticated = () => useAuthStore((s) => Boolean(s.token));
 export const useCurrentUser = () => useAuthStore((s) => s.user);
 /** Admin can create / update / delete; every other role is read-only. */
-export const useIsAdmin = () => useAuthStore((s) => s.user?.role === "admin");
+export const useIsAdmin = () => useAuthStore((s) => ["admin", "platform_admin"].includes(String(s.user?.role)));
 
 export function useLogout() {
   const router = useRouter();

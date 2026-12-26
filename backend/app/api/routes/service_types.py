@@ -4,15 +4,25 @@ import uuid
 from fastapi import APIRouter, Query, status
 from sqlalchemy import func
 
-from app.api.deps import AdminUser, CurrentUser, DbSession
+from app.api.deps import DbSession
 from app.api.utils import conflict, get_or_404
 from app.core.enums import Status, UserRole
 from app.crud import commission_rule_crud, service_type_crud
 from app.models import CommissionRule, ServiceType
 from app.schemas.service_type import ServiceTypeCreate, ServiceTypeDetail, ServiceTypeRead, ServiceTypeUpdate
 from app.services.audit_stamp import audit_stamp
+from typing import Annotated
+from fastapi import Depends
+from app.api.audit_ctx import bind_audit_context
+from app.api.perm import require_permission
+from app.models import User
 
-router = APIRouter(prefix="/service-types", tags=["service-types"])
+router = APIRouter(prefix="/service-types", tags=["service-types"], dependencies=[Depends(bind_audit_context)])
+
+CanView = Annotated[User, Depends(require_permission("service_types", "view"))]
+CanCreate = Annotated[User, Depends(require_permission("service_types", "create"))]
+CanUpdate = Annotated[User, Depends(require_permission("service_types", "update"))]
+CanDelete = Annotated[User, Depends(require_permission("service_types", "delete"))]
 
 
 def _norm(v: str) -> str:
@@ -45,7 +55,7 @@ def _clean(data: dict) -> dict:
 @router.get("", response_model=list[ServiceTypeRead])
 def list_service_types(
     db: DbSession,
-    _: CurrentUser,
+    _: CanView,
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
     status_: Status | None = Query(None, alias="status"),
@@ -64,7 +74,7 @@ def list_service_types(
 
 
 @router.get("/{service_type_id}", response_model=ServiceTypeDetail)
-def get_service_type(service_type_id: uuid.UUID, db: DbSession, user: CurrentUser) -> ServiceTypeDetail:
+def get_service_type(service_type_id: uuid.UUID, db: DbSession, user: CanView) -> ServiceTypeDetail:
     obj = get_or_404(service_type_crud, db, service_type_id, "Service type")
     return ServiceTypeDetail.model_validate(obj).model_copy(update={
         "rule_count": commission_rule_crud.count(db, CommissionRule.service_type_id == obj.id),
@@ -73,7 +83,7 @@ def get_service_type(service_type_id: uuid.UUID, db: DbSession, user: CurrentUse
 
 
 @router.post("", response_model=ServiceTypeRead, status_code=status.HTTP_201_CREATED)
-def create_service_type(payload: ServiceTypeCreate, db: DbSession, admin: AdminUser) -> ServiceType:
+def create_service_type(payload: ServiceTypeCreate, db: DbSession, admin: CanCreate) -> ServiceType:
     data = _clean(payload.model_dump())
     _ensure_unique(db, data)
     return service_type_crud.create(db, data, actor_id=admin.id)
@@ -81,7 +91,7 @@ def create_service_type(payload: ServiceTypeCreate, db: DbSession, admin: AdminU
 
 @router.patch("/{service_type_id}", response_model=ServiceTypeRead)
 def update_service_type(
-    service_type_id: uuid.UUID, payload: ServiceTypeUpdate, db: DbSession, admin: AdminUser
+    service_type_id: uuid.UUID, payload: ServiceTypeUpdate, db: DbSession, admin: CanUpdate
 ) -> ServiceType:
     obj = get_or_404(service_type_crud, db, service_type_id, "Service type")
     data = _clean(payload.model_dump(exclude_unset=True))
@@ -90,7 +100,7 @@ def update_service_type(
 
 
 @router.delete("/{service_type_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_service_type(service_type_id: uuid.UUID, db: DbSession, admin: AdminUser) -> None:
+def delete_service_type(service_type_id: uuid.UUID, db: DbSession, admin: CanDelete) -> None:
     obj = get_or_404(service_type_crud, db, service_type_id, "Service type")
     if commission_rule_crud.count(db, CommissionRule.service_type_id == obj.id):
         raise conflict("This service type is used by commission rules. Delete them first.")

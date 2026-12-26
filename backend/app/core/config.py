@@ -2,10 +2,17 @@ from functools import lru_cache
 from pathlib import Path
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
-
+import os
+from pathlib import Path
 # backend/  (this file is backend/app/core/config.py)
 BASE_DIR = Path(__file__).resolve().parents[2]
+SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-me")
+ALGORITHM = "HS256"
+ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "60"))
 
+UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "uploads"))
+PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://localhost:8000").rstrip("/")
+MAX_LOGO_BYTES = 2 * 1024 * 1024
 
 class Settings(BaseSettings):
     # .env is read from backend/ no matter which folder uvicorn is started from.
