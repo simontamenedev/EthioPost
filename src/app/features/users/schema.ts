@@ -1,5 +1,6 @@
-
 import { z } from "zod";
+
+export const BRANCH_ROLES: string[] = ["field_officer", "district_supervisor"];
 
 const base = z.object({
   name: z.string().trim().min(1, "Name is required").max(150, "Max 150 characters"),
@@ -10,6 +11,8 @@ const base = z.object({
     "tenant_admin",
     "fund_manager",
     "field_officer",
+    "district_supervisor",
+    "crm_user",
     "auditor",
     "user",
   ]),
@@ -20,11 +23,8 @@ const base = z.object({
   branch_ids: z.array(z.string()),
 });
 
-function checkScope(
-  v: z.infer<typeof base>,
-  ctx: z.RefinementCtx,
-) {
-  if (v.role === "platform_admin") return;
+function checkScope(v: z.infer<typeof base>, ctx: z.RefinementCtx) {
+  if (!BRANCH_ROLES.includes(v.role)) return;
 
   if (v.branch_scope === "region" && v.region_ids.length === 0) {
     ctx.addIssue({
@@ -34,7 +34,10 @@ function checkScope(
     });
   }
 
-  if (v.branch_scope === "selected" && v.branch_ids.length === 0) {
+  if (
+    v.branch_scope === "all" ||
+    (v.branch_scope === "selected" && v.branch_ids.length === 0)
+  ) {
     ctx.addIssue({
       code: "custom",
       path: ["branch_ids"],
@@ -43,7 +46,8 @@ function checkScope(
   }
 }
 
-const password = z.string()
+const password = z
+  .string()
   .min(8, "At least 8 characters")
   .max(64, "Max 64 characters");
 

@@ -16,7 +16,7 @@ import { ListParams, Status } from "../../lib/api/types";
 import { useDebouncedValue } from "../../lib/hooks/use-debounced-value";
 import { errorMessage } from "../../lib/api/client";
 import { cn } from "../../lib/utils";
-import { usePermissions } from "../../hooks/use-permissions";
+import { usePermissions, type Module } from "../../hooks/use-permissions";
 
 const PAGE_SIZE = 10;
 

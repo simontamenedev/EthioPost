@@ -5,7 +5,7 @@ import Image from "next/image";
    white   → on Post Finance Blue / dark surfaces
    primary → on white
    Pass ONLY a height class (h-14, h-10). SVGs are served as-is (unoptimized). */
-export function Logo({ variant, className = "", priority = false }: { variant: "white" | "primary"; className?: string; priority?: boolean }) {
+export function Logo({ variant, className = "", priority = false }: { variant: "white" | "primary" | "gold"; className?: string; priority?: boolean }) {
   return (
     <Image
       src={`/brand/logo-${variant}.svg`}

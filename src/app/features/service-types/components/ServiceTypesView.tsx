@@ -77,6 +77,7 @@ export function ServiceTypesView() {
       title="Service types"
       description="Services that can earn commission, shared by all providers."
       singular="service type"
+      module="service_types"
       searchPlaceholder="Search service types…"
       columns={columns}
       useList={useServiceTypes}

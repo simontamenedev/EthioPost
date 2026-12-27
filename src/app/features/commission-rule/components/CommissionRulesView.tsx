@@ -109,6 +109,7 @@ export function CommissionRulesView() {
       title="Commission rules"
       description="Commission per provider, service and amount band."
       singular="commission rule"
+      module="commission_rules"
       searchPlaceholder="Search qualifier or conditions…"
       columns={columns}
       useList={useFilteredRules}

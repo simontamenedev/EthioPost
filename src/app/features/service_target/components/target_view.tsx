@@ -163,6 +163,7 @@ export function TargetsView() {
         title="Targets"
         description="Targets per service type and date range, split across districts and months."
         singular="target"
+        module="service_type_targets"
         searchPlaceholder="Search targets…"
         columns={columns}
         useList={useRangedTargets}

@@ -16,13 +16,11 @@ export function usePermissions(module?: Module) {
   const { data: me } = useMe();
   const isAdmin = useIsAdmin();
 
-  const allowed = (action: Action): boolean => {
+    const allowed = (action: Action): boolean => {
     if (!module) return action === "view" || isAdmin;
     if (me?.role === "platform_admin") return true;
-    if (action !== "view") return false;
-    return me?.permissions?.[module]?.includes("view") ?? false;
+    return me?.permissions?.[module]?.includes(action) ?? false;
   };
-
   return {
     canView: allowed("view"),
     canCreate: allowed("create"),

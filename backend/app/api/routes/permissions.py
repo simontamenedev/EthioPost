@@ -20,6 +20,8 @@ ROLE_INFO = {
     UserRole.FUND_MANAGER: ("Fund manager", "Records donors, contributions, allocations and disbursements."),
     UserRole.FIELD_OFFICER: ("Field officer", "Registers beneficiaries and sees programs and payouts in one region."),
     UserRole.AUDITOR: ("Auditor", "Read-only access to work data, users and the audit trail."),
+    UserRole.CRM_USER: ("CRM user", "Manages partnerships and CRM records."),
+    UserRole.DISTRICT_SUPERVISOR: ("District supervisor", "Oversees selected branches."),
 }
 
 
@@ -39,7 +41,8 @@ def roles(actor: CurrentUser) -> list[dict]:
     return [
         {
             "role": role.value, "label": label, "description": desc,
-            "assignable": role != UserRole.PLATFORM_ADMIN or actor.role == UserRole.PLATFORM_ADMIN,
+            "assignable": actor.role == UserRole.PLATFORM_ADMIN
+                or role not in (UserRole.PLATFORM_ADMIN, UserRole.CRM_USER),
             "permissions": default_permissions(role),
         }
         for role, (label, desc) in ROLE_INFO.items()

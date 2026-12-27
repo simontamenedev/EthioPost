@@ -5,20 +5,22 @@ import { motion } from "framer-motion";
 import {
   BriefcaseBusiness, Building2, MapPinned, Trophy, UserCheck, UserPlus, WalletCards,
 } from "lucide-react";
-import { stagger, rise } from "../../components/dashboard-motion";
-import { StatCard } from "../../components/stat-card";
-import { RankedBars } from "../../components/ranked-bars";
-import { DistrictDonut } from "../../components/district-donut";
-import { DashboardTabs } from "../../components/dashboard-tabs";
-import { CrmDashboard } from "../../components/crm-dashboard";
-import { useDashboardOverview } from "../features/dashboard/hooks/hooks";
-import { DateRangeFilter } from "../features/analytics/components/date-range-filter";
-import { DateRange, presetRange } from "../features/analytics/lib/date-range";
-import type { OverallRow, TopRow } from "../../lib/api/analytics-types";
-import { TargetAchievement } from "../../components/target-achievement";
-import { OrganizationsView } from "../features/crm/components/organizations-view";
-import { CrmSettings } from "../features/crm/components/crm-settings";
-import { useIsAdmin } from "../../lib/auth/use-auth";
+import { stagger, rise } from "../../../components/dashboard-motion";
+import { StatCard } from "../../../components/stat-card";
+import { RankedBars } from "../../../components/ranked-bars";
+import { DistrictDonut } from "../../../components/district-donut";
+import { DashboardTabs } from "../../../components/dashboard-tabs";
+import { CrmDashboard } from "../../../components/crm-dashboard";
+import { useDashboardOverview } from "../../features/dashboard/hooks/hooks";
+import { DateRangeFilter } from "../../features/analytics/components/date-range-filter";
+import { DateRange, presetRange } from "../../features/analytics/lib/date-range";
+import type { OverallRow, TopRow } from "../../../lib/api/analytics-types";
+import { TargetAchievement } from "../../../components/target-achievement";
+import { OrganizationsView } from "../../features/crm/components/organizations-view";
+import { CrmSettings } from "../../features/crm/components/crm-settings";
+import { useIsAdmin } from "../../../lib/auth/use-auth";
+import { useAuthStore } from "../../../lib/auth/auth-store";
+import type { NavUser } from "../../../components/dashboard-nav";
 
 type Tab = "commission" | "crm" | "partnerships" | "settings";
 
@@ -35,6 +37,8 @@ const toEntries = (rows: (OverallRow | TopRow)[] | undefined, short = false) =>
 
 export default function HomePage() {
   const isAdmin = useIsAdmin();
+  const user = useAuthStore((s) => s.user) as NavUser | null;
+  const canCrm = user?.role === "platform_admin" || Boolean(user?.permissions?.crm?.includes("view"));
   const [tab, setTab] = useState<Tab>("commission");
   const [range, setRange] = useState<DateRange>(presetRange("last30"));
   const overview = useDashboardOverview(range, 10);
@@ -43,11 +47,12 @@ export default function HomePage() {
   const tabs = useMemo<{ id: Tab; label: string }[]>(
     () => [
       { id: "commission", label: "Commission" },
-      { id: "crm", label: "CRM" },
-      { id: "partnerships", label: "Partnerships" },
+      ...(canCrm
+        ? [{ id: "crm" as const, label: "CRM" }, { id: "partnerships" as const, label: "Partnerships" }]
+        : []),
       ...(isAdmin ? [{ id: "settings" as const, label: "CRM settings" }] : []),
     ],
-    [isAdmin],
+    [isAdmin, canCrm],
   );
 
   const total = d?.totals.ethiopost_commission ?? 0;
@@ -88,9 +93,9 @@ export default function HomePage() {
 
       <DashboardTabs tabs={tabs} value={tab} onChange={(id) => setTab(id as Tab)} />
 
-      {tab === "crm" ? (
+      {tab === "crm" && canCrm ? (
         <CrmDashboard />
-      ) : tab === "partnerships" ? (
+      ) : tab === "partnerships" && canCrm ? (
         // These views bring their own page padding, so cancel the outer one.
         <div className="-mx-5 sm:-mx-8 lg:-mx-10">
           <OrganizationsView />
@@ -136,18 +141,8 @@ export default function HomePage() {
                 <StatCard label="Agents" value={counts.agents} icon={BriefcaseBusiness} />
                 <StatCard label="Branches" value={counts.branches} icon={Building2} />
                 <StatCard label="Districts" value={counts.districts} icon={MapPinned} />
-                <StatCard
-                  label="Customer registrations"
-                  value={d.totals.registrations}
-                  note="new customers in period"
-                  icon={UserPlus}
-                />
-                <StatCard
-                  label="Customer upgrades"
-                  value={d.totals.upgrades}
-                  note="customers upgraded in period"
-                  icon={UserCheck}
-                />
+                <StatCard label="Customer registrations" value={d.totals.registrations} note="new customers in period" icon={UserPlus} />
+                <StatCard label="Customer upgrades" value={d.totals.upgrades} note="customers upgraded in period" icon={UserCheck} />
                 <StatCard
                   label="Transaction value"
                   value={d.totals.amount}

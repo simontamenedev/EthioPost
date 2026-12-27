@@ -12,6 +12,7 @@ class UserRole(str, enum.Enum):
     AUDITOR = "auditor"   
     USER = "user"              # read-only
     DISTRICT_SUPERVISOR = "district_supervisor"
+    CRM_USER = "crm_user"
     
 
 class FundType(str, enum.Enum):

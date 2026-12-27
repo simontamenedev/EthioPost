@@ -41,14 +41,23 @@ def _get(db, region_id: uuid.UUID) -> Region:
     return region
 
 
-def _usage(db, region_id: uuid.UUID, user: User) -> tuple[int, int]:
-    """Programs / users in the region, limited to the caller's tenant (no cross-tenant leaks)."""
-    p = select(func.count()).select_from(Program).where(Program.region_id == region_id, Program.deleted_at.is_(None))
-    u = select(func.count()).select_from(User).where(User.region_id == region_id, User.deleted_at.is_(None))
-    if user.tenant_id is not None:
-        p = p.where(Program.tenant_id == user.tenant_id)
-        u = u.where(User.tenant_id == user.tenant_id)
-    return db.scalar(p) or 0, db.scalar(u) or 0
+def _count_programs(db, region_id: uuid.UUID, tenant_id: uuid.UUID | None = None) -> int:
+    stmt = select(func.count()).select_from(Program).where(
+        Program.region_id == region_id, Program.deleted_at.is_(None)
+    )
+    if tenant_id is not None:
+        stmt = stmt.where(Program.tenant_id == tenant_id)
+    return db.scalar(stmt) or 0
+
+
+def _count_users(db, region_id: uuid.UUID, tenant_id: uuid.UUID | None = None) -> int:
+    # a user can have several regions, so go through the relationship
+    stmt = select(func.count()).select_from(User).where(
+        User.regions.any(Region.id == region_id), User.deleted_at.is_(None)
+    )
+    if tenant_id is not None:
+        stmt = stmt.where(User.tenant_id == tenant_id)
+    return db.scalar(stmt) or 0
 
 
 @router.get("", response_model=Page[RegionOut] | list[RegionOut])
@@ -65,8 +74,12 @@ def list_regions(request: Request, db: DB, _: CanView, sq: Annotated[SearchQuery
 @router.get("/{region_id}", response_model=RegionDetail)
 def get_region(region_id: uuid.UUID, db: DB, user: CanView):
     region = _get(db, region_id)
-    programs, users = _usage(db, region.id, user)
-    return RegionDetail(**RegionOut.model_validate(region).model_dump(), program_count=programs, user_count=users)
+    # counts are limited to the caller's tenant (no cross-tenant leaks)
+    return RegionDetail(
+        **RegionOut.model_validate(region).model_dump(),
+        program_count=_count_programs(db, region.id, user.tenant_id),
+        user_count=_count_users(db, region.id, user.tenant_id),
+    )
 
 
 @router.post("", response_model=RegionOut, status_code=status.HTTP_201_CREATED)
@@ -96,9 +109,8 @@ def update_region(region_id: uuid.UUID, body: RegionUpdate, db: DB, user: CanUpd
 @router.delete("/{region_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_region(region_id: uuid.UUID, db: DB, user: CanDelete):
     region = _get(db, region_id)
-    in_use = db.scalar(select(func.count()).select_from(Program).where(Program.region_id == region.id, Program.deleted_at.is_(None))) or 0
-    in_use += db.scalar(select(func.count()).select_from(User).where(User.region_id == region.id, User.deleted_at.is_(None))) or 0
-    if in_use:
+    # usage by ANY tenant blocks deletion
+    if _count_programs(db, region.id) or _count_users(db, region.id):
         raise HTTPException(status.HTTP_409_CONFLICT, "Region is used by programs or users and cannot be deleted")
     region.deleted_at = datetime.now(timezone.utc)
     region.updated_by = user.id
@@ -117,7 +129,7 @@ def region_history(region_id: uuid.UUID, db: DB, user: CanSeeAudit):
     return [
         RegionHistoryItem(
             id=r.id, action=getattr(r.action, "value", str(r.action)),
-            user_name=r.user.full_name if r.user else None,
+            user_name=r.user.name if r.user else None,
             created_at=r.created_at, old_values=r.old_values, new_values=r.new_values,
         ) for r in rows
     ]

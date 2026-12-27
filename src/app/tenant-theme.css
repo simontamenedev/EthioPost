@@ -44,9 +44,9 @@ html.dark .text-slate-500:not([class*="dark:text-"]),
 html.dark .text-gray-600:not([class*="dark:text-"]),
 html.dark .text-gray-500:not([class*="dark:text-"]) { color: rgb(255 255 255 / 0.62); }
 html.dark .hover\:text-black:hover:not([class*="dark:hover:text-"]) { color: #ffffff; }
-html.dark .text-\[var\(--brand\)\]:not([class*="dark:text-"]),
-html.dark .text-\[\#2c317b\]:not([class*="dark:text-"]),
-html.dark .text-\[\#1b4d3e\]:not([class*="dark:text-"]) { color: var(--brand-accent-on-dark, #f3ad1c); }
+html.dark .text-\[var\(--brand\)\]:not([class*="dark:text-"]):not([class*="bg-[#f3ad1c]"], [class*="bg-[var(--brand-accent"], [class*="bg-[var(--accent)]"], [class*="bg-accent"]),
+html.dark .text-\[\#2c317b\]:not([class*="dark:text-"]):not([class*="bg-[#f3ad1c]"], [class*="bg-[var(--brand-accent"], [class*="bg-[var(--accent)]"], [class*="bg-accent"]),
+html.dark .text-\[\#1b4d3e\]:not([class*="dark:text-"]):not([class*="bg-[#f3ad1c]"], [class*="bg-[var(--brand-accent"], [class*="bg-[var(--accent)]"], [class*="bg-accent"]) { color: var(--brand-accent-on-dark, #f3ad1c); }
 html.dark .text-red-600:not([class*="dark:text-"]),
 html.dark .text-red-700:not([class*="dark:text-"]) { color: #f87171; }
 
@@ -66,8 +66,8 @@ html.dark :is(select, textarea, input:not([type="checkbox"], [type="radio"], [ty
 html.dark option { background-color: var(--app-surface); }
 
 /* hardcoded blue / green follow the tenant */
-html .bg-\[\#2c317b\] { background-color: var(--brand, #2c317b); }
-
+html:not(.dark) .bg-\[\#2c317b\],
+html.dark .bg-\[\#2c317b\]:not([class*="dark:bg-"]) { background-color: var(--brand, #2c317b); }
 /* charts */
 html.dark .recharts-cartesian-axis-tick-value { fill: rgb(255 255 255 / 0.65); }
 html.dark .recharts-cartesian-grid line { stroke: var(--app-line); }

@@ -1,21 +1,7 @@
 import {
-  Building2,
-  FileSpreadsheet,
-  Folder,
-  Handshake,
-  Landmark,
-  LayoutDashboard,
-  MapPinned,
-  Palette,
-  Percent,
-  ReceiptText,
-  Tags,
-  Target,
-  UserCog,
-  UserPlus,
-  Users,
-  type LucideIcon,
-  type LucideProps,
+  Building2, FileSpreadsheet, Folder, Handshake, Landmark, LayoutDashboard, MapPinned, Palette,
+  Percent, ReceiptText, Tags, Target, UserCog, UserPlus, Users,
+  type LucideIcon, type LucideProps,
 } from "lucide-react";
 
 export type NavKey =
@@ -37,7 +23,7 @@ export type NavItem = {
   roles?: string[];
   /** Also shown to users who belong to an organization. */
   tenant?: boolean;
-  /** Shown only if the user may view this permission module. */
+  /** Permission module: the user needs "view" on it. */
   module?: string;
   /** Extra classes for icons that carry their own colour (e.g. the yellow Files folder). */
   iconClassName?: string;
@@ -64,7 +50,7 @@ const FolderIcon = (({ size = 18, className, ...props }: LucideProps) => (
 export const navSections: NavSection[] = [
   {
     title: "Workspace",
-    items: [{ label: "Overview", href: "/", key: "overview", icon: LayoutDashboard }],
+    items: [{ label: "Overview", href: "/dashboard", key: "overview", icon: LayoutDashboard }],
   },
   {
     title: "Agent performance",
@@ -72,26 +58,26 @@ export const navSections: NavSection[] = [
       { label: "Transactions", href: "/transactions", key: "transactions", icon: ReceiptText },
       { label: "Registrations", href: "/registrations", key: "registrations", icon: UserPlus },
       { label: "Upgrades", href: "/upgrades", key: "upgrades", icon: FileSpreadsheet },
-      { label: "Files", href: "/imports", key: "imports", icon: FolderIcon, adminOnly: true },
+      { label: "Files", href: "/imports", key: "imports", icon: FolderIcon, module: "imports" },
     ],
   },
   {
     title: "Master data",
     items: [
-      { label: "Districts", href: "/districts", key: "districts", icon: MapPinned },
-      { label: "Branches", href: "/branches", key: "branches", icon: Building2 },
-      { label: "Agents", href: "/agents", key: "agents", icon: Users },
+      { label: "Districts", href: "/districts", key: "districts", icon: MapPinned, module: "districts" },
+      { label: "Branches", href: "/branches", key: "branches", icon: Building2, module: "branches" },
+      { label: "Agents", href: "/agents", key: "agents", icon: Users, module: "agents" },
     ],
   },
   {
     title: "Commission",
     items: [
-      { label: "Service providers", href: "/fsps", key: "fsps", icon: Landmark },
-      { label: "Service types", href: "/service-types", key: "service-types", icon: Tags },
-      { label: "Commission rules", href: "/commission-rules", key: "commission-rules", icon: Percent },
+      { label: "Service providers", href: "/fsps", key: "fsps", icon: Landmark, module: "fsps" },
+      { label: "Service types", href: "/service-types", key: "service-types", icon: Tags, module: "service_types" },
+      { label: "Commission rules", href: "/commission-rules", key: "commission-rules", icon: Percent, module: "commission_rules" },
       // Legacy flat-percent page. Remove once apply_commission uses commission rules.
-      { label: "Commission rates (legacy)", href: "/commission-rates", key: "commission-rates", icon: Percent },
-      { label: "Annual targets", href: "/targets", key: "targets", icon: Target },
+      { label: "Commission rates (legacy)", href: "/commission-rates", key: "commission-rates", icon: Percent, module: "commission_rates" },
+      { label: "Annual targets", href: "/targets", key: "targets", icon: Target, module: "service_type_targets" },
     ],
   },
   {
@@ -103,7 +89,7 @@ export const navSections: NavSection[] = [
   },
   {
     title: "Partnerships",
-    items: [{ label: "Partnerships", href: "/crm", key: "crm", icon: Handshake }],
+    items: [{ label: "Partnerships", href: "/crm", key: "crm", icon: Handshake, module: "crm" }],
   },
   {
     title: "NGO funds",
@@ -118,7 +104,7 @@ export const navSections: NavSection[] = [
       { label: "Disbursements", href: "/ngo/disbursements", key: "ngo-disbursements", icon: FileSpreadsheet, module: "disbursements", tenant: true },
       { label: "Ledger", href: "/ngo/ledger", key: "ngo-ledger", icon: Tags, module: "ledger", tenant: true },
       { label: "Regions", href: "/ngo/regions", key: "ngo-regions", icon: MapPinned, module: "regions", tenant: true },
-      { label: "Organizations", href: "/ngo/tenants", key: "ngo-tenants", icon: Building2, adminOnly: true },
+      { label: "Organizations", href: "/ngo/tenants", key: "ngo-tenants", icon: Building2, module: "tenants" },
     ],
   },
   {
@@ -145,7 +131,8 @@ export function canSee(user: NavUser | null | undefined, item: NavItem): boolean
   if (user?.role === "platform_admin") return true;
   if (item.adminOnly) return false;
   if (isTenantUser(user) && !item.tenant) return false;
-  return !item.module || Boolean(user?.permissions?.[item.module]?.includes("view"));
+  if (item.key === "overview") return true;
+  return Boolean(item.module && user?.permissions?.[item.module]?.includes("view"));
 }
 
 export function visibleSections(user?: NavUser | null): NavSection[] {

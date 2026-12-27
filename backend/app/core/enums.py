@@ -15,6 +15,7 @@ class UserRole(str, enum.Enum):
     FIELD_OFFICER = "field_officer"
     AUDITOR = "auditor"                # read-only
     DISTRICT_SUPERVISOR = "district_supervisor"
+    CRM_USER = "crm_user"
 
 
 class BranchScope(str, enum.Enum):

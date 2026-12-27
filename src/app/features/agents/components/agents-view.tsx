@@ -80,6 +80,7 @@ export function AgentsView() {
       title="Agents"
       description="Commission agents, assigned to a branch within a district."
       singular="agent"
+      module="agents"
       searchPlaceholder="Search by name or shortcode…"
       columns={columns}
       useList={useAgents}

@@ -9,7 +9,7 @@ import { useCurrentUser } from "../../../../lib/auth/use-auth";
 import { STATUS_OPTIONS } from "../../../../lib/options";
 import { formatDate } from "../../../../lib/utils";
 import { useCreateUser, useDeleteUser, useRoles, useTenantOptions, useUpdateUser, useUsers } from "../hooks";
-import { userCreateSchema, userUpdateSchema, type UserFormValues } from "../schema";
+import { BRANCH_ROLES, userCreateSchema, userUpdateSchema, type UserFormValues } from "../schema";
 import type { User, UserCreatePayload, UserUpdatePayload } from "../../../../lib/api/types";
 import { BranchTree } from "./branch-tree";
 import { UserPermissionsPanel } from "./user-permissions-panel";
@@ -37,17 +37,21 @@ const columns: Column<User>[] = [
   { key: "created", header: "Created", cell: (u) => formatDate(u.created_at) },
 ];
 
-const toUpdatePayload = (v: UserFormValues): UserUpdatePayload => ({
-  name: v.name,
-  username: v.username,
-  email: v.email,
-  role: v.role,
-  status: v.status,
-  branch_scope: v.branch_scope,
-  region_ids: v.branch_scope === "region" ? v.region_ids : [],
-  branch_ids: v.branch_scope === "selected" ? v.branch_ids : [],
-  ...(v.password ? { password: v.password } : {}),
-});
+const toUpdatePayload = (v: UserFormValues): UserUpdatePayload => {
+  const scoped = BRANCH_ROLES.includes(v.role);
+
+  return {
+    name: v.name,
+    username: v.username,
+    email: v.email,
+    role: v.role,
+    status: v.status,
+    branch_scope: scoped ? v.branch_scope : "all",
+    region_ids: scoped && v.branch_scope === "region" ? v.region_ids : [],
+    branch_ids: scoped && v.branch_scope === "selected" ? v.branch_ids : [],
+    ...(v.password ? { password: v.password } : {}),
+  };
+};
 
 export function UsersView() {
   const me = useCurrentUser();
@@ -87,7 +91,7 @@ export function UsersView() {
         name: "branch_ids",
         label: "Branch access",
         type: "custom",
-        visible: (values) => values.role !== "platform_admin",
+        visible: (values) => BRANCH_ROLES.includes(values.role),
         render: ({ values, set }) => (
           <BranchTree
             tenantId={values.tenant_id}

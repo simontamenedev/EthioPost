@@ -57,7 +57,8 @@ export function FspsView() {
     <ResourceManager<Fsp, FspFormValues, FspPayload, Partial<FspPayload>>
       title="Financial service providers"
       description="Wallets, banks and MNOs that Ethiopost DFS agents transact through."
-      singular="provider"
+           singular="provider"
+      module="fsps"
       searchPlaceholder="Search providers…"
       columns={columns}
       useList={useFsps}

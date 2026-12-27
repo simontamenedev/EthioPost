@@ -91,6 +91,7 @@ export function CommissionRatesView() {
       title="Commission rates"
       description="Agent commission percentage per DFS product or service."
       singular="commission rate"
+      module="commission_rates"
       searchPlaceholder="Search services…"
       columns={columns}
       useList={useCommissionRates}

@@ -24,11 +24,11 @@ export function BrandMark({ tenant, surface }: Props) {
     );
   }
 
-  if (surface === "sidebar") return <Logo variant="white" priority className="h-11" />;
+if (surface === "sidebar") return <Logo variant="gold" priority className="h-11" />;
   return (
     <>
-      <span className="block dark:hidden"><Logo variant="primary" className="h-8" /></span>
-      <span className="hidden dark:block"><Logo variant="white" className="h-8" /></span>
+      <span className="block dark:hidden"><Logo variant="gold" className="h-8" /></span>
+      <span className="hidden dark:block"><Logo variant="gold" className="h-8" /></span>
     </>
   );
 }

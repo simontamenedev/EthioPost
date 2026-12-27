@@ -68,6 +68,7 @@ export function DistrictsView() {
       title="Districts"
       description="Parent districts. Open one to see the child districts (regions) under it."
       singular="district"
+      module="districts"
       searchPlaceholder="Search districts…"
       columns={columns}
       useList={useParentDistricts}

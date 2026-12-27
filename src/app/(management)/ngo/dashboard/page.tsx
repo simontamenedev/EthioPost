@@ -59,7 +59,10 @@ function SliceTip({ active, payload, currency }: { active?: boolean; payload?: {
 
 export default function DashboardPage() {
   const { data: me } = useMe();
-  const isPlatform = me?.role === "platform_admin";
+ // Platform admins, and platform staff (no organization) who may view tenants.
+const isPlatform =
+  me?.role === "platform_admin" ||
+  Boolean(me && !me.tenant && me.permissions?.tenants?.includes("view"));
   const [tenantId, setTenantId] = useState("");
   const [programId, setProgramId] = useState("");
   const [regionId, setRegionId] = useState("");

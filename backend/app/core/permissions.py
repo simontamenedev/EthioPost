@@ -9,7 +9,8 @@ Stored permissions:
 }
 
 Platform admins have unrestricted access.
-Shared reference modules are view-only for non-platform admins.
+Shared reference modules are view-only for non-platform admins,
+except "crm", which platform-level CRM users (no tenant) can also change.
 """
 
 from typing import TypeAlias
@@ -65,7 +66,7 @@ NEW_MODULES = (
     *REFERENCE_MODULES,
 )
 
-# Only platform admins can modify.
+# Only platform admins can modify (CRM users are the exception for "crm").
 GLOBAL_MODULES = {"tenants", "regions", "branches", "imports", *REFERENCE_MODULES}
 
 # Not even viewable by other roles by default.
@@ -119,9 +120,33 @@ def default_permissions(role: UserRole) -> Permissions:
             module: ["view"]
             for module in (*_WORK, "regions", "branches", "users", "ledger", "audit_logs")
         }
+
     if role == UserRole.USER:
-        return {m: ["view"] for m in ("programs", "regions", "branches", "districts", "agents")}
-    # FIELD_OFFICER: least-privilege access
+        return {
+            module: ["view"]
+            for module in ("programs", "regions", "branches", "districts", "agents")
+        }
+
+    if role == UserRole.CRM_USER:
+        return {"crm": list(ACTIONS)}
+
+    if role == UserRole.DISTRICT_SUPERVISOR:
+        permissions = {
+            module: ["view"]
+            for module in (
+                "programs",
+                "regions",
+                "branches",
+                "districts",
+                "agents",
+                "disbursements",
+                "beneficiaries",
+            )
+        }
+        permissions["tasks"] = ["view", "create", "update"]
+        return permissions
+
+    # FIELD_OFFICER and any unlisted role: least-privilege access
     return {
         "programs": ["view"],
         "regions": ["view"],
@@ -152,7 +177,7 @@ def validate_permissions(value: Permissions) -> Permissions:
             raise ValueError(f"Invalid actions for {module}: {sorted(bad)}")
 
         if actions:
-            clean[module] = [action for action in MODULES[module] if action in set(actions)]
+            clean[module] = [action for action in MODULES[module] if action in actions]
 
     return clean
 
@@ -166,7 +191,13 @@ def has_permission(user, module: str, action: str) -> bool:
     if user.role == UserRole.PLATFORM_ADMIN:
         return True
 
-    if module in GLOBAL_MODULES and action != "view":
+    crm_writer = (
+        module == "crm"
+        and user.role == UserRole.CRM_USER
+        and user.tenant_id is None
+    )
+
+    if module in GLOBAL_MODULES and action != "view" and not crm_writer:
         return False
 
     return action in (user.permissions or {}).get(module, [])
