@@ -32,8 +32,8 @@ STEPS = [
     ("seed_service_targets", "main"),
     ("seed_digital_wallet_opening", "main"),  # needs rules and targets
     ("seed_crm", "main"),
-    ("seed_demo", "run"),                 # only with --demo; needs regions
-    ("seed_org_admins", "run"),           # only with --demo; needs tenants and branches
+    # ("seed_demo", "run"),                 # only with --demo; needs regions
+    # ("seed_org_admins", "run"),           # only with --demo; needs tenants and branches
 ]
 
 

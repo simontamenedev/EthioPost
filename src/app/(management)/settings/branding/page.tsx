@@ -5,7 +5,7 @@ import BrandingTab from "../../../features/branding/components/BrandingTable";
 
 
 export default function BrandingPage() {
-  const { data: me, isPending, error } = useMe();
+  const { data: me, isLoading } = useMe();
 
   return (
       <div className="px-5 py-8 sm:px-8 lg:px-10">
@@ -15,10 +15,8 @@ export default function BrandingPage() {
         </p>
 
         <div className="mt-6">
-          {isPending ? (
+          {isLoading ? (
             <p role="status" className="text-sm">Loading…</p>
-          ) : error ? (
-            <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error.message}</p>
           ) : !me?.tenant ? (
             <p className="text-sm">Your account does not belong to an organization.</p>
           ) : (

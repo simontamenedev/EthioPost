@@ -234,3 +234,18 @@ function LogBody({ log, action }: { log: AuditLog; action: string }) {
     </details>
   );
 }
+
+export function AuditHistory({
+  logs, loading, error,
+}: { logs?: AuditLog[]; loading?: boolean; error?: string | null }) {
+  if (loading) return <p className={cn("text-xs", muted)}>Loading history…</p>;
+  if (error) return <p role="alert" className="text-xs text-red-600 dark:text-red-300">{error}</p>;
+  if (!logs?.length) return <p className={cn("text-xs", muted)}>No audit entries.</p>;
+  return (
+    <ol className="relative ml-1.5 space-y-4 border-l border-slate-200 pl-5 dark:border-white/15">
+      {logs.map((l) => (
+        <LogEntry key={l.id} log={l} />
+      ))}
+    </ol>
+  );
+}

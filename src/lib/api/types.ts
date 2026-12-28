@@ -1,7 +1,15 @@
 import { UserFormValues } from "../../app/features/users/schema";
 
 export type Status = "active" | "inactive";
-export type UserRole = "admin" | "user";
+export type UserRole =
+  | "platform_admin"
+  | "tenant_admin"
+  | "fund_manager"
+  | "field_officer"
+  | "auditor"
+  | "user"
+  | "district_supervisor"
+  | "crm_user";
 
 type Audit = {
   id: string;
@@ -428,7 +436,7 @@ export type CrmScoringConfigPayload = Omit<CrmScoringConfig, "id" | "rescored_or
 
 // Put these in lib/api/types.ts, replacing the old User, UserCreatePayload and UserUpdatePayload.
 
-export type Role = "platform_admin" | "tenant_admin" | "fund_manager" | "field_officer" | "auditor" | "user";
+export type Role = "platform_admin" | "tenant_admin" | "fund_manager" | "field_officer" | "auditor" | "user" | "district_supervisor" | "crm_user";
 export type BranchScope = "all" | "region" | "selected";
 export type Permissions = Record<string, string[]>;
 

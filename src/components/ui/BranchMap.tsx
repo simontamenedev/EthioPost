@@ -2,7 +2,17 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { APIProvider, AdvancedMarker, InfoWindow, Map, Pin, useMap, useMapsLibrary } from "@vis.gl/react-google-maps";
-import type { Branch } from "@/lib/schemas";
+
+type Branch = {
+  id: string | number;
+  name: string;
+  code: string;
+  region_name: string;
+  latitude?: string | number | null;
+  longitude?: string | number | null;
+  is_active: boolean;
+  disbursement_count: number;
+};
 
 const KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "AIzaSyDOOsHW2T6u9p359fyleCP4LkSa_wQ9Z84";
 const MAP_ID = process.env.NEXT_PUBLIC_GOOGLE_MAP_ID || "AIzaSyDOOsHW2T6u9p359fyleCP4LkSa_wQ9Z84"; // AdvancedMarker needs a mapId

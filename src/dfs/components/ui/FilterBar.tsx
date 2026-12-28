@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useDebounce } from "../../hooks/useDebounce";
+import { useDebounced } from "../../hooks/useDebounce";
 import { Button } from "./Button";
 import { inputCls } from "./Field";
 
@@ -20,7 +20,7 @@ export function SearchInput({
   value, onChange, placeholder = "Search…",
 }: { value: string; onChange: (v: string) => void; placeholder?: string }) {
   const [local, setLocal] = useState(value);
-  const debounced = useDebounce(local, 300);
+  const debounced = useDebounced(local, 300);
   useEffect(() => { if (debounced !== value) onChange(debounced); }, [debounced]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { setLocal(value); }, [value]); // external reset
   return (

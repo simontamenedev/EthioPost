@@ -24,5 +24,5 @@ export const StatusBadge = ({ status }: { status: Status }) => (
 );
 
 export const RoleBadge = ({ role }: { role: UserRole }) => (
-  <Badge tone={role === "admin" ? "gold" : "blue"}>{role}</Badge>
+  <Badge tone={role === "platform_admin" ? "gold" : "blue"}>{role}</Badge>
 );

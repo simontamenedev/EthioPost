@@ -57,8 +57,14 @@ export const userCreateSchema = base
 
 export const userUpdateSchema = base
   .extend({
-    password: z.union([z.literal(""), password]),
+    // "" keeps the current password
+    password: z
+      .string()
+      .max(64, "Max 64 characters")
+      .refine((v) => v === "" || v.length >= 8, "At least 8 characters"),
   })
   .superRefine(checkScope);
 
-export type UserFormValues = z.infer<typeof userCreateSchema>;
+export type UserFormValues = z.infer<typeof base> & {
+  password: string;
+};

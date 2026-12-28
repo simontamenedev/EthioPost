@@ -89,7 +89,7 @@ export default function BeneficiaryDetail({ id, onClose, onEdit }: { id: string;
         )}
       </ModalBody>
       <ModalFooter>
-        <Button variant="outline" onClose={onClose}>Close</Button>
+        <Button variant="outline" onClick={onClose}>Close</Button>
         {onEdit && b && <Button onClick={onEdit}>Edit beneficiary</Button>}
       </ModalFooter>
     </Modal>

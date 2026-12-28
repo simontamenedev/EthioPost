@@ -17,6 +17,22 @@ type Tab = "overview" | "history";
 const dateTime = (v?: string | null) =>
   v ? fmtDateTime(v) : null;
 
+const asRecord = (value: unknown) =>
+  value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : undefined;
+
+const normalizeHistoryItems = (items?: Record<string, unknown>[]) =>
+  (items ?? []).map((item) => ({
+    id: String(item.id ?? ""),
+    action: String(item.action ?? ""),
+    created_at: String(item.created_at ?? ""),
+    user_name:
+      typeof item.user_name === "string" ? item.user_name : undefined,
+    old_values: asRecord(item.old_values),
+    new_values: asRecord(item.new_values),
+  }));
+
 export default function BranchDetail({
   id,
   onClose,
@@ -116,16 +132,12 @@ const canAudit =
                       label: "Created",
                       value: dateTime(b.created_at),
                     },
-                    {
-                      label: "Last updated",
-                      value: dateTime(b.updated_at),
-                    },
                   ]}
                 />
               </>
             ) : (
               <HistoryList
-                items={history.data}
+                items={normalizeHistoryItems(history.data)}
                 loading={history.isLoading}
                 error={history.error?.message}
               />

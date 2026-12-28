@@ -62,9 +62,9 @@ export default function ProgramForm({ program, onClose }: { program?: Program; o
         </div>
       )}
       <Field label="Name" error={errors.name?.message}><input className={inputCls} placeholder="e.g. Food Aid Oromia" {...register("name")} /></Field>
-      <Field label="Code" error={errors.code?.message} hint="Short and unique within your organization."><input className={inputCls} placeholder="e.g. FAO-01" {...register("code")} /></Field>
+      <Field label="Code" error={errors.code?.message}><input className={inputCls} placeholder="e.g. FAO-01" {...register("code")} /></Field>
       <div className="md:col-span-2">
-        <Field label="Region" error={errors.region_id?.message} hint={lockedRegionId ? "Your account is limited to this region." : undefined}>
+        <Field label="Region" error={errors.region_id?.message}>
           <select className={inputCls} disabled={!!lockedRegionId} {...register("region_id", { setValueAs: empty })}>
             <option value="">No region</option>
             {regions.data?.map((r) => <option key={r.id} value={r.id}>{r.name}</option>)}

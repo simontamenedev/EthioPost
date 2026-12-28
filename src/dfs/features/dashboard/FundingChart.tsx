@@ -6,7 +6,7 @@ export default function FundingChart({ data, currency }: { data: Summary["by_mon
   if (data.length === 0) return <p className="py-10 text-center text-sm text-black/50">No activity in this period.</p>;
 
   const W = 560, H = 220, padL = 44, padB = 28, padT = 10;
-  const max = Math.max(1, ...data.flatMap((d) => [d.contributions, d.disbursements]));
+  const max = Math.max(1, ...data.flatMap((d) => [d.amount, d.disbursements]));
   const slot = (W - padL) / data.length;
   const barW = Math.min(26, slot / 3);
   const y = (v: number) => padT + (H - padT - padB) * (1 - v / max);
@@ -25,8 +25,8 @@ export default function FundingChart({ data, currency }: { data: Summary["by_mon
           const cx = padL + slot * i + slot / 2;
           return (
             <g key={d.month}>
-              <rect x={cx - barW - 1} width={barW} y={y(d.contributions)} height={H - padB - y(d.contributions)} rx={3} fill="var(--brand)">
-                <title>{`${d.month} contributions: ${d.contributions.toLocaleString()} ${currency}`}</title>
+              <rect x={cx - barW - 1} width={barW} y={y(d.amount)} height={H - padB - y(d.amount)} rx={3} fill="var(--brand)">
+                <title>{`${d.month} contributions: ${d.amount.toLocaleString()} ${currency}`}</title>
               </rect>
               <rect x={cx + 1} width={barW} y={y(d.disbursements)} height={H - padB - y(d.disbursements)} rx={3} fill="var(--brand2)">
                 <title>{`${d.month} payouts: ${d.disbursements.toLocaleString()} ${currency}`}</title>

@@ -58,11 +58,16 @@ export default function AdvancedFilter({
   // The search box narrows the option lists; groups with no match disappear.
   const visible = useMemo(() => {
     const n = needle.trim().toLowerCase();
-    return groups.flatMap((g) => {
-      if (g.kind === "date-range") return n && !g.label.toLowerCase().includes(n) ? [] : [g];
+    const result: FilterGroup[] = [];
+    for (const g of groups) {
+      if (g.kind === "date-range") {
+        if (!n || g.label.toLowerCase().includes(n)) result.push(g);
+        continue;
+      }
       const options = n ? g.options.filter((o) => o.label.toLowerCase().includes(n)) : g.options;
-      return options.length ? [{ ...g, options }] : [];
-    });
+      if (options.length) result.push({ ...g, options });
+    }
+    return result;
   }, [groups, needle]);
 
   const toggle = (key: string, v: string) => {

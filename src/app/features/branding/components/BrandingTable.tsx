@@ -90,9 +90,10 @@ function BrandingForm({ t }: { t: Tenant }) {
             <Field label="Organization name" error={errors.name?.message}><input className={inputCls} {...register("name")} /></Field>
           </div>
           <div className="md:col-span-2">
-            <Field label="Welcome message" error={errors.welcome_message?.message} hint="Up to 280 characters.">
+            <Field label="Welcome message" error={errors.welcome_message?.message}>
               <textarea rows={2} className={inputCls} {...register("welcome_message", { setValueAs: empty })} />
             </Field>
+            <p className="mt-1 text-xs text-black/50">Up to 280 characters.</p>
           </div>
           <Field label="Primary color" error={errors.primary_color?.message}>
             <div className="flex items-center gap-3">

@@ -1,5 +1,5 @@
 "use client";
-import { APIProvider, InfoWindow, Map, Marker, useMap } from "@vis.gl/react-google-maps";
+import { APIProvider, InfoWindow, Map, Marker, useMap, useMapsLibrary } from "@vis.gl/react-google-maps";
 import Link from "next/link";
 import { useEffect, useMemo } from "react";
 import { hasBox, hasPoint, type Region } from "../regionSchemas";
@@ -12,6 +12,7 @@ const boxOf = (r: Region) => ({ south: r.south_lat!, north: r.north_lat!, west: 
 /** Frames the selected region (box > point) or, failing that, every located region. */
 function Viewport({ regions, selected }: { regions: Region[]; selected?: Region }) {
   const map = useMap();
+  const maps = useMapsLibrary("maps");
   // Re-frame only when the geometry changes, not on every parent render.
   const signature = useMemo(
     () => `${selected?.id ?? ""}|${regions.map((r) => `${r.id}:${r.latitude}:${r.longitude}`).join(",")}`,
@@ -19,7 +20,7 @@ function Viewport({ regions, selected }: { regions: Region[]; selected?: Region 
   );
 
   useEffect(() => {
-    if (!map) return;
+    if (!map || !maps) return;
     if (selected && hasBox(selected)) return void map.fitBounds(boxOf(selected), 40);
     if (selected && hasPoint(selected)) {
       map.setCenter({ lat: selected.latitude!, lng: selected.longitude! });
@@ -27,7 +28,7 @@ function Viewport({ regions, selected }: { regions: Region[]; selected?: Region 
     }
     const pts = regions.filter(hasPoint);
     if (pts.length > 1) {
-      const b = new google.maps.LatLngBounds();
+      const b = new maps.LatLngBounds();
       pts.forEach((r) => b.extend({ lat: r.latitude!, lng: r.longitude! }));
       map.fitBounds(b, 48);
     } else if (pts.length === 1) {
@@ -37,24 +38,25 @@ function Viewport({ regions, selected }: { regions: Region[]; selected?: Region 
       map.fitBounds(ETHIOPIA);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, signature]);
+  }, [map, maps, signature]);
   return null;
 }
 
 /** Draws the selected region's bounding box. */
 function BoundsBox({ region }: { region?: Region }) {
   const map = useMap();
+  const maps = useMapsLibrary("maps");
   const box = region && hasBox(region) ? boxOf(region) : null;
   const { south, north, west, east } = box ?? {};
   useEffect(() => {
-    if (!map || south === undefined) return;
-    const rect = new google.maps.Rectangle({
+    if (!map || !maps || south === undefined) return;
+    const rect = new maps.Rectangle({
       map, bounds: { south, north: north!, west: west!, east: east! },
       strokeColor: "#1b4d3e", strokeOpacity: 0.9, strokeWeight: 2,
       fillColor: "#1b4d3e", fillOpacity: 0.08, clickable: false,
     });
     return () => rect.setMap(null);
-  }, [map, south, north, west, east]);
+  }, [map, maps, south, north, west, east]);
   return null;
 }
 

@@ -5,14 +5,16 @@ import { X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "../../../../components/ui/button";
 import { errorMessage } from "../../../../lib/api/client";
-import { useCurrentUser } from "../../../../lib/auth/use-auth";
+import { useCurrentUser, useIsAdmin } from "../../../../lib/auth/use-auth";
 import { usePermissions } from "../../../../hooks/use-permissions";
-import { usePermissionCatalog, useSavePermissions, useUpdateUser, useUser, useUserActivity } from "../hooks";
+import { usePermissionCatalog, useSavePermissions, useUpdateUser, useUser} from "../hooks";
 import type { Permissions, User } from "../../../../lib/api/types";
 import { Access, BranchTree } from "./branch-tree";
+import { useRecordAuditLogs } from "../../../../lib/hooks/audit-hooks";
+import { AuditHistory } from "../../../../components/ui/detail-panel";
 
 const ACTIONS = ["view", "create", "update", "delete"];
-const TABS = ["Permissions", "Branches", "Activity"] as const;
+const TABS = ["Permissions", "Branches","Audit log"] as const;
 
 function BranchAccess({ user, locked, onSaved }: { user: User; locked: boolean; onSaved: () => unknown }) {
   const update = useUpdateUser();
@@ -44,32 +46,15 @@ function BranchAccess({ user, locked, onSaved }: { user: User; locked: boolean; 
   );
 }
 
-function ActivityList({ userId }: { userId: string }) {
-  const [limit, setLimit] = useState(20);
-  const activity = useUserActivity(userId, limit);
-  if (activity.isLoading) return <p className="mt-4 text-sm">Loading…</p>;
-  if (activity.isError) return <p role="alert" className="mt-4 text-sm text-red-600">{errorMessage(activity.error)}</p>;
-  const rows = activity.data ?? [];
-  if (!rows.length) return <p className="mt-4 text-sm">No activity recorded yet.</p>;
+function UserAuditLog({ userId }: { userId: string }) {
+  const logs = useRecordAuditLogs("User", userId, true);
   return (
-    <div className="mt-3">
-      <ul className="divide-y divide-slate-100 text-sm dark:divide-white/10">
-        {rows.map((row) => (
-          <li key={row.id} className="py-2">
-            <p>
-              <span className="font-semibold capitalize">{row.action}</span>
-              {row.description ? ` · ${row.description}` : ""}
-            </p>
-            <p className="text-xs text-slate-500 dark:text-white/60">
-              {new Date(row.created_at).toLocaleString()}
-              {row.ip_address ? ` · ${row.ip_address}` : ""}
-            </p>
-          </li>
-        ))}
-      </ul>
-      {rows.length === limit && limit < 100 && (
-        <button type="button" onClick={() => setLimit(limit + 20)} className="mt-2 text-sm underline">Show more</button>
-      )}
+    <div className="mt-4">
+      <AuditHistory
+        logs={logs.data}
+        loading={logs.isLoading}
+        error={logs.error ? errorMessage(logs.error) : null}
+      />
     </div>
   );
 }
@@ -82,7 +67,7 @@ export function UserPermissionsPanel({ id, onClose }: { id: string; onClose: () 
   const { canUpdate } = usePermissions("users");
   const [draft, setDraft] = useState<Permissions | null>(null); // null = no unsaved changes
   const [tab, setTab] = useState<(typeof TABS)[number]>("Permissions");
-
+  const isAdmin = useIsAdmin();
   const target = user.data;
   const value = draft ?? target?.permissions ?? {};
   const locked = !canUpdate || id === me?.id || target?.role === "platform_admin";
@@ -135,7 +120,7 @@ export function UserPermissionsPanel({ id, onClose }: { id: string; onClose: () 
       {tab === "Branches" && target && (
         <BranchAccess user={target} locked={!canUpdate || id === me?.id} onSaved={() => user.refetch()} />
       )}
-      {tab === "Activity" && <ActivityList userId={id} />}
+     {tab === "Audit log" && isAdmin && <UserAuditLog userId={id} />}
 
       {tab !== "Permissions" ? null : user.isLoading || catalog.isLoading ? (
         <p className="mt-4 text-sm">Loading…</p>

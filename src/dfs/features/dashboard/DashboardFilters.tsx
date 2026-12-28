@@ -6,15 +6,25 @@ import { DEFAULT_FILTERS, isFiltered, PERIODS, type DashFilters } from "./filter
 
 function TenantSelect({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const tenants = tenantsApi.useList(); // platform admins only (the page only renders this for them)
+  const tenantOptions = Array.isArray(tenants.data)
+    ? tenants.data
+    : tenants.data && "items" in tenants.data
+      ? tenants.data.items
+      : [];
   return (
     <SelectFilter label="Organization" value={value} onChange={onChange} allLabel="All organizations"
-      options={(tenants.data ?? []).map((t) => ({ value: t.id, label: t.name }))} />
+      options={tenantOptions.map((t) => ({ value: t.id, label: t.name }))} />
   );
 }
 
 export default function DashboardFilters({ value, onChange }: { value: DashFilters; onChange: (f: DashFilters) => void }) {
   const { data: me } = useMe();
   const regions = regionsApi.useList();
+  const regionOptions = Array.isArray(regions.data)
+    ? regions.data
+    : regions.data && "items" in regions.data
+      ? regions.data.items
+      : [];
   const set = <K extends keyof DashFilters>(k: K, v: DashFilters[K]) => onChange({ ...value, [k]: v });
 
   return (
@@ -22,7 +32,7 @@ export default function DashboardFilters({ value, onChange }: { value: DashFilte
       {me?.role === "platform_admin" && <TenantSelect value={value.tenant_id} onChange={(v) => set("tenant_id", v)} />}
       {!me?.region_id && (
         <SelectFilter label="Region" value={value.region_id} onChange={(v) => set("region_id", v)} allLabel="All regions"
-          options={(regions.data ?? []).map((r) => ({ value: r.id, label: r.name }))} />
+          options={regionOptions.map((r) => ({ value: r.id, label: r.name }))} />
       )}
       <SelectFilter label="Gender" value={value.gender} onChange={(v) => set("gender", v as DashFilters["gender"])} allLabel="All genders"
         options={[{ value: "female", label: "Female" }, { value: "male", label: "Male" }, { value: "other", label: "Other / unspecified" }]} />

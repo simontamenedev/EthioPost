@@ -8,6 +8,23 @@ import { Modal, ModalBody, ModalFooter } from "../../components/ui/Modal";
 
 type Tab = "allocations" | "disbursements" | "history";
 
+type DetailProgram = {
+  id: string;
+  tenant_name?: string | null;
+  name: string;
+  code: string;
+  region_name?: string | null;
+  start_date?: string | null;
+  end_date?: string | null;
+  description?: string | null;
+  created_at?: string | null;
+  updated_at?: string | null;
+  allocation_count?: number;
+  disbursement_count?: number;
+  allocations?: Array<{ id: string; fund_name?: string | null; status?: string | null; created_at?: string | null; amount?: unknown; currency?: string | null }>;
+  disbursements?: Array<{ id: string; beneficiary_name?: string | null; status?: string | null; created_at?: string | null; amount?: unknown; currency?: string | null }>;
+};
+
 // The API sends Decimal amounts as strings, and responses are not zod-validated, so convert here.
 const money = (amount: unknown, currency?: string | null) =>
   fmtMoney(amount == null || amount === "" ? null : Number(amount), currency);
@@ -16,7 +33,8 @@ const money = (amount: unknown, currency?: string | null) =>
 export default function ProgramDetail({ id, onClose, onEdit }: { id: string; onClose: () => void; onEdit?: () => void }) {
   const { data: me } = useMe();
   const [tab, setTab] = useState<Tab>("allocations");
-  const { data: p, isLoading, error } = programsApi.useOne(id, { nested_limit: 25 });
+  const { data: program, isLoading, error } = programsApi.useOne(id, { nested_limit: 25 });
+  const p = program as DetailProgram | undefined;
   const history = programsApi.useHistory(id, tab === "history");
 
   const allocations = p?.allocations ?? [];

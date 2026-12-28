@@ -80,8 +80,9 @@ export default function BeneficiaryForm({ beneficiary, onClose }: { beneficiary?
       <Field label="Date of birth" error={errors.date_of_birth?.message}>
         <input type="date" max={new Date().toISOString().slice(0, 10)} className={inputCls} {...register("date_of_birth", { setValueAs: empty })} />
       </Field>
-      <Field label="External reference" error={errors.external_ref?.message} hint="Unique within your organization.">
+      <Field label="External reference" error={errors.external_ref?.message}>
         <input className={inputCls} placeholder="e.g. BEN-0001" {...register("external_ref")} />
+        <p className="mt-1 text-xs text-gray-500">Unique within your organization.</p>
       </Field>
       <Field label="National ID" error={errors.national_id?.message}><input className={inputCls} {...register("national_id", { setValueAs: empty })} /></Field>
       <Field label="Phone" error={errors.phone?.message}><input className={inputCls} {...register("phone", { setValueAs: empty })} /></Field>
@@ -94,7 +95,7 @@ export default function BeneficiaryForm({ beneficiary, onClose }: { beneficiary?
       <Field label="Household size" error={errors.household_size?.message}>
         <input type="number" min={1} className={inputCls} {...register("household_size", { setValueAs: num })} />
       </Field>
-      <Field label="Bank account" error={errors.bank_account?.message} hint={beneficiary ? "Leave empty to keep it unchanged." : undefined}>
+      <Field label="Bank account" error={errors.bank_account?.message}>
         <input className={inputCls} autoComplete="off" {...register("bank_account", { setValueAs: empty })} />
       </Field>
       <Field label="Mobile money number" error={errors.mobile_money_number?.message}>

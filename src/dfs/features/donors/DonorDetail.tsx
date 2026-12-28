@@ -7,12 +7,32 @@ import { DetailGrid, fmtDate, fmtDateTime, fmtMoney, MiniList, Note, StatTile, T
 import { Modal, ModalBody, ModalFooter } from "../../components/ui/Modal";
 
 type Tab = "contributions" | "history";
+type DonorContribution = {
+  id: string;
+  fund_name?: string | null;
+  received_on?: string | null;
+  amount?: unknown;
+  currency?: string | null;
+};
+type DonorDetailData = {
+  name?: string;
+  tenant_name?: string;
+  donor_type?: string;
+  email?: string;
+  phone?: string;
+  notes?: string;
+  created_at?: string;
+  updated_at?: string;
+  contribution_count?: number;
+  contributions?: DonorContribution[];
+};
 const money = (a: unknown, c?: string | null) => fmtMoney(a == null || a === "" ? null : Number(a), c);
 
 export default function DonorDetail({ id, onClose, onEdit }: { id: string; onClose: () => void; onEdit?: () => void }) {
   const { data: me } = useMe();
   const [tab, setTab] = useState<Tab>("contributions");
-  const { data: d, isLoading, error } = donorsApi.useOne(id, { nested_limit: 25 });
+  const { data: donor, isLoading, error } = donorsApi.useOne(id, { nested_limit: 25 });
+  const d = donor as DonorDetailData | undefined;
   const history = donorsApi.useHistory(id, tab === "history");
   const contributions = d?.contributions ?? [];
   const count = d?.contribution_count ?? contributions.length;

@@ -37,11 +37,11 @@ export default function TenantForm({ tenant, onClose }: { tenant?: Tenant; onClo
       onSubmit={submit} loading={mutation.isPending} error={mutation.error?.message}
     >
       <Field label="Name" error={errors.name?.message}><input className={inputCls} {...register("name")} /></Field>
-      <Field label="Slug" error={errors.slug?.message} hint={tenant ? "Cannot be changed." : "Lowercase, numbers and dashes."}>
+      <Field label="Slug" error={errors.slug?.message}>
         <input className={inputCls} readOnly={!!tenant} {...register("slug")} />
       </Field>
       <Field label="Default currency" error={errors.default_currency?.message}><input className={inputCls} maxLength={3} {...register("default_currency")} /></Field>
-      <Field label="Country" error={errors.country?.message} hint="2-letter code, e.g. ET.">
+      <Field label="Country" error={errors.country?.message}>
         <input className={inputCls} maxLength={2} {...register("country", { setValueAs: empty })} />
       </Field>
       <div className="md:col-span-2">

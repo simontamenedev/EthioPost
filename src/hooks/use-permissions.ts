@@ -3,7 +3,7 @@ import { useIsAdmin } from "../lib/auth/use-auth";
 
 
 export type Module =
-  | "agents" | "branches" | "districts" | "imports" | "fsps"
+  | "agents" | "branches" | "districts" | "imports" | "fsps" | "users"
   | "service_types" | "service_type_targets"
   | "commission_rates" | "commission_rules" | "crm";
 

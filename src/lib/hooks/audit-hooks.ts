@@ -10,6 +10,7 @@ export type AuditModel =
   | "ServiceType"
   | "CommissionRule"
   | "ServiceTypeTarget"
+  | "User"
 
 export const auditKeys = {
   all: ["audit-logs"] as const,

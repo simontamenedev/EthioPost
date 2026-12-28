@@ -52,5 +52,5 @@ export function brandVars(tenant?: TenantBrand | null): CSSProperties {
     "--brand-accent-on-dark": contrast(accent, "#0d1040") >= 4.5 ? accent : "#ffffff",
     // accent marks drawn on the sidebar need to be visible against it
     "--brand-accent-on-primary": contrast(accent, primary) >= 3 ? accent : "#ffffff",
-  } as CSSProperties;
+  } as unknown as CSSProperties;
 }
