@@ -54,3 +54,15 @@ def district_for_region(region: str | None) -> str | None:
     if not region:
         return None
     return REGION_TO_DISTRICT.get(_key(region))
+
+# Ethio Post district -> administrative region code (see scripts/seed_regions.py).
+# Based on each district's HQ town: please confirm against the official alignment.
+DISTRICT_TO_ADMIN_REGION: dict[str, str] = {
+    "GPO District": "AA", "Addis Ababa District": "AA", "Debre Berhan District": "AM",
+    "Ambo District": "OR", "North District": "TI", "Hawassa District": "SI",
+    "South District": "SE", "Central Ethiopia District": "CE", "Dire Dawa District": "DD",
+    "Somali District": "SO", "Adama District": "OR", "Bale District": "OR",
+    "Gojam District": "AM", "Gonder District": "AM", "Dessie District": "AM",
+    "Afar District": "AF", "Nekemte District": "OR", "Assosa District": "BG",
+    "Jimma District": "OR", "Gambela District": "GA", "South West District": "SW",
+}

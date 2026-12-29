@@ -17,6 +17,17 @@ import { useDebounced } from "../../../../dfs/hooks/useDebounce";
 import { lookupLabel, useLookup } from "../../../../dfs/features/regions/hooks/useLookup";
 
 const PAGE_SIZE = 10;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** Whole years since a "YYYY-MM-DD" date of birth. */
+function ageOf(dob: string | null) {
+  if (!dob) return null;
+  const [y = 0, m = 0, d = 0] = dob.slice(0, 10).split("-").map(Number);
+  const now = new Date();
+  const beforeBirthday = now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d);
+  return now.getFullYear() - y - (beforeBirthday ? 1 : 0);
+}
+
 type ModalState =
   | { type: "create" } | { type: "edit"; row: Beneficiary }
   | { type: "view"; id: string } | { type: "delete"; row: Beneficiary } | null;
@@ -41,6 +52,8 @@ export default function BeneficiariesPage() {
   const groups = useMemo<FilterGroup[]>(() => [
     ...(isPlatform ? [{ kind: "options" as const, key: "tenant_name", label: "Organization",
       options: (tenants.data ?? []).map((t) => ({ value: lookupLabel(t), label: lookupLabel(t) })) }] : []),
+    { kind: "options" as const, key: "sex", label: "Sex",
+      options: [{ value: "male", label: "Male" }, { value: "female", label: "Female" }] },
     { kind: "options" as const, key: "region", label: "Region", options: (regions.data ?? []).map((r) => ({ value: lookupLabel(r), label: lookupLabel(r) })) },
     { kind: "date-range" as const, key: "created_at", label: "Registered" },
   ], [isPlatform, tenants.data, regions.data]);
@@ -53,6 +66,10 @@ export default function BeneficiariesPage() {
   const columns: Column<Beneficiary>[] = [
     { header: "Beneficiary", sortKey: "full_name", cell: (b) => <div><p className="font-medium">{b.full_name}</p><p className="text-xs text-black/50">{b.external_ref}</p></div> },
     { header: "Organization", sortKey: "tenant_name", cell: (b) => b.tenant_name, hidden: !isPlatform },
+    { header: "Sex", sortKey: "sex", cell: (b) => (b.sex ? cap(b.sex) : "—") },
+    { header: "Age", cell: (b) => ageOf(b.date_of_birth) ?? "—" },
+    { header: "Date of birth", sortKey: "date_of_birth", cell: (b) => b.date_of_birth ?? "—" },
+    { header: "National ID", sortKey: "national_id", cell: (b) => b.national_id ?? "—" },
     { header: "Region", sortKey: "region", cell: (b) => b.region ?? "—" },
     { header: "Household", sortKey: "household_size", cell: (b) => b.household_size ?? "—" },
     { header: "Phone", sortKey: "phone", cell: (b) => b.phone ?? "—" },

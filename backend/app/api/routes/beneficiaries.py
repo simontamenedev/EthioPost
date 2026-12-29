@@ -41,6 +41,7 @@ SPEC = SearchSpec(
         "external_ref": Beneficiary.external_ref, "full_name": Beneficiary.full_name,
         "national_id": Beneficiary.national_id, "phone": Beneficiary.phone, "region": Beneficiary.region,
         "household_size": Beneficiary.household_size, "tenant_name": Tenant.name,
+        "sex": Beneficiary.sex, "date_of_birth": Beneficiary.date_of_birth,
         "disbursement_count": _count,
         "created_at": Beneficiary.created_at, "updated_at": Beneficiary.updated_at,
     },

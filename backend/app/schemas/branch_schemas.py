@@ -60,6 +60,7 @@ class BranchOut(ORM):
     tenant_name: str = ""
     region_id: uuid.UUID | None = None  # older rows may not have one
     region_name: str = ""
+    district_id: uuid.UUID | None = None
     code: str
     name: str
     name_am: str | None = None

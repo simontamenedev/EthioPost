@@ -38,6 +38,13 @@ class Branch(TenantEntity):
 
     __tablename__ = "branches"
 
+        # Ethio Post branches are shared and have no owning organization.
+    tenant_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("tenants.id"),
+        nullable=True,
+        index=True,
+    )
+
     # Organizational relationships
     region_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("regions.id"),

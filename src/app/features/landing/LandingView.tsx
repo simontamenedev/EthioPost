@@ -78,19 +78,19 @@ function BranchMap() {
   const hub = BRANCHES[2];
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+    <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-white/10 dark:bg-[#1c2145]" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
       <div className="mb-3 flex flex-wrap justify-between gap-2 text-sm">
         <span className="flex items-center gap-2 font-bold"><MapPin size={16} /> Post branch network · {BRANCHES.length} branches</span>
-        <span className="font-semibold text-slate-600">{current.name} · {current.delivered.toLocaleString("en-US")} delivered</span>
+        <span className="font-semibold text-slate-600 dark:text-slate-300">{current.name} · {current.delivered.toLocaleString("en-US")} delivered</span>
       </div>
-      <svg viewBox="0 0 450 290" className="w-full rounded-md bg-[#eef2fa]">
+      <svg viewBox="0 0 450 290" className="w-full rounded-md bg-[#eef2fa] dark:bg-[#11142e]">
         <motion.path
           d="M145 35L170 24L185 34L228 35L268 77L255 108L280 108L275 125L303 151L389 174L323 241L294 241L278 253L253 255L233 250L215 255L205 272L158 252L128 249L126 232L114 230L101 201L65 175L70 164L88 161L90 135L96 115L110 105L123 72L133 70Z"
-          fill="#dbe3f3" stroke="#8793bd" strokeWidth="1.5"
+          className="dark:fill-[#252b59] dark:stroke-[#6873a8]" fill="#dbe3f3" stroke="#8793bd" strokeWidth="1.5"
           initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6 }}
         />
         {BRANCHES.map((b) => b !== hub && (
-          <motion.line key={b.name} x1={hub.x} y1={hub.y} x2={b.x} y2={b.y} stroke="#6873a8" strokeDasharray="3 6"
+          <motion.line key={b.name} x1={hub.x} y1={hub.y} x2={b.x} y2={b.y} className="dark:stroke-[#8f99d6]" stroke="#6873a8" strokeDasharray="3 6"
             animate={{ strokeDashoffset: [0, -18] }} transition={{ duration: 1.2, repeat: Infinity, ease: "linear" }} />
         ))}
         {BRANCHES.map((b, i) => (
@@ -100,12 +100,12 @@ function BranchMap() {
             {i === active && !reduced && (
               <motion.circle cx={b.x} cy={b.y} fill="#f7b524" initial={{ r: 12, opacity: 0.7 }} animate={{ r: 28, opacity: 0 }} transition={{ duration: 1.4, repeat: Infinity }} />
             )}
-            <circle cx={b.x} cy={b.y} r="12" fill={i === active ? "#2b2f74" : "#fff"} stroke="#2b2f74" />
-            <circle cx={b.x} cy={b.y} r="8" fill={i === active ? "#2b2f74" : "#f7b524"} />
+            <circle className={i === active ? "dark:fill-[#6873d9] dark:stroke-[#aab2ff]" : "dark:fill-[#1c2145] dark:stroke-[#aab2ff]"} cx={b.x} cy={b.y} r="12" fill={i === active ? "#2b2f74" : "#fff"} stroke="#2b2f74" />
+            <circle className={i === active ? "dark:fill-[#6873d9]" : ""} cx={b.x} cy={b.y} r="8" fill={i === active ? "#2b2f74" : "#f7b524"} />
             <circle cx={b.x} cy={b.y} r="3" fill={i === active ? "#fff" : "#2b2f74"} />
           </motion.g>
         ))}
-        <text x="290" y="203" fontSize="13" fontWeight="700" letterSpacing="2" fill="#4a5587">ETHIOPIA</text>
+        <text x="290" y="203" fontSize="13" fontWeight="700" letterSpacing="2" fill="#4a5587" className="dark:fill-[#aab2ff]">ETHIOPIA</text>
       </svg>
     </div>
   );
@@ -119,8 +119,8 @@ export default function LandingView({ signedIn, fontClass }: { signedIn: boolean
 
   return (
     <MotionConfig reducedMotion="user">
-      <main className={`${fontClass} scroll-smooth bg-[#f6f7fb] text-[#1b2347]`}>
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2259] via-[#2c317b] to-[#414797] text-white">
+      <main className={`${fontClass} scroll-smooth bg-[#f6f7fb] text-[#1b2347] dark:bg-[#0d1024] dark:text-slate-100`}>
+        <div className="relative overflow-hidden bg-gradient-to-br from-[#1f2259] via-[#2c317b] to-[#414797] text-white dark:from-[#0f1130] dark:via-[#171a45] dark:to-[#252a63]">
           {/* rotating rings */}
           <motion.div aria-hidden className="pointer-events-none absolute -right-60 top-40 size-[720px]" animate={{ rotate: 360 }} transition={{ duration: 90, repeat: Infinity, ease: "linear" }}>
             {[0, 70, 140].map((n) => <span key={n} className="absolute rounded-full border border-white/10" style={{ inset: n }} />)}
@@ -153,14 +153,14 @@ export default function LandingView({ signedIn, fontClass }: { signedIn: boolean
               <motion.p variants={rise} className="mt-8 text-white/80">Powered by <b className="text-white">Ethiopost</b></motion.p>
             </motion.div>
 
-            <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="rounded-2xl bg-[#f6f7fb] p-4 text-[#1b2347] shadow-2xl">
+            <motion.div initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.3 }} className="rounded-2xl bg-[#f6f7fb] p-4 text-[#1b2347] shadow-2xl dark:bg-[#141833] dark:text-slate-100">
               <div className="flex justify-between font-bold">
-                <span>DFS workspace</span><span className="rounded bg-[#fdf0c8] px-2 py-0.5 text-sm">Sample data</span>
+                <span>DFS workspace</span><span className="rounded bg-[#fdf0c8] px-2 py-0.5 text-sm dark:bg-[#f7b524] dark:text-[#232763]">Sample data</span>
               </div>
-              <div className="my-3 flex flex-wrap gap-1 border-b border-slate-200 pb-3">
+              <div className="my-3 flex flex-wrap gap-1 border-b border-slate-200 pb-3 dark:border-white/10">
                 {TABS.map(({ id, icon: Icon }) => (
                   <button key={id} type="button" onClick={() => setTab(id)} aria-pressed={tab === id} className={`relative flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-bold ${tab === id ? "text-white" : ""}`}>
-                    {tab === id && <motion.span layoutId="tab" className="absolute inset-0 rounded-lg bg-[#2b2f74]" />}
+                    {tab === id && <motion.span layoutId="tab" className="absolute inset-0 rounded-lg bg-[#2b2f74] dark:bg-[#4a52b0]" />}
                     <Icon size={16} className="relative" /><span className="relative">{id}</span>
                   </button>
                 ))}
@@ -168,11 +168,11 @@ export default function LandingView({ signedIn, fontClass }: { signedIn: boolean
               {tab === "Overview" ? <BranchMap /> : (
                 <ul className="space-y-2">
                   {ROWS[tab].map(([k, v]) => (
-                    <motion.li key={k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex justify-between rounded-lg bg-white p-4"><span>{k}</span><b>{v}</b></motion.li>
+                    <motion.li key={k} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex justify-between rounded-lg bg-white p-4 dark:bg-[#1c2145]"><span>{k}</span><b>{v}</b></motion.li>
                   ))}
                 </ul>
               )}
-              <Link href={HOME_PATH} className="mt-3 block rounded-lg bg-[#2b2f74] py-3 text-center font-bold text-white">Open delivery dashboard</Link>
+              <Link href={HOME_PATH} className="mt-3 block rounded-lg bg-[#2b2f74] py-3 text-center font-bold text-white dark:bg-[#4a52b0]">Open delivery dashboard</Link>
             </motion.div>
           </section>
         </div>
@@ -181,37 +181,37 @@ export default function LandingView({ signedIn, fontClass }: { signedIn: boolean
           <motion.h2 {...reveal} className="text-4xl font-bold tracking-tight md:text-5xl">One view, from funding to delivery.</motion.h2>
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {OFFERS.map(({ tab: t, icon: Icon, title, body, cta: label }) => (
-              <motion.article key={title} {...reveal} whileHover={{ y: -6 }} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                <span className="grid size-11 place-items-center rounded-lg bg-[#e7eafc] text-[#2b2f74]"><Icon size={20} /></span>
+              <motion.article key={title} {...reveal} whileHover={{ y: -6 }} className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-white/10 dark:bg-[#171b3a]">
+                <span className="grid size-11 place-items-center rounded-lg bg-[#e7eafc] text-[#2b2f74] dark:bg-[#2a3066] dark:text-[#c3c9ff]"><Icon size={20} /></span>
                 <h3 className="mt-8 text-2xl font-bold">{title}</h3>
-                <p className="mt-3 leading-7 text-slate-600">{body}</p>
-                <a href="#platform" onClick={() => setTab(t)} className="mt-5 inline-flex items-center gap-2 font-bold text-[#2b2f74]">{label} <ArrowRight size={16} /></a>
+                <p className="mt-3 leading-7 text-slate-600 dark:text-slate-300">{body}</p>
+                <a href="#platform" onClick={() => setTab(t)} className="mt-5 inline-flex items-center gap-2 font-bold text-[#2b2f74] dark:text-[#aab2ff]">{label} <ArrowRight size={16} /></a>
               </motion.article>
             ))}
           </div>
         </section>
 
-        <section id="about" className="border-t border-slate-200 bg-[#ebeff9]">
+        <section id="about" className="border-t border-slate-200 bg-[#ebeff9] dark:border-white/10 dark:bg-[#12152f]">
           <div className={`${wrap} grid gap-12 py-20 lg:grid-cols-2`}>
             <motion.div {...reveal}>
               <h2 className="max-w-md text-4xl font-bold tracking-tight md:text-5xl">Built for teams that deliver aid.</h2>
-              <p className="mt-5 max-w-md text-lg leading-8 text-slate-600">{BRAND} brings program, finance, and field teams into one workspace so they can answer the same questions: what was funded, what was delivered, and who still needs support?</p>
-              <Link href={cta.href} className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#2b2f74] px-5 py-3 font-bold text-white">
+              <p className="mt-5 max-w-md text-lg leading-8 text-slate-600 dark:text-slate-300">{BRAND} brings program, finance, and field teams into one workspace so they can answer the same questions: what was funded, what was delivered, and who still needs support?</p>
+              <Link href={cta.href} className="mt-7 inline-flex items-center gap-2 rounded-lg bg-[#2b2f74] px-5 py-3 font-bold text-white dark:bg-[#4a52b0]">
                 {signedIn ? "Go to dashboard" : `Sign in to ${BRAND}`} <ArrowRight size={16} />
               </Link>
             </motion.div>
             <ol className="space-y-3">
               {STEPS.map(([title, body], i) => (
-                <motion.li key={title} {...reveal} transition={{ delay: i * 0.1 }} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5">
-                  <span className="grid size-9 shrink-0 place-items-center rounded-md bg-[#fdf0c8] font-bold">{i + 1}</span>
-                  <span><b className="text-lg">{title}</b><br /><span className="text-slate-600">{body}</span></span>
+                <motion.li key={title} {...reveal} transition={{ delay: i * 0.1 }} className="flex gap-4 rounded-xl border border-slate-200 bg-white p-5 dark:border-white/10 dark:bg-[#171b3a]">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-md bg-[#fdf0c8] font-bold dark:bg-[#f7b524] dark:text-[#232763]">{i + 1}</span>
+                  <span><b className="text-lg">{title}</b><br /><span className="text-slate-600 dark:text-slate-300">{body}</span></span>
                 </motion.li>
               ))}
             </ol>
           </div>
         </section>
 
-        <footer className="bg-[#232763]">
+        <footer className="bg-[#232763] dark:bg-[#090b1c]">
           <div className={`${wrap} flex flex-wrap items-center justify-between gap-4 py-7`}>
             <Logo variant="gold" className="h-12" /><span className="text-white/80">Powered by <b className="text-white">Ethiopost</b></span>
           </div>

@@ -30,8 +30,6 @@ class BeneficiaryBase(BaseModel):
     household_size: int | None = Field(None, ge=1)
     bank_account: str | None = Field(None, max_length=60)
     mobile_money_number: str | None = Field(None, max_length=30)
-    sex: str | None = Field(None, max_length=20)     # add
-    date_of_birth: date | None = None   
 
     @field_validator("date_of_birth")
     @classmethod

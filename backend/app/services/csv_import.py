@@ -31,7 +31,7 @@ from sqlalchemy.orm import Session
 
 from app.core.datasets import Dataset
 from app.core.enums import AuditAction
-from app.core.region_alignment import HQ_BY_DISTRICT, district_for_region
+from app.core.region_alignment import DISTRICT_TO_ADMIN_REGION, HQ_BY_DISTRICT, district_for_region
 from app.crud.audit import record_audit, snapshot
 from app.models import (
     Agent,
@@ -41,6 +41,7 @@ from app.models import (
     CustomerUpgrade,
     District,
     ImportBatch,
+    Region,
 )
 from app.services import file_store
 from app.services.commission import apply_commission
@@ -408,7 +409,7 @@ def relink_agents(
 
     For every unknown agent code: ET region -> Ethio Post district (hardcoded alignment),
     organization -> branch under that district, then the agent is created. ET regions are not
-    stored as districts. Unknown / blank regions go to the "Unassigned" district.
+    stored as districts. Agents with unknown / blank regions stay unlinked.
     Everything commits together or not at all."""
     started = perf_counter()
     tag = f"[relink fsp={fsp_id}]"
@@ -433,11 +434,13 @@ def relink_agents(
                 for b in db.scalars(select(Branch).where(Branch.deleted_at.is_(None)))
             }
 
+            region_ids = {
+                r.code: r.id
+                for r in db.scalars(select(Region).where(Region.deleted_at.is_(None)))
+            }
+
             def district_for(region: str | None) -> District:
                 name = district_for_region(region)
-                if name is None:
-                    unmapped[region or "(blank)"] += 1
-                    name = UNASSIGNED
                 district = districts.get(name.lower())
                 if district is None:
                     hq = HQ_BY_DISTRICT.get(name)
@@ -455,13 +458,24 @@ def relink_agents(
                 return district
 
             for code, (region, org) in sorted(orphans.items()):
+                # A branch needs an administrative region. Leave agents we can't place unlinked.
+                name = district_for_region(region)
+                if name is None:
+                    unmapped[region or "(blank)"] += 1
+                    continue
                 district = district_for(region)
 
                 branch_id = branches.get((district.id, org.lower()))
                 if branch_id is None:
                     branch_id = _stage_create(
                         db, Branch,
-                        {"name": org, "district_id": district.id, "description": "Created from imported data"},
+                        {
+                            "name": org,
+                            "code": f"IMP-{uuid.uuid4().hex[:12].upper()}",
+                            "region_id": region_ids[DISTRICT_TO_ADMIN_REGION[district.name]],
+                            "district_id": district.id,
+                            "description": "Created from imported data",
+                        },
                         actor_id,
                     ).id
                     branches[(district.id, org.lower())] = branch_id
@@ -483,8 +497,8 @@ def relink_agents(
                              tag, code, region, district.name, org)
 
             for region, n in unmapped.items():
-                logger.warning("%s   ET region %r is not in the alignment: %d agent(s) put in '%s'. "
-                               "Add it to region_alignment.py.", tag, region, n, UNASSIGNED)
+                logger.warning("%s   ET region %r is not in the alignment: %d agent(s) left unlinked. "
+                               "Add it to region_alignment.py.", tag, region, n)
         logger.info("%s step 3/4 created: %s", tag, created)
 
         for ds, spec in SPECS.items():
