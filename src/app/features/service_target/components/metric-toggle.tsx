@@ -11,7 +11,7 @@ export function MetricToggle({
 }) {
   return (
     <div role="group" aria-label="Metric" className="inline-flex border border-slate-200 p-0.5 dark:border-white/15">
-      {(["amount", "count"] as const).map((m) => (
+      {(["amount"] as const).map((m) => (
         <button
           key={m}
           type="button"

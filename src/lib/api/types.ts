@@ -63,6 +63,7 @@ export type ListParams = {
   parents_only?: boolean; parent_id?: string
    date_from?: string;
   date_to?: string;
+  sort?: string;
 };
 
 export type CountStat = { total: number; active: number; inactive: number };

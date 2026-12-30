@@ -103,7 +103,7 @@ def get_allocation(allocation_id: uuid.UUID, db: DB, user: CanView):
     a = row[0]
     approver = db.get(User, a.approved_by) if a.approved_by else None
     return _row(row, AllocationDetail, updated_at=a.updated_at,
-                approved_by_name=approver.full_name if approver else None,
+                approved_by_name=approver.name if approver else None,
                 ledger_entries=ledger_items(db, LedgerEntry.allocation_id, a.id))
 
 

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Download } from "lucide-react";
 import { toast } from "sonner";
-import { type Column, DataTable } from "../../../../components/ui/data-table";
+import { type Column, DataTable, type Sort } from "../../../../components/ui/data-table";
 import { inputBase } from "../../../../components/ui/styles";
 import { errorMessage } from "../../../../lib/api/client";
 import { useDebouncedValue } from "../../../../lib/hooks/use-debounced-value";
@@ -11,13 +11,13 @@ import { cn } from "../../../../lib/utils";
 import { DateRangeFilter } from "./date-range-filter";
 import { CommissionKpis } from "./commission-kpis";
 import { AnalyticsFilters, DatasetKey, FilterOptions } from "../../../../lib/api/analytics-types";
-import { pageDescription, pageShell, pageTitle, secondaryButton } from "../styles/styles";
+import { pageDescription, pageTitle, secondaryButton } from "../styles/styles";
 import { formatInt } from "../../transactions/const/format";
 import { DateRange, presetRange } from "../lib/date-range";
 import { exportRows, useFilterOptions, useRows } from "../hooks/use-analytics";
 import { useFsps } from "../../fsp/hooks";
 
-const PAGE_SIZE = 20;
+const DEFAULT_PAGE_SIZE = 20;
 
 export type ExtraFilter = {
   param: "service_type" | "channel" | "status" | "before_level" | "after_level";
@@ -35,7 +35,7 @@ type Props<D extends DatasetKey> = {
   searchPlaceholder?: string;
 };
 
-/** Shared list page: KPIs, date range, search, provider/district/region + dataset filters, paging, CSV export. */
+/** Shared list page: KPIs, date range, search, provider/district/region + dataset filters, sorting, paging, CSV export. */
 export function ReportPage<D extends DatasetKey>({
   dataset, title, description, columns, sortField, extraFilters = [],
   searchPlaceholder = "Search by agent name or short code…",
@@ -47,6 +47,11 @@ export function ReportPage<D extends DatasetKey>({
   const [region, setRegion] = useState("");
   const [extra, setExtra] = useState<Record<string, string>>({});
   const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
+  const [sort, setSort] = useState<Sort>(() => {
+    const column = columns.find((c) => c.sortKey === sortField);
+    return column ? { key: column.key, dir: "desc" } : null;
+  });
   const [exporting, setExporting] = useState(false);
   const q = useDebouncedValue(search.trim());
 
@@ -60,7 +65,13 @@ export function ReportPage<D extends DatasetKey>({
     region: region || undefined,
     ...extra,
   } as AnalyticsFilters;
-  const query = useRows(dataset, filters, { skip: page * PAGE_SIZE, limit: PAGE_SIZE, sort: sortField, order: "desc" });
+  const sortKey = columns.find((c) => c.key === sort?.key)?.sortKey;
+  const query = useRows(dataset, filters, {
+    skip: page * pageSize,
+    limit: pageSize,
+    sort: sortKey ?? sortField,
+    order: sortKey && sort ? sort.dir : "desc",
+  });
   const total = query.data?.total ?? 0;
   const hasFilters = !!(q || fspId || district || region || Object.values(extra).some(Boolean));
 
@@ -76,7 +87,7 @@ export function ReportPage<D extends DatasetKey>({
   }
 
   return (
-    <div className={pageShell}>
+    <div className="w-full space-y-5 px-5 py-8 sm:px-8 lg:px-10">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h1 className={pageTitle}>{title}</h1>
@@ -145,9 +156,12 @@ export function ReportPage<D extends DatasetKey>({
         emptyTitle={hasFilters ? "No matches" : "No data for this period"}
         emptyHint={hasFilters ? "Try a different search or filter." : "Pick another date range, or import a CSV from Data imports."}
         page={page}
-        pageSize={PAGE_SIZE}
-        hasNext={(page + 1) * PAGE_SIZE < total}
+        pageSize={pageSize}
+        hasNext={(page + 1) * pageSize < total}
         onPageChange={setPage}
+        onPageSizeChange={(size) => { setPageSize(size); setPage(0); }}
+        sort={sort}
+        onSortChange={(next) => { setSort(next); setPage(0); }}
       />
     </div>
   );

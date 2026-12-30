@@ -31,10 +31,11 @@ export function AgentsView() {
   const districts = useDistrictLookup();
   const branches = useBranchLookup();
 
-  const columns = useMemo<Column<Agent>[]>(
+    const columns = useMemo<Column<Agent>[]>(
     () => [
       {
         key: "agent",
+        sortKey: "agent_name",
         header: "Agent",
         cell: (a) => (
           <div>
@@ -43,11 +44,11 @@ export function AgentsView() {
           </div>
         ),
       },
-      { key: "parent", header: "Parent", cell: (a) => a.parent_shortcode ?? "—" },
-      { key: "service", header: "Service no.", cell: (a) => a.company_service_number ?? "—" },
-      { key: "branch", header: "Branch", cell: (a) => branches.nameOf(a.branch_id) },
-      { key: "district", header: "District", cell: (a) => districts.nameOf(a.district_id) },
-      { key: "status", header: "Status", cell: (a) => <StatusBadge status={a.status} /> },
+      { key: "parent", sortKey: "parent_shortcode", header: "Parent", cell: (a) => a.parent_shortcode ?? "—" },
+      { key: "service", sortKey: "company_service_number", header: "Service no.", cell: (a) => a.company_service_number ?? "—" },
+      { key: "branch", sortKey: "branch_name", header: "Branch", cell: (a) => branches.nameOf(a.branch_id) },
+      { key: "district", sortKey: "district_name", header: "District", cell: (a) => districts.nameOf(a.district_id) },
+      { key: "status", sortKey: "status", header: "Status", cell: (a) => <StatusBadge status={a.status} /> },
     ],
     [branches, districts],
   );

@@ -87,7 +87,7 @@ def history_for(db, model_name: str, record_id: uuid.UUID) -> list[HistoryItem]:
     return [
         HistoryItem(
             id=r.id, action=getattr(r.action, "value", str(r.action)),
-            user_name=r.user.full_name if r.user else None,
+            user_name=r.user.name if r.user else None,
             created_at=r.created_at, old_values=r.old_values, new_values=r.new_values,
         ) for r in rows
     ]

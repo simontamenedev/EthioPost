@@ -27,7 +27,7 @@ export function ServiceTypesView() {
 
   const columns = useMemo<Column<ServiceType>[]>(
     () => [
-      { key: "sort_order", header: "#", cell: (r) => <span className="font-mono text-xs">{r.sort_order}</span> },
+      { key: "sort_order", header: "Sort Order", cell: (r) => <span className="font-mono text-xs">{r.sort_order}</span> },
       {
         key: "name",
         header: "Service",

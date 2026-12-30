@@ -8,7 +8,7 @@ import type { z } from "zod";
 import { Badge } from "./badge";
 import { Button } from "./button";
 import { ConfirmDialog } from "./confirm-dialog";
-import { DataTable, type Column } from "./data-table";
+import { DataTable, type Column, type Sort } from "./data-table";
 import { EntityForm, type FieldConfig } from "./entity-form";
 import { Modal } from "./modal";
 import { focusRing, inputBase } from "./styles";
@@ -18,7 +18,7 @@ import { errorMessage } from "../../lib/api/client";
 import { cn } from "../../lib/utils";
 import { usePermissions, type Module } from "../../hooks/use-permissions";
 
-const PAGE_SIZE = 10;
+const DEFAULT_PAGE_SIZE = 10;
 
 type QueryLike<TRow> = {
   data: TRow[] | undefined;
@@ -93,6 +93,7 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
   const { canCreate, canUpdate, canDelete } = usePermissions(module);
 
   const [page, setPage] = useState(0);
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   // Reset to the first page when an external filter changes (no effect needed).
   const [prevResetKey, setPrevResetKey] = useState(resetPageKey);
   if (prevResetKey !== resetPageKey) {
@@ -123,10 +124,23 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
     });
   }, []);
 
+  const [sort, setSort] = useState<Sort>(null);
+  const sortKey = columns.find((c) => c.key === sort?.key)?.sortKey;
+  // only pages whose columns have a sortKey sort on the server
+  const serverSortable = columns.some((c) => c.sortKey);
+  // API format: "name" = ascending, "-name" = descending
+  const sortParam = sortKey ? `${sort?.dir === "desc" ? "-" : ""}${sortKey}` : undefined;
+
   // Ask for one extra row to know whether a next page exists.
-  const query = useList({ skip: page * PAGE_SIZE, limit: PAGE_SIZE + 1, q: q || undefined, status: status || undefined });
-  const rows = query.data?.slice(0, PAGE_SIZE);
-  const hasNext = (query.data?.length ?? 0) > PAGE_SIZE;
+  const query = useList({
+    skip: page * pageSize,
+    limit: pageSize + 1,
+    q: q || undefined,
+    status: status || undefined,
+    sort: sortParam,
+  });
+  const rows = query.data?.slice(0, pageSize);
+  const hasNext = (query.data?.length ?? 0) > pageSize;
 
   const closeModal = useCallback(() => {
     setModal(null);
@@ -180,7 +194,7 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
   const isViewing = (row: TRow) => detailOpen && viewing?.id === row.id;
 
   return (
-    <div className="mx-auto w-full max-w-[90rem] space-y-5 px-5 py-8 sm:px-8 lg:px-10">
+    <div className="w-full space-y-5 px-5 py-8 sm:px-8 lg:px-10">
       {/* Page header: title + description on the left, primary actions on the right */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
@@ -260,9 +274,12 @@ export function ResourceManager<TRow extends { id: string }, TForm extends Field
                   : undefined
             }
             page={page}
-            pageSize={PAGE_SIZE}
+            pageSize={pageSize}
             hasNext={hasNext}
             onPageChange={setPage}
+            onPageSizeChange={(size) => { setPageSize(size); setPage(0); }}
+            sort={sort}
+            onSortChange={serverSortable ? (next) => { setSort(next); setPage(0); } : undefined}
             renderExpandToggle={
               renderExpanded
                 ? (row) => (

@@ -62,7 +62,6 @@ export function OrganizationsView() {
 
 const columns = useMemo<Column<CrmOrganization>[]>(
   () => [
-    { key: "ref", header: "ID", className: "whitespace-nowrap", cell: (o) => dash(o.ref_no) },
     {
       key: "name", header: "Organization", className: "min-w-[16rem]",
       cell: (o) => (

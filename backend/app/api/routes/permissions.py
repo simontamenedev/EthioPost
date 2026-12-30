@@ -68,13 +68,15 @@ def set_permissions(
         clean = validate_permissions(body.permissions)
     except ValueError as e:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, str(e))
-    if actor.tenant_id is not None:
-        # Tenant admins cannot hand out rights they don't hold, or write to global data.
-        for module, actions in clean.items():
-            if module in GLOBAL_MODULES and set(actions) - {"view"}:
+    if actor.role != UserRole.PLATFORM_ADMIN:
+        # Only rights you hold may be added or removed. Rights you don't hold stay as they are.
+        current = target.permissions or {}
+        for module in set(clean) | set(current):
+            before, after = set(current.get(module, [])), set(clean.get(module, []))
+            if (before ^ after) - set((actor.permissions or {}).get(module, [])):
+                raise HTTPException(status.HTTP_403_FORBIDDEN, f"You cannot change rights you do not hold on {module}")
+            if module in GLOBAL_MODULES and (after - before) - {"view"}:
                 raise HTTPException(status.HTTP_403_FORBIDDEN, f"Only platform admins can grant write access to {module}")
-            if not set(actions) <= set((actor.permissions or {}).get(module, [])):
-                raise HTTPException(status.HTTP_403_FORBIDDEN, f"You cannot grant rights you do not hold on {module}")
     target.permissions = clean  # new dict -> change is detected and audited
     target.updated_by = actor.id
     db.commit()
@@ -88,6 +90,8 @@ def reset_permissions(
     target = _target(db, user_id, actor)
     if target.role == UserRole.PLATFORM_ADMIN:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Platform admin permissions are fixed")
+    if actor.role != UserRole.PLATFORM_ADMIN:  # defaults may include rights the actor lacks
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Only platform admins can reset permissions")
     target.permissions = default_permissions(target.role)
     target.updated_by = actor.id
     db.commit()

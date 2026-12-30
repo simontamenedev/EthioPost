@@ -10,9 +10,10 @@ import { Transaction } from "../../../../lib/api/analytics-types";
 export function TransactionsView() {
   const columns = useMemo<Column<Transaction>[]>(
     () => [
-      { key: "date", header: "Date", cell: (t) => t.txn_date },
+      { key: "date", sortKey: "txn_date", header: "Date", cell: (t) => t.txn_date },
       {
         key: "agent",
+        sortKey: "organization_name",
         header: "Agent",
         cell: (t) => (
           <div>
@@ -25,11 +26,11 @@ export function TransactionsView() {
           </div>
         ),
       },
-      { key: "service", header: "Service", cell: (t) => t.service_type },
-      { key: "channel", header: "Channel", cell: (t) => t.channel },
-      { key: "count", header: "Txns", cell: (t) => formatInt(t.txn_count) },
-      { key: "amount", header: "Amount (ETB)", cell: (t) => formatBirr(t.total_amount) },
-      { key: "status", header: "Status", cell: (t) => t.txn_status },
+      { key: "service", sortKey: "service_type", header: "Service", cell: (t) => t.service_type },
+      { key: "channel", sortKey: "channel", header: "Channel", cell: (t) => t.channel },
+      { key: "count", sortKey: "txn_count", header: "Txns", cell: (t) => formatInt(t.txn_count) },
+      { key: "amount", sortKey: "total_amount", header: "Amount (ETB)", cell: (t) => formatBirr(t.total_amount) },
+      { key: "txn_status", sortKey: "txn_status", header: "Status", cell: (t) => t.txn_status },
       ...commissionColumns<Transaction>(),
     ],
     [],

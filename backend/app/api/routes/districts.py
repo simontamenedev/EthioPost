@@ -1,21 +1,21 @@
+import logging
 import uuid
+from typing import Annotated
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy import select
 
 from app.api.audit import build_stamp, is_admin
+from app.api.audit_ctx import bind_audit_context
 from app.api.deps import DbSession
+from app.api.perm import require_permission
 from app.api.utils import conflict, get_or_404
-from app.core.enums import Status
 from app.crud import agent_crud, branch_crud, district_crud
-from app.models import Agent, Branch, District
+from app.models import Agent, Branch, District, User
 from app.schemas.district import DistrictCreate, DistrictDetail, DistrictRead, DistrictUpdate
 from app.services.district_tree import child_ids
-import logging
-from typing import Annotated
-from fastapi import Depends
-from app.api.audit_ctx import bind_audit_context
-from app.api.perm import require_permission
-from app.models import User
+from app.services.search import SearchQuery, SearchSpec, _order, apply_filters
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/districts", tags=["districts"], dependencies=[Depends(bind_audit_context)])
@@ -24,6 +24,16 @@ CanView = Annotated[User, Depends(require_permission("districts", "view"))]
 CanCreate = Annotated[User, Depends(require_permission("districts", "create"))]
 CanUpdate = Annotated[User, Depends(require_permission("districts", "update"))]
 CanDelete = Annotated[User, Depends(require_permission("districts", "delete"))]
+
+SPEC = SearchSpec(
+    pk=District.id,
+    fields={
+        "name": District.name,
+        "status": District.status,
+        "created_at": District.created_at,
+    },
+    text=[District.name],
+)
 
 
 def _check_parent(db: DbSession, parent_id: uuid.UUID | None, district: District | None = None) -> None:
@@ -46,25 +56,21 @@ def _check_parent(db: DbSession, parent_id: uuid.UUID | None, district: District
 def list_districts(
     db: DbSession,
     _: CanView,
+    sq: Annotated[SearchQuery, Depends()],  # q, sort, filter, and field filters such as status
     skip: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=200),
-    status_: Status | None = Query(None, alias="status"),
-    q: str | None = Query(None, description="Search by name"),
     parents_only: bool = Query(False, description="Only top-level (parent) districts"),
     parent_id: uuid.UUID | None = Query(None, description="Only the children of this district"),
 ) -> list[District]:
-    conditions = []
-    logger.info("list_districts skip=%s limit=%s q=%s", skip, limit, q)
-    logger.warning("Hi")
-    if status_:
-        conditions.append(District.status == status_)
-    if q:
-        conditions.append(District.name.ilike(f"%{q}%"))
+    logger.info("list_districts skip=%s limit=%s q=%s sort=%s", skip, limit, sq.q, sq.sort)
+    stmt = select(District).where(District.deleted_at.is_(None))
     if parents_only:
-        conditions.append(District.parent_id.is_(None))
+        stmt = stmt.where(District.parent_id.is_(None))
     if parent_id:
-        conditions.append(District.parent_id == parent_id)
-    return district_crud.get_multi(db, *conditions, skip=skip, limit=limit)
+        stmt = stmt.where(District.parent_id == parent_id)
+
+    stmt = apply_filters(stmt, SPEC, sq).order_by(*_order(SPEC, sq.sort))
+    return list(db.scalars(stmt.offset(skip).limit(limit)).all())
 
 
 @router.get("/{district_id}/children", response_model=list[DistrictRead])

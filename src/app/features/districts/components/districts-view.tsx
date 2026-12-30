@@ -21,6 +21,7 @@ import { DistrictDetailPanel } from "./district-detail";
 const columns: Column<District>[] = [
   {
     key: "name",
+    sortKey: "name",
     header: "District",
     cell: (d) => (
       <div>
@@ -29,8 +30,8 @@ const columns: Column<District>[] = [
       </div>
     ),
   },
-  { key: "status", header: "Status", cell: (d) => <StatusBadge status={d.status} /> },
-  { key: "created", header: "Created", cell: (d) => formatDate(d.created_at) },
+  { key: "status", sortKey: "status", header: "Status", cell: (d) => <StatusBadge status={d.status} /> },
+  { key: "created", sortKey: "created_at", header: "Created", cell: (d) => formatDate(d.created_at) },
 ];
 
 const toPayload = (v: DistrictFormValues): DistrictPayload => ({

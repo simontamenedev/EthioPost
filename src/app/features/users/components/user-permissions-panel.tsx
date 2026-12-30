@@ -72,11 +72,20 @@ export function UserPermissionsPanel({ id, onClose }: { id: string; onClose: () 
   const value = draft ?? target?.permissions ?? {};
   const locked = !canUpdate || id === me?.id || target?.role === "platform_admin";
 
+  // Only show rights the signed-in user holds, since those are the only ones they can give or take.
+  const isPlatform = me?.role === "platform_admin";
+  const holds = (module: string, action: string) =>
+    isPlatform || (me?.permissions?.[module]?.includes(action) ?? false);
+  const rows = Object.entries(catalog.data ?? {})
+    .map(([module, supported]) => [module, supported.filter((a) => holds(module, a))] as const)
+    .filter(([, actions]) => actions.length > 0);
+  const columns = ACTIONS.filter((a) => rows.some(([, actions]) => actions.includes(a)));
+
   function toggle(module: string, action: string) {
     const set = new Set(value[module] ?? []);
     if (set.has(action)) {
       set.delete(action);
-      if (action === "view") set.clear(); // no view, no other rights
+      if (action === "view") set.clear(); // no view, no other rights (locked if some are hidden)
     } else {
       set.add(action);
       set.add("view");
@@ -126,26 +135,32 @@ export function UserPermissionsPanel({ id, onClose }: { id: string; onClose: () 
         <p className="mt-4 text-sm">Loading…</p>
       ) : user.isError || catalog.isError ? (
         <p role="alert" className="mt-4 text-sm text-red-600">Couldn’t load permissions.</p>
+      ) : rows.length === 0 ? (
+        <p className="mt-4 text-sm">You have no permissions that you can assign.</p>
       ) : (
         <table className="mt-3 w-full text-sm">
           <thead>
             <tr>
               <th className="text-left font-medium">Module</th>
-              {ACTIONS.map((a) => <th key={a} className="px-2 font-medium capitalize">{a}</th>)}
+              {columns.map((a) => <th key={a} className="px-2 font-medium capitalize">{a}</th>)}
             </tr>
           </thead>
           <tbody>
-            {Object.entries(catalog.data ?? {}).map(([module, supported]) => (
+            {rows.map(([module, supported]) => (
               <tr key={module} className="border-t border-slate-100 dark:border-white/10">
                 <td className="py-1.5 capitalize">{module.replaceAll("_", " ")}</td>
-                {ACTIONS.map((a) => (
+                {columns.map((a) => (
                   <td key={a} className="text-center">
                     {supported.includes(a) && (
                       <input
                         type="checkbox"
                         aria-label={`${a} ${module}`}
                         checked={target?.role === "platform_admin" || (value[module]?.includes(a) ?? false)}
-                        disabled={locked || save.isPending}
+                        disabled={
+                          locked || save.isPending ||
+                          // "view" must stay while the user has rights on this module that you can't manage
+                          (a === "view" && (value[module] ?? []).some((x) => !holds(module, x)))
+                        }
                         onChange={() => toggle(module, a)}
                       />
                     )}
@@ -162,9 +177,11 @@ export function UserPermissionsPanel({ id, onClose }: { id: string; onClose: () 
           <Button variant="primary" disabled={!draft || save.isPending} onClick={() => void submit(draft)}>
             Save permissions
           </Button>
-          <button type="button" disabled={save.isPending} onClick={() => void submit(null)} className="px-3 text-sm underline">
-            Reset to role defaults
-          </button>
+          {isPlatform && (
+            <button type="button" disabled={save.isPending} onClick={() => void submit(null)} className="px-3 text-sm underline">
+              Reset to role defaults
+            </button>
+          )}
         </div>
       )}
     </div>

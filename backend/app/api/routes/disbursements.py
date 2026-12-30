@@ -136,7 +136,7 @@ def get_disbursement(disbursement_id: uuid.UUID, db: DB, user: CanView):
     approver = db.get(User, d.approved_by) if d.approved_by else None
     beneficiary = db.get(Beneficiary, d.beneficiary_id)
     return _row(row, DisbursementDetail, updated_at=d.updated_at, approved_by=d.approved_by,
-                approved_by_name=approver.full_name if approver else None,
+                approved_by_name=approver.name if approver else None,
                 beneficiary_phone=beneficiary.phone if beneficiary else None,
                 ledger_entries=ledger_items(db, LedgerEntry.disbursement_id, d.id))
 
