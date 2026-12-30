@@ -81,16 +81,7 @@ export default function HomePage() {
   const topFsp = d?.by_fsp[0];
 
   return (
-    <div className="mx-auto w-full max-w-[1500px] px-5 py-7 sm:px-8 lg:px-10">
-      <motion.p
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.3 }}
-        className="mb-5 font-mono text-xs font-medium text-slate-500 dark:text-white/60"
-      >
-        /
-      </motion.p>
-
+    <div className="w-full px-5 py-7 sm:px-8 lg:px-10">
       <DashboardTabs tabs={tabs} value={tab} onChange={(id) => setTab(id as Tab)} />
 
       {tab === "crm" && canCrm ? (
