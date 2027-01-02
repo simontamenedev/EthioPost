@@ -1,7 +1,8 @@
 "use client";
 
 import {
-  useEffect, useMemo, useRef, useState, type ClipboardEvent, type KeyboardEvent,
+  useEffect, useMemo, useRef, useState,
+  type ClipboardEvent, type KeyboardEvent, type PointerEvent,
 } from "react";
 import { createPortal } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -31,7 +32,7 @@ const KEYS = [
   "blocker", "url", "notes",
 ] as const;
 type ColKey = (typeof KEYS)[number];
-type Col = { key: ColKey; label: string; kind: Kind; w: number; options?: Opt[]; modes?: Mode[] };
+type Col = { key: ColKey; label: string; kind: Kind; w: number; options?: Opt[]; modes?: Mode[]; group?: boolean };
 type Cells = Record<ColKey, string>; // use_cases = use-case ids joined by "|" ("!name" = unknown name)
 type Row = { key: string; id?: string; refNo?: number | null; original?: Cells; cells: Cells };
 type CellErrors = Partial<Record<ColKey | "_row", string>>;
@@ -60,6 +61,22 @@ const COLUMNS: Col[] = [
   { key: "url", label: "Website", kind: "text", w: 220 },
   { key: "notes", label: "Notes", kind: "text", w: 220 },
 ];
+
+// One column fills these three scores. "Access" = network fit; swap in "ease_score" if you meant Ease.
+const GROUP: ColKey[] = ["reach_score", "need_score", "network_fit_score"];
+const GROUP_LABEL = "Reach + Need + Access";
+const keysOf = (c: Col): ColKey[] => (c.group ? GROUP : [c.key]);
+
+/** Columns for this mode, with Tier locked. */
+const modeColumns = (mode: Mode): Col[] =>
+  COLUMNS.filter((c) => !c.modes || c.modes.includes(mode))
+    .map((c) => (c.key === "tier" ? { ...c, kind: "readonly" as const } : c));
+
+/** What the grid shows: the three grouped scores become one column. */
+const visibleColumns = (mode: Mode): Col[] =>
+  modeColumns(mode)
+    .filter((c) => !GROUP.slice(1).includes(c.key))
+    .map((c) => (c.key === GROUP[0] ? { ...c, label: GROUP_LABEL, w: 170, group: true } : c));
 
 const NUM_FIELDS = [
   "annual_value_etb", "success_probability", "reach_score", "need_score",
@@ -269,12 +286,65 @@ function blockerMailto(c: Cells): string {
   return `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+// ───────────────────────── spreadsheet helpers ─────────────────────────
+function colLetter(i: number): string {
+  return i < 26 ? String.fromCharCode(65 + i) : colLetter(Math.floor(i / 26) - 1) + colLetter(i % 26);
+}
+
+/** Excel-style keys: where should focus go? null = leave the key to the browser. */
+function nextCell(
+  e: KeyboardEvent, r: number, c: number, kind: Kind, lastRow: number, lastCol: number,
+): [number, number] | null {
+  if (e.altKey) return null;
+  if (e.key === "Enter") return [r + (e.shiftKey ? -1 : 1), c];
+  if (e.shiftKey || !e.key.startsWith("Arrow")) return null;
+  const jump = e.ctrlKey || e.metaKey;
+  if (kind === "date" && !jump) return null;
+  if (!jump && (kind === "text" || kind === "number") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    const el = e.target as HTMLInputElement;
+    const start = el.selectionStart ?? 0;
+    const end = el.selectionEnd ?? 0;
+    const all = start === 0 && end === el.value.length;
+    const edge = e.key === "ArrowLeft" ? end === 0 : start === el.value.length;
+    if (!all && !edge) return null; // still moving the caret inside the text
+  }
+  if (e.key === "ArrowUp") return [jump ? 0 : r - 1, c];
+  if (e.key === "ArrowDown") return [jump ? lastRow : r + 1, c];
+  if (e.key === "ArrowLeft") return [r, jump ? 0 : c - 1];
+  return [r, jump ? lastCol : c + 1];
+}
+
+function ColumnResizer({ width, onResize, onReset }: {
+  width: number; onResize: (w: number) => void; onReset: () => void;
+}) {
+  const start = (e: PointerEvent<HTMLSpanElement>) => {
+    e.preventDefault();
+    const el = e.currentTarget;
+    const x = e.clientX;
+    el.setPointerCapture(e.pointerId);
+    const move = (ev: globalThis.PointerEvent) => onResize(Math.max(60, width + ev.clientX - x));
+    const stop = () => {
+      el.removeEventListener("pointermove", move);
+      el.removeEventListener("lostpointercapture", stop);
+    };
+    el.addEventListener("pointermove", move);
+    el.addEventListener("lostpointercapture", stop);
+  };
+  return (
+    <span
+      onPointerDown={start} onDoubleClick={onReset} title="Drag to resize, double-click to reset"
+      className="absolute right-0 top-0 h-full w-1.5 cursor-col-resize touch-none hover:bg-[#2c317b]"
+    />
+  );
+}
+
 // ───────────────────────── use-case picker (checkbox list) ─────────────────────────
 function UseCasePicker({
-  value, options, onChange, invalid, title, setRef, onPaste,
+  value, options, onChange, invalid, title, setRef, onPaste, onKeyDown, className,
 }: {
   value: string; options: Opt[]; onChange: (v: string) => void; invalid: boolean; title?: string;
   setRef: (el: HTMLElement | null) => void; onPaste: (e: ClipboardEvent) => void;
+  onKeyDown: (e: KeyboardEvent) => void; className: string;
 }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });
@@ -312,15 +382,13 @@ function UseCasePicker({
         title={title ?? selected.map(labelOf).join("\n")}
         aria-haspopup="listbox" aria-expanded={open} aria-invalid={invalid || undefined}
         onPaste={onPaste}
+        onKeyDown={onKeyDown}
         onClick={() => {
           const r = btn.current!.getBoundingClientRect();
           setPos({ top: Math.min(r.bottom + 2, window.innerHeight - 270), left: Math.min(r.left, window.innerWidth - 340) });
           setOpen((o) => !o);
         }}
-        className={cn(
-          "flex w-full items-center justify-between gap-1 px-2 py-1.5 text-left outline-none focus:bg-sky-50 focus:ring-2 focus:ring-inset focus:ring-[#2c317b] dark:focus:bg-white/10",
-          invalid && "bg-red-50 ring-1 ring-inset ring-red-500 dark:bg-red-500/10",
-        )}
+        className={cn(className, "flex items-center justify-between gap-1 text-left")}
       >
         <span className={cn("truncate", selected.length === 0 && "text-slate-400")}>
           {selected.length === 0 ? "—" : selected.length === 1 ? labelOf(selected[0]) : `${selected.length} selected`}
@@ -416,7 +484,7 @@ function Grid({
   const update = useBulkUpdateOrganizations();
   const tierColors = useTierColors();
   const scoring = useScoringConfig().data;
-  const cols = useMemo(() => COLUMNS.filter((c) => !c.modes || c.modes.includes(mode)), [mode]);
+  const cols = useMemo(() => visibleColumns(mode), [mode]);
   const byName = useMemo(() => new Map(useCaseOpts.map((o) => [o.label.toLowerCase(), o.value])), [useCaseOpts]);
   const optionsFor = (c: Col) => (c.key === "owner" ? ownerOpts : c.options ?? []);
 
@@ -427,19 +495,80 @@ function Grid({
   const refs = useRef(new Map<string, HTMLElement>());
   const pending = create.isPending || update.isPending;
 
-  const setCell = (rowKey: string, col: ColKey, value: string) => {
-    setRows((rs) => rs.map((r) => (r.key === rowKey ? { ...r, cells: { ...r.cells, [col]: value } } : r)));
-    const clear = (s: Record<string, CellErrors>) => (s[rowKey]?.[col] ? { ...s, [rowKey]: { ...s[rowKey], [col]: undefined } } : s);
+  const [widths, setWidths] = useState<Partial<Record<ColKey, number>>>({});
+  const [active, setActive] = useState({ r: 0, c: 0 });
+  const [query, setQuery] = useState("");
+  const [hit, setHit] = useState(-1);
+  const search = useRef<HTMLInputElement | null>(null);
+  const widthOf = (c: Col) => widths[c.key] ?? c.w;
+  const idW = mode === "update" ? 60 : 0;
+  const nameLeft = 40 + idW;
+  const tableW = nameLeft + (mode === "create" ? 36 : 0) + cols.reduce((n, c) => n + widthOf(c), 0);
+
+  useEffect(() => {
+    const find = (e: globalThis.KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        search.current?.select();
+      }
+    };
+    window.addEventListener("keydown", find);
+    return () => window.removeEventListener("keydown", find);
+  }, []);
+
+  /** The text a cell shows, used by search and the formula bar. */
+  const textOf = (row: Row, c: Col): string => {
+    if (c.key === "weighted_score") return previewScore(row.cells, scoring);
+    const v = row.cells[c.key];
+    if (c.kind === "multi") return ids(v).map((i) => useCaseOpts.find((o) => o.value === i)?.label ?? i).join(" | ");
+    if (c.group) return Array.from(new Set(GROUP.map((k) => row.cells[k]))).join("/");
+    return optionsFor(c).find((o) => o.value === v)?.label ?? v;
+  };
+  const isMixed = (row: Row, c: Col) => !!c.group && new Set(GROUP.map((k) => row.cells[k])).size > 1;
+
+  const needle = query.trim().toLowerCase();
+  const matches = needle
+    ? rows.flatMap((row, r) => cols.flatMap((c, ci) => (textOf(row, c).toLowerCase().includes(needle) ? [{ r, c: ci }] : [])))
+    : [];
+  const goTo = (n: number) => {
+    if (!matches.length) return;
+    const i = (n + matches.length) % matches.length;
+    setHit(i);
+    setActive(matches[i]);
+    refs.current.get(`${matches[i].r}:${matches[i].c}`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+
+  /** spread: typing in the grouped score column sets all three scores. */
+  const setCell = (rowKey: string, col: ColKey, value: string, spread = true) => {
+    const keys = spread && col === GROUP[0] ? GROUP : [col];
+    const patch = Object.fromEntries(keys.map((k) => [k, value]));
+    setRows((rs) => rs.map((r) => (r.key === rowKey ? { ...r, cells: { ...r.cells, ...patch } } : r)));
+    const cleared = Object.fromEntries(keys.map((k) => [k, undefined]));
+    const clear = (s: Record<string, CellErrors>) => (s[rowKey] ? { ...s, [rowKey]: { ...s[rowKey], ...cleared } } : s);
     setServerErrors(clear);
     setClientErrors(clear);
   };
 
   const focusCell = (r: number, c: number) => refs.current.get(`${r}:${c}`)?.focus();
+
   function onKeyDown(e: KeyboardEvent, r: number, c: number, kind: Kind) {
-    const typing = kind === "text" || kind === "number";
-    if (e.key === "Enter") { e.preventDefault(); focusCell(r + 1, c); }
-    else if (typing && e.key === "ArrowDown") { e.preventDefault(); focusCell(r + 1, c); }
-    else if (typing && e.key === "ArrowUp") { e.preventDefault(); focusCell(r - 1, c); }
+    const col = cols[c];
+    // Ctrl+D: copy the cell above
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "d") {
+      e.preventDefault();
+      if (r > 0 && col.kind !== "readonly") {
+        keysOf(col).forEach((k) => setCell(rows[r].key, k, rows[r - 1].cells[k], false));
+      }
+      return;
+    }
+    // F2: put the cursor at the end of the text
+    if (e.key === "F2" && (kind === "text" || kind === "number")) {
+      const el = e.target as HTMLInputElement;
+      el.setSelectionRange(el.value.length, el.value.length);
+      return;
+    }
+    const to = nextCell(e, r, c, kind, rows.length - 1, cols.length - 1);
+    if (to) { e.preventDefault(); focusCell(to[0], to[1]); }
   }
 
   /** Paste a block copied from Excel, starting at the focused cell. A header row maps columns by name. */
@@ -453,7 +582,8 @@ function Grid({
     let lines = text.replace(/\r/g, "").replace(/\n+$/, "").split("\n").map((l) => l.split("\t"));
     if (!multiCell) lines = [[text.trim()]];
 
-    const byLabel = new Map(cols.map((x) => [x.label.toLowerCase(), x]));
+    // headers may use the separate score names or the combined one
+    const byLabel = new Map([...modeColumns(mode), ...cols.filter((x) => x.group)].map((x) => [x.label.toLowerCase(), x]));
     const header = lines[0].map((h) => byLabel.get(h.trim().toLowerCase()));
     const hasHeader = multiCell && header.filter(Boolean).length >= 2;
     if (hasHeader) lines = lines.slice(1);
@@ -472,11 +602,12 @@ function Grid({
         line.forEach((val, j) => {
           const col = targets[j];
           if (!col || col.kind === "readonly") return;
-          row.cells[col.key] =
+          const clean =
             col.kind === "select" ? normalizeSelect(optionsFor(col), val)
             : col.kind === "multi" ? parseUseCases(val, byName)
             : col.kind === "date" ? normalizeDate(val)
             : val.trim();
+          for (const k of keysOf(col)) row.cells[k] = clean;
         });
       });
       return next;
@@ -539,20 +670,67 @@ function Grid({
   const errorList = rows.flatMap((r, i) =>
     Object.entries({ ...clientErrors[r.key], ...serverErrors[r.key] })
       .filter(([, m]) => m)
-      .map(([k, m]) => `Row ${i + 1}${r.cells.name ? ` (${r.cells.name})` : ""} · ${k === "_row" ? "row" : cols.find((c) => c.key === k)?.label ?? k}: ${m}`),
+      .map(([k, m]) => `Row ${i + 1}${r.cells.name ? ` (${r.cells.name})` : ""} · ${k === "_row" ? "row" : COLUMNS.find((c) => c.key === k)?.label ?? k}: ${m}`),
   );
-  const th = "sticky top-0 z-10 border-b border-slate-200 bg-slate-50 px-2 py-2 text-left font-semibold dark:border-white/15 dark:bg-[#1d2170]";
+  const th = "sticky top-0 z-10 border-b border-slate-200 bg-slate-50 px-2 py-1 text-left font-semibold dark:border-white/15 dark:bg-[#1d2170]";
+  const frozen = "sticky z-[5] bg-white dark:bg-[#161a5c]";
+  const activeRow = rows[active.r];
+  const activeCol = cols[active.c];
+  const box = "rounded border border-slate-300 bg-transparent px-2 py-1 dark:border-white/20";
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-auto px-5 py-3">
-        <table className="border-separate border-spacing-0 text-xs">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-3 py-2 text-xs dark:border-white/15 dark:text-white">
+        <span className={cn(box, "w-14 text-center font-semibold")}>{colLetter(active.c)}{active.r + 1}</span>
+        <input
+          aria-label="Formula bar"
+          className={cn(box, "min-w-40 flex-1")}
+          value={!activeRow || isMixed(activeRow, activeCol) ? "" : textOf(activeRow, activeCol)}
+          placeholder={activeRow && isMixed(activeRow, activeCol) ? textOf(activeRow, activeCol) : undefined}
+          readOnly={!activeRow || (activeCol.kind !== "text" && activeCol.kind !== "number")}
+          onChange={(e) => setCell(activeRow.key, activeCol.key, e.target.value)}
+        />
+        <input
+          ref={search} value={query} placeholder="Search (Ctrl+F)" aria-label="Search cells"
+          className={cn(box, "w-52")}
+          onChange={(e) => { setQuery(e.target.value); setHit(-1); }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter") { e.preventDefault(); goTo(e.shiftKey ? hit - 1 : hit + 1); }
+            if (e.key === "Escape") focusCell(active.r, active.c);
+          }}
+        />
+        {needle && (
+          <span>{!matches.length ? "No matches" : hit < 0 ? `${matches.length} found` : `${hit + 1} of ${matches.length}`}</span>
+        )}
+      </div>
+
+      <div className="min-h-0 flex-1 overflow-auto" style={{ scrollPaddingLeft: nameLeft + widthOf(cols[0]), scrollPaddingTop: 44 }}>
+        <table
+          className="table-fixed border-separate border-spacing-0 text-xs [&_td]:border-r [&_td]:border-slate-200 [&_th]:border-r dark:[&_td]:border-white/10"
+          style={{ width: tableW }}
+        >
+          <colgroup>
+            <col style={{ width: 40 }} />
+            {mode === "update" && <col style={{ width: idW }} />}
+            {cols.map((c) => <col key={c.key} style={{ width: widthOf(c) }} />)}
+            {mode === "create" && <col style={{ width: 36 }} />}
+          </colgroup>
           <thead>
             <tr>
-              <th className={cn(th, "left-0 z-20 w-10 text-right")}>#</th>
-              {mode === "update" && <th className={th}>ID</th>}
-              {cols.map((c) => <th key={c.key} style={{ minWidth: c.w }} className={th}>{c.label}</th>)}
-              {mode === "create" && <th className={cn(th, "w-8")} />}
+              <th className={cn(th, "left-0 z-20 text-right")}>#</th>
+              {mode === "update" && <th className={cn(th, "z-20")} style={{ left: 40 }}>ID</th>}
+              {cols.map((c, i) => (
+                <th key={c.key} className={cn(th, i === 0 && "z-20")} style={i === 0 ? { left: nameLeft } : undefined}>
+                  <span className="block text-center text-[10px] font-normal text-slate-400">{colLetter(i)}</span>
+                  <span className="block truncate" title={c.label}>{c.label}</span>
+                  <ColumnResizer
+                    width={widthOf(c)}
+                    onResize={(w) => setWidths((s) => ({ ...s, [c.key]: w }))}
+                    onReset={() => setWidths((s) => ({ ...s, [c.key]: c.w }))}
+                  />
+                </th>
+              ))}
+              {mode === "create" && <th className={th} />}
             </tr>
           </thead>
           <tbody>
@@ -561,17 +739,25 @@ function Grid({
               const tierColor = tierColors[row.cells.tier as CrmTier];
               return (
                 <tr key={row.key} className={cn(errs._row && "bg-red-50 dark:bg-red-500/10")}>
-                  <td className="sticky left-0 z-10 border-b border-slate-100 bg-white px-2 text-right text-slate-400 dark:border-white/10 dark:bg-[#161a5c]">{r + 1}</td>
-                  {mode === "update" && <td className="border-b border-slate-100 px-2 text-slate-500 dark:border-white/10">{row.refNo ?? "—"}</td>}
+                  <td className={cn(frozen, "left-0 border-b border-slate-100 px-2 text-right text-slate-400 dark:border-white/10")}>{r + 1}</td>
+                  {mode === "update" && (
+                    <td className={cn(frozen, "border-b border-slate-100 px-2 text-slate-500 dark:border-white/10")} style={{ left: 40 }}>
+                      {row.refNo ?? "—"}
+                    </td>
+                  )}
                   {cols.map((c, ci) => {
-                    const err = errs[c.key];
-                    const edited = !!row.original && c.kind !== "readonly" && (c.kind === "multi"
-                      ? sortedKey(row.cells[c.key]) !== sortedKey(row.original[c.key])
-                      : row.cells[c.key].trim() !== row.original[c.key].trim());
+                    const keys = keysOf(c);
+                    const err = keys.map((k) => errs[k]).find(Boolean);
+                    const edited = !!row.original && c.kind !== "readonly" && keys.some((k) => c.kind === "multi"
+                      ? sortedKey(row.cells[k]) !== sortedKey(row.original![k])
+                      : row.cells[k].trim() !== row.original![k].trim());
+                    const found = !!needle && textOf(row, c).toLowerCase().includes(needle);
                     const cls = cn(
                       "block w-full border-0 bg-transparent px-2 py-1.5 outline-none focus:bg-sky-50 focus:ring-2 focus:ring-inset focus:ring-[#2c317b] dark:focus:bg-white/10",
                       err && "bg-red-50 ring-1 ring-inset ring-red-500 dark:bg-red-500/10",
                       !err && edited && "bg-amber-50 dark:bg-amber-400/10",
+                      found && "bg-yellow-200 dark:bg-yellow-500/30",
+                      found && hit >= 0 && active.r === r && active.c === ci && "ring-2 ring-inset ring-orange-500",
                     );
                     const setRef = (el: HTMLElement | null) => {
                       if (el) refs.current.set(`${r}:${ci}`, el); else refs.current.delete(`${r}:${ci}`);
@@ -583,23 +769,31 @@ function Grid({
                     };
                     const val = row.cells[c.key];
                     const opts = optionsFor(c);
+                    const mixed = isMixed(row, c);
                     return (
-                      <td key={c.key} className="border-b border-slate-100 p-0 dark:border-white/10">
+                      <td
+                        key={c.key} onFocus={() => setActive({ r, c: ci })}
+                        className={cn("border-b border-slate-100 p-0 dark:border-white/10", ci === 0 && frozen)}
+                        style={ci === 0 ? { left: nameLeft } : undefined}
+                      >
                         {c.kind === "readonly" ? (
-                          <div className="px-2 py-1.5 font-medium text-slate-600 dark:text-white/70" title="Calculated from the five scores">
-                            {previewScore(row.cells, scoring)}
+                          <div
+                            ref={setRef} tabIndex={0} aria-readonly
+                            onKeyDown={common.onKeyDown} onPaste={common.onPaste}
+                            className={cn(cls, "min-h-7 cursor-default truncate font-medium text-slate-600 dark:text-white/70")}
+                            style={c.key === "tier" && tierColor ? { backgroundColor: `${tierColor}33` } : undefined}
+                            title={c.key === "tier" ? "Tier cannot be edited here" : "Calculated from the five scores"}
+                          >
+                            {textOf(row, c) || "—"}
                           </div>
                         ) : c.kind === "multi" ? (
                           <UseCasePicker
-                            value={val} options={useCaseOpts} invalid={!!err} title={err}
+                            value={val} options={useCaseOpts} invalid={!!err} title={err} className={cls}
                             onChange={(v) => setCell(row.key, c.key, v)} setRef={setRef}
-                            onPaste={(e) => onPaste(e, r, ci)}
+                            onPaste={common.onPaste} onKeyDown={common.onKeyDown}
                           />
                         ) : c.kind === "select" ? (
-                          <select
-                            {...common} value={val} onChange={(e) => setCell(row.key, c.key, e.target.value)}
-                            style={c.key === "tier" && tierColor && !err ? { backgroundColor: `${tierColor}33` } : undefined}
-                          >
+                          <select {...common} value={val} onChange={(e) => setCell(row.key, c.key, e.target.value)}>
                             <option value="">—</option>
                             {val && !opts.some((o) => o.value === val) && (
                               <option value={val}>{c.key === "owner" ? `${val} (new)` : val}</option>
@@ -611,7 +805,9 @@ function Grid({
                         ) : (
                           <input
                             {...common} type="text" inputMode={c.kind === "number" ? "decimal" : undefined}
-                            value={val} onChange={(e) => setCell(row.key, c.key, e.target.value)}
+                            value={mixed ? "" : val} placeholder={mixed ? textOf(row, c) : undefined}
+                            onFocus={(e) => e.target.select()}
+                            onChange={(e) => setCell(row.key, c.key, e.target.value)}
                           />
                         )}
                         {c.key === "blocker" && val.trim() && (
@@ -643,13 +839,13 @@ function Grid({
         </table>
 
         {mode === "create" && rows.length < MAX_ROWS && (
-          <div className="mt-2 flex gap-2">
+          <div className="sticky left-0 flex w-fit gap-2 p-2">
             <Button icon={<Plus size={14} />} onClick={() => addRows(1)}>Add row</Button>
             <Button onClick={() => addRows(10)}>Add 10 rows</Button>
           </div>
         )}
         {mode === "update" && rows.length >= MAX_ROWS && (
-          <p className="mt-2 text-xs text-slate-500">Showing the first {MAX_ROWS} organizations.</p>
+          <p className="p-2 text-xs text-slate-500">Showing the first {MAX_ROWS} organizations.</p>
         )}
       </div>
 

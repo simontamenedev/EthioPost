@@ -15,6 +15,7 @@ from app.api.routes import (
     commission_rates,
     commission_rules,
     crm,
+     crm_audit,
     dashboard,
     districts,
     fsps,
@@ -46,6 +47,7 @@ for module in (
     commission_rules,
     service_type_targets,
     crm,
+     crm_audit,   
     permissions,
 ):
     api_router.include_router(module.router)

@@ -1735,3 +1735,1591 @@ AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
 2026-12-29 08:34:08,215 INFO [uvicorn.access] 127.0.0.1:59628 - "OPTIONS /api/v1/disbursements?page=1&page_size=10 HTTP/1.1" 200
 2026-12-29 08:34:08,250 INFO [uvicorn.access] 127.0.0.1:59622 - "GET /api/v1/disbursements?page=1&page_size=10 HTTP/1.1" 200
 2026-12-29 08:34:08,253 INFO [uvicorn.access] 127.0.0.1:59632 - "GET /api/v1/programs?page_size=200&sort=name HTTP/1.1" 200
+2027-01-01 09:28:41,228 INFO [uvicorn.error] Started server process [5928]
+2027-01-01 09:28:41,228 INFO [uvicorn.error] Started server process [5928]
+2027-01-01 09:28:41,229 INFO [uvicorn.error] Waiting for application startup.
+2027-01-01 09:28:41,229 INFO [uvicorn.error] Waiting for application startup.
+2027-01-01 09:28:41,239 INFO [uvicorn.error] Application startup complete.
+2027-01-01 09:28:41,239 INFO [uvicorn.error] Application startup complete.
+2027-01-01 09:29:11,430 ERROR [app.api.routes.auth] Failed to record login audit event
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 92, in _audit_login
+    action=AuditAction.LOGIN,
+           ^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
+2027-01-01 09:29:11,444 INFO [uvicorn.access] 127.0.0.1:57844 - "POST /api/v1/auth/login HTTP/1.1" 200
+2027-01-01 09:29:11,449 INFO [uvicorn.access] 127.0.0.1:57844 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 09:29:11,470 INFO [uvicorn.access] 127.0.0.1:57844 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 09:29:12,371 INFO [uvicorn.access] 127.0.0.1:57844 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-03&date_to=2027-01-01&top=10 HTTP/1.1" 200
+2027-01-01 09:29:12,469 INFO [uvicorn.access] 127.0.0.1:57844 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 09:29:12,642 INFO [uvicorn.access] 127.0.0.1:57866 - "GET /api/v1/dashboard/overview?date_from=2026-12-03&date_to=2027-01-01&top=10 HTTP/1.1" 200
+2027-01-01 09:29:12,687 INFO [uvicorn.access] 127.0.0.1:57866 - "OPTIONS /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 09:29:12,834 INFO [uvicorn.access] 127.0.0.1:57844 - "GET /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 09:29:12,864 INFO [uvicorn.access] 127.0.0.1:57844 - "GET /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 09:29:13,012 INFO [uvicorn.access] 127.0.0.1:57844 - "OPTIONS /api/v1/service-type-targets/664fb3e3-d2e0-4490-b7cb-ce63de946abb/performance?metric=amount HTTP/1.1" 200
+2027-01-01 09:29:13,073 WARNING [uvicorn.error] Target 664fb3e3-d2e0-4490-b7cb-ce63de946abb (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): [('Cash In', 'COMPLETED', 86), ('Cash Out', 'COMPLETED', 41), ('Airtime Top Up', 'COMPLETED', 8), ('Bill Payment', 'COMPLETED', 1)]
+2027-01-01 09:29:13,073 WARNING [uvicorn.error] Target 664fb3e3-d2e0-4490-b7cb-ce63de946abb (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): [('Cash In', 'COMPLETED', 86), ('Cash Out', 'COMPLETED', 41), ('Airtime Top Up', 'COMPLETED', 8), ('Bill Payment', 'COMPLETED', 1)]
+2027-01-01 09:29:13,084 INFO [uvicorn.access] 127.0.0.1:57844 - "GET /api/v1/service-type-targets/664fb3e3-d2e0-4490-b7cb-ce63de946abb/performance?metric=amount HTTP/1.1" 200
+2027-01-01 11:06:40,709 INFO [uvicorn.access] 127.0.0.1:35578 - "OPTIONS /api/v1/tenants HTTP/1.1" 200
+2027-01-01 11:06:40,746 INFO [uvicorn.access] 127.0.0.1:35594 - "OPTIONS /api/v1/donors?page_size=200&sort=name HTTP/1.1" 200
+2027-01-01 11:06:40,792 INFO [uvicorn.access] 127.0.0.1:35604 - "OPTIONS /api/v1/funds HTTP/1.1" 200
+2027-01-01 11:06:41,603 INFO [uvicorn.access] 127.0.0.1:35610 - "OPTIONS /api/v1/contributions?page=1&page_size=10 HTTP/1.1" 200
+2027-01-01 11:06:41,930 INFO [uvicorn.access] 127.0.0.1:35578 - "GET /api/v1/tenants HTTP/1.1" 401
+2027-01-01 11:06:41,936 INFO [uvicorn.access] 127.0.0.1:35610 - "GET /api/v1/contributions?page=1&page_size=10 HTTP/1.1" 401
+2027-01-01 11:06:41,938 INFO [uvicorn.access] 127.0.0.1:35604 - "GET /api/v1/funds HTTP/1.1" 401
+2027-01-01 11:06:41,939 INFO [uvicorn.access] 127.0.0.1:35594 - "GET /api/v1/donors?page_size=200&sort=name HTTP/1.1" 401
+2027-01-01 11:06:53,680 INFO [uvicorn.access] 127.0.0.1:43724 - "POST /api/v1/auth/login HTTP/1.1" 401
+2027-01-01 11:07:02,166 INFO [uvicorn.access] 127.0.0.1:43738 - "POST /api/v1/auth/login HTTP/1.1" 401
+2027-01-01 11:07:10,871 ERROR [app.api.routes.auth] Failed to record login audit event
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 92, in _audit_login
+    action=AuditAction.LOGIN,
+           ^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
+2027-01-01 11:07:10,938 INFO [uvicorn.access] 127.0.0.1:42618 - "POST /api/v1/auth/login HTTP/1.1" 200
+2027-01-01 11:07:10,949 INFO [uvicorn.access] 127.0.0.1:42618 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 11:07:10,990 INFO [uvicorn.access] 127.0.0.1:42630 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 11:07:11,504 INFO [uvicorn.access] 127.0.0.1:42630 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-03&date_to=2027-01-01&top=10 HTTP/1.1" 200
+2027-01-01 11:07:11,596 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 11:07:11,670 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 11:07:11,914 INFO [uvicorn.access] 127.0.0.1:42630 - "GET /api/v1/dashboard/overview?date_from=2026-12-03&date_to=2027-01-01&top=10 HTTP/1.1" 200
+2027-01-01 11:07:11,991 INFO [uvicorn.access] 127.0.0.1:42630 - "OPTIONS /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 11:07:12,091 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 11:07:12,163 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 11:07:12,530 INFO [uvicorn.access] 127.0.0.1:42618 - "OPTIONS /api/v1/service-type-targets/664fb3e3-d2e0-4490-b7cb-ce63de946abb/performance?metric=amount HTTP/1.1" 200
+2027-01-01 11:07:12,617 WARNING [uvicorn.error] Target 664fb3e3-d2e0-4490-b7cb-ce63de946abb (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): [('Cash In', 'COMPLETED', 86), ('Cash Out', 'COMPLETED', 41), ('Airtime Top Up', 'COMPLETED', 8), ('Bill Payment', 'COMPLETED', 1)]
+2027-01-01 11:07:12,617 WARNING [uvicorn.error] Target 664fb3e3-d2e0-4490-b7cb-ce63de946abb (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): [('Cash In', 'COMPLETED', 86), ('Cash Out', 'COMPLETED', 41), ('Airtime Top Up', 'COMPLETED', 8), ('Bill Payment', 'COMPLETED', 1)]
+2027-01-01 11:07:12,635 INFO [uvicorn.access] 127.0.0.1:42630 - "GET /api/v1/service-type-targets/664fb3e3-d2e0-4490-b7cb-ce63de946abb/performance?metric=amount HTTP/1.1" 200
+2027-01-01 11:07:13,745 INFO [uvicorn.access] 127.0.0.1:42630 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 11:07:13,746 INFO [uvicorn.access] 127.0.0.1:42618 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-01 11:07:13,752 INFO [uvicorn.access] 127.0.0.1:58874 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-01 11:07:13,755 INFO [uvicorn.access] 127.0.0.1:58886 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:13,763 INFO [uvicorn.access] 127.0.0.1:42618 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-01 11:07:13,765 INFO [uvicorn.access] 127.0.0.1:42630 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:14,151 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-01 11:07:14,180 INFO [uvicorn.access] 127.0.0.1:58910 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 11:07:14,191 INFO [uvicorn.access] 127.0.0.1:58908 - "GET /api/v1/data/registrations?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:14,261 INFO [uvicorn.access] 127.0.0.1:42630 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-01 11:07:16,426 INFO [uvicorn.access] 127.0.0.1:42630 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 11:07:16,427 INFO [uvicorn.access] 127.0.0.1:58908 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:16,619 INFO [uvicorn.access] 127.0.0.1:58908 - "GET /api/v1/data/transactions?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:16,640 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 11:07:21,590 INFO [uvicorn.access] 127.0.0.1:42618 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 11:07:21,591 INFO [uvicorn.access] 127.0.0.1:58908 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:21,601 INFO [uvicorn.access] 127.0.0.1:42618 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:21,785 INFO [uvicorn.access] 127.0.0.1:58908 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 11:07:21,800 INFO [uvicorn.access] 127.0.0.1:58926 - "GET /api/v1/data/upgrades?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-01 11:07:23,443 INFO [uvicorn.access] 127.0.0.1:58926 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-01 11:07:23,444 INFO [uvicorn.access] 127.0.0.1:58908 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-01 11:07:23,617 INFO [uvicorn.access] 127.0.0.1:33770 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-01 11:07:23,625 INFO [uvicorn.access] 127.0.0.1:42618 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-01 12:32:43,267 INFO [uvicorn.access] 127.0.0.1:44104 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-01 12:32:43,585 INFO [uvicorn.access] 127.0.0.1:44104 - "GET /api/v1/crm/overview HTTP/1.1" 401
+2027-01-01 14:52:08,701 INFO [uvicorn.access] 127.0.0.1:52870 - "POST /api/v1/auth/login HTTP/1.1" 401
+2027-01-01 14:52:15,825 ERROR [app.api.routes.auth] Failed to record login audit event
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 92, in _audit_login
+    action=AuditAction.LOGIN,
+           ^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
+2027-01-01 14:52:15,903 INFO [uvicorn.access] 127.0.0.1:47604 - "POST /api/v1/auth/login HTTP/1.1" 200
+2027-01-01 14:52:15,910 INFO [uvicorn.access] 127.0.0.1:47604 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 14:52:15,959 INFO [uvicorn.access] 127.0.0.1:47612 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 14:52:16,175 INFO [uvicorn.access] 127.0.0.1:47612 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-03&date_to=2027-01-01&top=10 HTTP/1.1" 200
+2027-01-01 14:52:16,265 INFO [uvicorn.access] 127.0.0.1:47612 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 14:52:17,385 INFO [uvicorn.access] 127.0.0.1:47628 - "GET /api/v1/dashboard/overview?date_from=2026-12-03&date_to=2027-01-01&top=10 HTTP/1.1" 200
+2027-01-01 14:52:17,424 INFO [uvicorn.access] 127.0.0.1:47628 - "OPTIONS /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 14:52:17,457 INFO [uvicorn.access] 127.0.0.1:47612 - "GET /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 14:52:17,498 INFO [uvicorn.access] 127.0.0.1:47612 - "GET /api/v1/service-type-targets?year=2027&status=active HTTP/1.1" 200
+2027-01-01 14:52:17,697 INFO [uvicorn.access] 127.0.0.1:47612 - "OPTIONS /api/v1/service-type-targets/664fb3e3-d2e0-4490-b7cb-ce63de946abb/performance?metric=amount HTTP/1.1" 200
+2027-01-01 14:52:17,747 WARNING [uvicorn.error] Target 664fb3e3-d2e0-4490-b7cb-ce63de946abb (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): [('Cash In', 'COMPLETED', 86), ('Cash Out', 'COMPLETED', 41), ('Airtime Top Up', 'COMPLETED', 8), ('Bill Payment', 'COMPLETED', 1)]
+2027-01-01 14:52:17,747 WARNING [uvicorn.error] Target 664fb3e3-d2e0-4490-b7cb-ce63de946abb (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): [('Cash In', 'COMPLETED', 86), ('Cash Out', 'COMPLETED', 41), ('Airtime Top Up', 'COMPLETED', 8), ('Bill Payment', 'COMPLETED', 1)]
+2027-01-01 14:52:17,755 INFO [uvicorn.access] 127.0.0.1:47628 - "GET /api/v1/service-type-targets/664fb3e3-d2e0-4490-b7cb-ce63de946abb/performance?metric=amount HTTP/1.1" 200
+2027-01-01 14:52:19,788 INFO [uvicorn.access] 127.0.0.1:47628 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 14:52:19,789 INFO [uvicorn.access] 127.0.0.1:47612 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-01 14:52:19,793 INFO [uvicorn.access] 127.0.0.1:47630 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-01 14:52:19,794 INFO [uvicorn.access] 127.0.0.1:47636 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:19,796 INFO [uvicorn.access] 127.0.0.1:47612 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-01 14:52:19,801 INFO [uvicorn.access] 127.0.0.1:47660 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:19,959 INFO [uvicorn.access] 127.0.0.1:47660 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-01 14:52:19,965 INFO [uvicorn.access] 127.0.0.1:47612 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-01 14:52:19,973 INFO [uvicorn.access] 127.0.0.1:47666 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 14:52:19,981 INFO [uvicorn.access] 127.0.0.1:47662 - "GET /api/v1/data/transactions?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:21,349 INFO [uvicorn.access] 127.0.0.1:47662 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 14:52:21,352 INFO [uvicorn.access] 127.0.0.1:47666 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:21,355 INFO [uvicorn.access] 127.0.0.1:47660 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:21,426 INFO [uvicorn.access] 127.0.0.1:47660 - "GET /api/v1/data/registrations?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:21,432 INFO [uvicorn.access] 127.0.0.1:47666 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 14:52:22,385 INFO [uvicorn.access] 127.0.0.1:47666 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 14:52:22,386 INFO [uvicorn.access] 127.0.0.1:47660 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:22,390 INFO [uvicorn.access] 127.0.0.1:47666 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:22,474 INFO [uvicorn.access] 127.0.0.1:47660 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-03&date_to=2027-01-01 HTTP/1.1" 200
+2027-01-01 14:52:22,476 INFO [uvicorn.access] 127.0.0.1:47666 - "GET /api/v1/data/upgrades?date_from=2026-12-03&date_to=2027-01-01&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-01 14:52:24,522 INFO [uvicorn.access] 127.0.0.1:47666 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-01 14:52:24,523 INFO [uvicorn.access] 127.0.0.1:47660 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-01 14:52:24,525 INFO [uvicorn.access] 127.0.0.1:38918 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-01 14:52:24,526 INFO [uvicorn.access] 127.0.0.1:38926 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-01 14:52:24,578 INFO [uvicorn.access] 127.0.0.1:38918 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-01 14:52:24,582 INFO [uvicorn.access] 127.0.0.1:38926 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-01 14:52:29,280 INFO [uvicorn.access] 127.0.0.1:38926 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-01 14:52:29,282 INFO [uvicorn.access] 127.0.0.1:38918 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-01 14:52:29,342 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-01 14:52:29,356 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-01 14:52:29,380 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-01 14:52:29,384 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-01 14:52:29,390 INFO [uvicorn.access] 127.0.0.1:38934 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-01 14:52:29,394 INFO [uvicorn.access] 127.0.0.1:47660 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-01 16:17:43,117 INFO [uvicorn.access] 127.0.0.1:40646 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-01 16:17:43,126 INFO [uvicorn.access] 127.0.0.1:40660 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-01 16:17:43,133 INFO [uvicorn.access] 127.0.0.1:40672 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-01 16:17:43,301 INFO [uvicorn.access] 127.0.0.1:40660 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 401
+2027-01-01 16:17:43,306 INFO [uvicorn.access] 127.0.0.1:40646 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 401
+2027-01-01 16:17:43,312 INFO [uvicorn.access] 127.0.0.1:40678 - "GET /api/v1/auth/me HTTP/1.1" 401
+2027-01-01 17:21:31,697 INFO [uvicorn.error] Shutting down
+2027-01-01 17:21:31,697 INFO [uvicorn.error] Shutting down
+2027-01-02 12:25:26,690 INFO [uvicorn.error] Started server process [9887]
+2027-01-02 12:25:26,690 INFO [uvicorn.error] Started server process [9887]
+2027-01-02 12:25:26,691 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 12:25:26,691 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 12:25:26,709 INFO [uvicorn.error] Application startup complete.
+2027-01-02 12:25:26,709 INFO [uvicorn.error] Application startup complete.
+2027-01-02 12:26:22,293 INFO [uvicorn.access] 127.0.0.1:51972 - "POST /api/v1/auth/login HTTP/1.1" 500
+2027-01-02 12:26:22,294 ERROR [uvicorn.error] Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "users" does not exist
+LINE 2: FROM users 
+             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 437, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1222, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/app/main.py", line 34, in audit_context_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1936, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 130, in login
+    user = _find_user(db, identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 66, in _find_user
+    return db.scalar(
+           ^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2616, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/orm/context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+           ^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedTable) relation "users" does not exist
+LINE 2: FROM users 
+             ^
+[SQL: SELECT users.tenant_id, users.name, users.username, users.email, users.hashed_password, users.role, users.branch_scope, users.permissions, users.last_login_at, users.id, users.status, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by, users.deleted_by 
+FROM users 
+WHERE users.deleted_at IS NULL AND (lower(users.email) = %(lower_1)s::VARCHAR OR lower(users.username) = %(lower_2)s::VARCHAR)]
+[parameters: {'lower_1': 'simontamene.dev@gmail.com', 'lower_2': 'simontamene.dev@gmail.com'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2027-01-02 12:26:22,294 ERROR [uvicorn.error] Exception in ASGI application
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+psycopg.errors.UndefinedTable: relation "users" does not exist
+LINE 2: FROM users 
+             ^
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/uvicorn/protocols/http/httptools_impl.py", line 437, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/applications.py", line 1222, in __call__
+    await super().__call__(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 91, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/cors.py", line 149, in simple_response
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/app/main.py", line 34, in audit_context_middleware
+    return await call_next(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/routing.py", line 697, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1936, in _handle_selected
+    await route.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 769, in app
+    raw_response = await run_endpoint_function(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/fastapi/routing.py", line 388, in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 130, in login
+    user = _find_user(db, identity)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 66, in _find_user
+    return db.scalar(
+           ^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2616, in scalar
+    return self._execute_internal(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2445, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/orm/context.py", line 367, in orm_execute_statement
+    result = conn.execute(
+             ^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1494, in execute
+    return meth(
+           ^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 534, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1714, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1868, in _execute_context
+    return self._exec_single_context(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1996, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2351, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1977, in _exec_single_context
+    self.dialect.do_execute(
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 1192, in do_execute
+    cursor.execute(statement, parameters)
+  File "/home/simon/EthioPost/backend/venv/lib/python3.12/site-packages/psycopg/cursor.py", line 117, in execute
+    raise ex.with_traceback(None)
+sqlalchemy.exc.ProgrammingError: (psycopg.errors.UndefinedTable) relation "users" does not exist
+LINE 2: FROM users 
+             ^
+[SQL: SELECT users.tenant_id, users.name, users.username, users.email, users.hashed_password, users.role, users.branch_scope, users.permissions, users.last_login_at, users.id, users.status, users.created_at, users.updated_at, users.deleted_at, users.created_by, users.updated_by, users.deleted_by 
+FROM users 
+WHERE users.deleted_at IS NULL AND (lower(users.email) = %(lower_1)s::VARCHAR OR lower(users.username) = %(lower_2)s::VARCHAR)]
+[parameters: {'lower_1': 'simontamene.dev@gmail.com', 'lower_2': 'simontamene.dev@gmail.com'}]
+(Background on this error at: https://sqlalche.me/e/21/f405)
+2027-01-02 12:28:11,670 INFO [app.scripts.seed_districts] district created: GPO District
+2027-01-02 12:28:11,674 INFO [app.scripts.seed_districts] district created: Addis Ababa District
+2027-01-02 12:28:11,677 INFO [app.scripts.seed_districts] district created: Debre Berhan District
+2027-01-02 12:28:11,679 INFO [app.scripts.seed_districts] district created: Ambo District
+2027-01-02 12:28:11,686 INFO [app.scripts.seed_districts] district created: North District
+2027-01-02 12:28:11,693 INFO [app.scripts.seed_districts] district created: Hawassa District
+2027-01-02 12:28:11,697 INFO [app.scripts.seed_districts] district created: South District
+2027-01-02 12:28:11,703 INFO [app.scripts.seed_districts] district created: Central Ethiopia District
+2027-01-02 12:28:11,707 INFO [app.scripts.seed_districts] district created: Dire Dawa District
+2027-01-02 12:28:11,709 INFO [app.scripts.seed_districts] district created: Somali District
+2027-01-02 12:28:11,712 INFO [app.scripts.seed_districts] district created: Adama District
+2027-01-02 12:28:11,714 INFO [app.scripts.seed_districts] district created: Bale District
+2027-01-02 12:28:11,720 INFO [app.scripts.seed_districts] district created: Gojam District
+2027-01-02 12:28:11,723 INFO [app.scripts.seed_districts] district created: Gonder District
+2027-01-02 12:28:11,726 INFO [app.scripts.seed_districts] district created: Dessie District
+2027-01-02 12:28:11,728 INFO [app.scripts.seed_districts] district created: Afar District
+2027-01-02 12:28:11,731 INFO [app.scripts.seed_districts] district created: Nekemte District
+2027-01-02 12:28:11,736 INFO [app.scripts.seed_districts] district created: Assosa District
+2027-01-02 12:28:11,738 INFO [app.scripts.seed_districts] district created: Jimma District
+2027-01-02 12:28:11,741 INFO [app.scripts.seed_districts] district created: Gambela District
+2027-01-02 12:28:11,743 INFO [app.scripts.seed_districts] district created: South West District
+2027-01-02 12:28:11,762 INFO [app.scripts.seed_districts] seed done: 21 created, 0 already existed
+2027-01-02 12:29:00,413 INFO [uvicorn.error] Shutting down
+2027-01-02 12:29:00,413 INFO [uvicorn.error] Shutting down
+2027-01-02 12:29:00,514 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 12:29:00,514 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 12:29:00,514 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 12:29:00,514 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 12:29:00,515 INFO [uvicorn.error] Finished server process [9887]
+2027-01-02 12:29:00,515 INFO [uvicorn.error] Finished server process [9887]
+2027-01-02 12:29:06,992 INFO [uvicorn.error] Started server process [11345]
+2027-01-02 12:29:06,992 INFO [uvicorn.error] Started server process [11345]
+2027-01-02 12:29:06,993 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 12:29:06,993 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 12:29:07,042 INFO [uvicorn.error] Application startup complete.
+2027-01-02 12:29:07,042 INFO [uvicorn.error] Application startup complete.
+2027-01-02 12:29:10,885 ERROR [app.api.routes.auth] Failed to record login audit event
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 92, in _audit_login
+    action=AuditAction.LOGIN,
+           ^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
+2027-01-02 12:29:10,908 INFO [uvicorn.access] 127.0.0.1:34028 - "POST /api/v1/auth/login HTTP/1.1" 200
+2027-01-02 12:29:10,917 INFO [uvicorn.access] 127.0.0.1:34028 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:29:10,958 INFO [uvicorn.access] 127.0.0.1:34042 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:29:13,703 INFO [uvicorn.access] 127.0.0.1:34028 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:29:13,867 INFO [uvicorn.access] 127.0.0.1:34042 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:29:14,269 INFO [uvicorn.access] 127.0.0.1:34058 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:29:17,673 INFO [uvicorn.access] 127.0.0.1:34058 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 12:29:18,027 INFO [uvicorn.access] 127.0.0.1:34042 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 12:29:18,574 INFO [uvicorn.access] 127.0.0.1:34042 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:29:18,575 INFO [uvicorn.access] 127.0.0.1:34058 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:29:18,576 INFO [uvicorn.access] 127.0.0.1:34028 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:29:18,668 INFO [uvicorn.access] 127.0.0.1:34058 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:29:18,776 INFO [uvicorn.access] 127.0.0.1:34042 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:29:19,306 INFO [uvicorn.access] 127.0.0.1:34042 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:29:19,307 INFO [uvicorn.access] 127.0.0.1:34058 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:29:19,334 INFO [uvicorn.access] 127.0.0.1:34058 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:29:19,336 INFO [uvicorn.access] 127.0.0.1:34042 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:33:08,533 INFO [uvicorn.access] 127.0.0.1:49072 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:33:08,578 INFO [uvicorn.access] 127.0.0.1:49086 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:33:08,584 INFO [uvicorn.access] 127.0.0.1:49096 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:33:08,651 INFO [uvicorn.access] 127.0.0.1:49112 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:37:18,694 INFO [uvicorn.access] 127.0.0.1:57692 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:37:18,696 INFO [uvicorn.access] 127.0.0.1:57680 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:37:18,701 INFO [uvicorn.access] 127.0.0.1:57702 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:41:07,279 INFO [uvicorn.access] 127.0.0.1:44458 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:41:07,280 INFO [uvicorn.access] 127.0.0.1:44464 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:41:07,353 INFO [uvicorn.access] 127.0.0.1:44464 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:41:08,250 INFO [uvicorn.access] 127.0.0.1:44464 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 12:41:08,336 INFO [uvicorn.access] 127.0.0.1:44458 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 12:41:10,095 INFO [uvicorn.access] 127.0.0.1:44458 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:41:10,096 INFO [uvicorn.access] 127.0.0.1:44464 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:41:10,120 INFO [uvicorn.access] 127.0.0.1:44494 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:41:10,130 INFO [uvicorn.access] 127.0.0.1:44458 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:41:19,725 INFO [uvicorn.access] 127.0.0.1:41772 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:44:20,267 INFO [uvicorn.access] 127.0.0.1:34242 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:44:20,279 INFO [uvicorn.access] 127.0.0.1:34242 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:44:20,282 INFO [uvicorn.access] 127.0.0.1:34248 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:44:20,295 INFO [uvicorn.access] 127.0.0.1:34242 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:44:20,365 INFO [uvicorn.access] 127.0.0.1:34246 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:44:20,387 INFO [uvicorn.access] 127.0.0.1:34270 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:44:20,419 INFO [uvicorn.access] 127.0.0.1:34262 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:44:20,443 INFO [uvicorn.access] 127.0.0.1:34264 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:44:20,453 INFO [uvicorn.access] 127.0.0.1:34242 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:44:20,486 INFO [uvicorn.access] 127.0.0.1:34248 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:44:20,487 INFO [uvicorn.access] 127.0.0.1:34246 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:44:51,905 INFO [uvicorn.access] 127.0.0.1:53178 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:44:51,937 INFO [uvicorn.access] 127.0.0.1:53166 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:44:51,961 INFO [uvicorn.access] 127.0.0.1:53154 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:44:52,048 INFO [uvicorn.access] 127.0.0.1:53180 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:44:52,056 INFO [uvicorn.access] 127.0.0.1:53148 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:51:07,754 INFO [uvicorn.access] 127.0.0.1:50122 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:51:07,759 INFO [uvicorn.access] 127.0.0.1:50134 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:51:07,827 INFO [uvicorn.access] 127.0.0.1:50108 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:51:08,172 INFO [uvicorn.access] 127.0.0.1:50108 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:51:45,985 INFO [uvicorn.access] 127.0.0.1:57056 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 12:51:45,987 INFO [uvicorn.access] 127.0.0.1:57062 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 12:51:46,001 INFO [uvicorn.access] 127.0.0.1:57056 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 12:51:46,100 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 12:51:46,105 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 12:51:46,105 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 12:51:46,133 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 12:51:46,143 INFO [uvicorn.access] 127.0.0.1:57056 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 12:51:46,154 INFO [uvicorn.access] 127.0.0.1:57062 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 12:51:56,832 INFO [uvicorn.access] 127.0.0.1:36732 - "OPTIONS /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:51:56,834 INFO [uvicorn.access] 127.0.0.1:36748 - "OPTIONS /api/v1/roles HTTP/1.1" 200
+2027-01-02 12:51:56,835 INFO [uvicorn.access] 127.0.0.1:36760 - "OPTIONS /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 12:51:56,997 INFO [uvicorn.access] 127.0.0.1:36732 - "GET /api/v1/roles HTTP/1.1" 200
+2027-01-02 12:51:57,040 INFO [uvicorn.access] 127.0.0.1:36748 - "GET /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 12:51:57,055 INFO [uvicorn.access] 127.0.0.1:36770 - "GET /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:51:58,916 INFO [uvicorn.access] 127.0.0.1:36770 - "OPTIONS /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 12:51:58,917 INFO [uvicorn.access] 127.0.0.1:36748 - "OPTIONS /api/v1/permissions/catalog HTTP/1.1" 200
+2027-01-02 12:51:58,917 INFO [uvicorn.access] 127.0.0.1:36732 - "OPTIONS /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 12:51:58,954 INFO [uvicorn.access] 127.0.0.1:36732 - "GET /api/v1/permissions/catalog HTTP/1.1" 200
+2027-01-02 12:51:58,989 INFO [uvicorn.access] 127.0.0.1:36748 - "GET /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 12:56:06,355 INFO [uvicorn.access] 127.0.0.1:52854 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:56:06,915 INFO [uvicorn.access] 127.0.0.1:52840 - "GET /api/v1/roles HTTP/1.1" 200
+2027-01-02 12:56:06,943 INFO [uvicorn.access] 127.0.0.1:52864 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:56:06,956 INFO [uvicorn.access] 127.0.0.1:52854 - "GET /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:56:06,962 INFO [uvicorn.access] 127.0.0.1:52842 - "GET /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 12:56:10,380 INFO [uvicorn.access] 127.0.0.1:52842 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:56:10,692 INFO [uvicorn.access] 127.0.0.1:52842 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:56:12,027 INFO [uvicorn.access] 127.0.0.1:52842 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:56:12,029 INFO [uvicorn.access] 127.0.0.1:52866 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:56:12,087 INFO [uvicorn.access] 127.0.0.1:52842 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:56:12,191 INFO [uvicorn.access] 127.0.0.1:52842 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:56:14,212 INFO [uvicorn.access] 127.0.0.1:52842 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:56:14,213 INFO [uvicorn.access] 127.0.0.1:52866 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:56:14,214 INFO [uvicorn.access] 127.0.0.1:52892 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:56:14,275 INFO [uvicorn.access] 127.0.0.1:52842 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:56:14,278 INFO [uvicorn.access] 127.0.0.1:52866 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:56:14,371 INFO [uvicorn.access] 127.0.0.1:52904 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:58:06,889 INFO [uvicorn.access] 127.0.0.1:33962 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:58:06,891 INFO [uvicorn.access] 127.0.0.1:33950 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:58:06,976 INFO [uvicorn.access] 127.0.0.1:33948 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:58:18,688 INFO [uvicorn.access] 127.0.0.1:43100 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 12:58:18,792 INFO [uvicorn.access] 127.0.0.1:43116 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 12:58:18,955 INFO [uvicorn.access] 127.0.0.1:43116 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 12:58:19,045 INFO [uvicorn.access] 127.0.0.1:43136 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 12:58:19,069 INFO [uvicorn.access] 127.0.0.1:43148 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 12:58:19,090 INFO [uvicorn.access] 127.0.0.1:43122 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 12:58:19,207 INFO [uvicorn.access] 127.0.0.1:43130 - "GET /api/v1/crm/organizations?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 12:58:19,234 INFO [uvicorn.access] 127.0.0.1:43116 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 12:58:19,240 INFO [uvicorn.access] 127.0.0.1:43100 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 12:58:21,353 INFO [uvicorn.access] 127.0.0.1:43100 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:02:53,287 INFO [uvicorn.access] 127.0.0.1:35660 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:02:53,289 INFO [uvicorn.access] 127.0.0.1:35652 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:06:00,251 INFO [uvicorn.access] 127.0.0.1:58088 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:06:00,254 INFO [uvicorn.access] 127.0.0.1:58094 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:06:00,255 INFO [uvicorn.access] 127.0.0.1:58104 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:09:08,816 INFO [uvicorn.access] 127.0.0.1:41066 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:09:08,818 INFO [uvicorn.access] 127.0.0.1:41070 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:09:08,870 INFO [uvicorn.access] 127.0.0.1:41066 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:09:09,111 INFO [uvicorn.access] 127.0.0.1:41066 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:09:11,536 INFO [uvicorn.access] 127.0.0.1:41066 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:09:11,609 INFO [uvicorn.access] 127.0.0.1:41070 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:09:12,925 INFO [uvicorn.access] 127.0.0.1:41070 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:09:12,927 INFO [uvicorn.access] 127.0.0.1:41066 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:09:12,929 INFO [uvicorn.access] 127.0.0.1:41102 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:09:12,991 INFO [uvicorn.access] 127.0.0.1:41070 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:09:12,993 INFO [uvicorn.access] 127.0.0.1:41066 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:09:13,052 INFO [uvicorn.access] 127.0.0.1:41108 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:09:13,460 INFO [uvicorn.access] 127.0.0.1:41108 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:09:13,476 INFO [uvicorn.access] 127.0.0.1:41066 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:09:43,089 INFO [uvicorn.access] 127.0.0.1:40068 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:10:13,126 INFO [uvicorn.access] 127.0.0.1:34638 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:10:43,164 INFO [uvicorn.access] 127.0.0.1:37706 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:10:43,372 INFO [uvicorn.access] 127.0.0.1:37706 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 13:10:43,448 INFO [uvicorn.access] 127.0.0.1:37712 - "POST /api/v1/crm/organizations/bulk HTTP/1.1" 201
+2027-01-02 13:10:43,657 INFO [uvicorn.access] 127.0.0.1:37712 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:10:43,693 INFO [uvicorn.access] 127.0.0.1:37730 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:10:43,702 INFO [uvicorn.access] 127.0.0.1:37746 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:10:43,783 INFO [uvicorn.access] 127.0.0.1:37754 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:10:43,799 INFO [uvicorn.access] 127.0.0.1:37722 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:10:43,815 INFO [uvicorn.access] 127.0.0.1:37706 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:10:43,948 INFO [uvicorn.access] 127.0.0.1:37706 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:10:48,776 INFO [uvicorn.access] 127.0.0.1:37706 - "OPTIONS /api/v1/crm/organizations/4bb91842-265c-4c93-8975-1fce1caaa754 HTTP/1.1" 200
+2027-01-02 13:10:48,777 INFO [uvicorn.access] 127.0.0.1:37722 - "OPTIONS /api/v1/crm/organizations/4bb91842-265c-4c93-8975-1fce1caaa754/history HTTP/1.1" 200
+2027-01-02 13:10:48,778 INFO [uvicorn.access] 127.0.0.1:37754 - "OPTIONS /api/v1/crm/actions?organization_id=4bb91842-265c-4c93-8975-1fce1caaa754&limit=50 HTTP/1.1" 200
+2027-01-02 13:10:48,778 INFO [uvicorn.access] 127.0.0.1:59276 - "OPTIONS /api/v1/audit-logs/CrmOrganization/4bb91842-265c-4c93-8975-1fce1caaa754?limit=50 HTTP/1.1" 200
+2027-01-02 13:10:48,779 INFO [uvicorn.access] 127.0.0.1:59290 - "OPTIONS /api/v1/crm/organizations/4bb91842-265c-4c93-8975-1fce1caaa754 HTTP/1.1" 200
+2027-01-02 13:10:48,780 INFO [uvicorn.access] 127.0.0.1:59302 - "OPTIONS /api/v1/audit-logs/CrmOrganization/4bb91842-265c-4c93-8975-1fce1caaa754?limit=50 HTTP/1.1" 200
+2027-01-02 13:10:48,833 INFO [uvicorn.access] 127.0.0.1:37754 - "GET /api/v1/crm/actions?organization_id=4bb91842-265c-4c93-8975-1fce1caaa754&limit=50 HTTP/1.1" 200
+2027-01-02 13:10:48,894 INFO [uvicorn.access] 127.0.0.1:37722 - "GET /api/v1/crm/organizations/4bb91842-265c-4c93-8975-1fce1caaa754/history HTTP/1.1" 200
+2027-01-02 13:10:48,956 INFO [uvicorn.access] 127.0.0.1:59302 - "GET /api/v1/crm/organizations/4bb91842-265c-4c93-8975-1fce1caaa754 HTTP/1.1" 200
+2027-01-02 13:10:48,961 INFO [uvicorn.access] 127.0.0.1:59290 - "GET /api/v1/audit-logs/CrmOrganization/4bb91842-265c-4c93-8975-1fce1caaa754?limit=50 HTTP/1.1" 200
+2027-01-02 13:10:58,430 INFO [uvicorn.access] 127.0.0.1:36500 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:11:01,763 INFO [uvicorn.access] 127.0.0.1:36500 - "OPTIONS /api/v1/crm/organizations/ea789b5e-0e99-4706-908c-00d4ef527115 HTTP/1.1" 200
+2027-01-02 13:11:01,764 INFO [uvicorn.access] 127.0.0.1:36516 - "OPTIONS /api/v1/crm/organizations/ea789b5e-0e99-4706-908c-00d4ef527115/history HTTP/1.1" 200
+2027-01-02 13:11:01,765 INFO [uvicorn.access] 127.0.0.1:36532 - "OPTIONS /api/v1/crm/actions?organization_id=ea789b5e-0e99-4706-908c-00d4ef527115&limit=50 HTTP/1.1" 200
+2027-01-02 13:11:01,766 INFO [uvicorn.access] 127.0.0.1:36546 - "OPTIONS /api/v1/audit-logs/CrmOrganization/ea789b5e-0e99-4706-908c-00d4ef527115?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:01,766 INFO [uvicorn.access] 127.0.0.1:36554 - "OPTIONS /api/v1/crm/organizations/ea789b5e-0e99-4706-908c-00d4ef527115 HTTP/1.1" 200
+2027-01-02 13:11:01,767 INFO [uvicorn.access] 127.0.0.1:36556 - "OPTIONS /api/v1/audit-logs/CrmOrganization/ea789b5e-0e99-4706-908c-00d4ef527115?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:01,812 INFO [uvicorn.access] 127.0.0.1:36516 - "GET /api/v1/crm/organizations/ea789b5e-0e99-4706-908c-00d4ef527115/history HTTP/1.1" 200
+2027-01-02 13:11:01,822 INFO [uvicorn.access] 127.0.0.1:36532 - "GET /api/v1/crm/actions?organization_id=ea789b5e-0e99-4706-908c-00d4ef527115&limit=50 HTTP/1.1" 200
+2027-01-02 13:11:01,856 INFO [uvicorn.access] 127.0.0.1:36554 - "GET /api/v1/audit-logs/CrmOrganization/ea789b5e-0e99-4706-908c-00d4ef527115?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:01,869 INFO [uvicorn.access] 127.0.0.1:36556 - "GET /api/v1/crm/organizations/ea789b5e-0e99-4706-908c-00d4ef527115 HTTP/1.1" 200
+2027-01-02 13:11:03,985 INFO [uvicorn.access] 127.0.0.1:36556 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:11:41,056 INFO [uvicorn.access] 127.0.0.1:55542 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:11:45,677 INFO [uvicorn.access] 127.0.0.1:55542 - "OPTIONS /api/v1/crm/organizations/66885ba6-3d46-4663-8dca-69d671f78f2d HTTP/1.1" 200
+2027-01-02 13:11:45,679 INFO [uvicorn.access] 127.0.0.1:43976 - "OPTIONS /api/v1/crm/organizations/66885ba6-3d46-4663-8dca-69d671f78f2d/history HTTP/1.1" 200
+2027-01-02 13:11:45,680 INFO [uvicorn.access] 127.0.0.1:43978 - "OPTIONS /api/v1/crm/actions?organization_id=66885ba6-3d46-4663-8dca-69d671f78f2d&limit=50 HTTP/1.1" 200
+2027-01-02 13:11:45,680 INFO [uvicorn.access] 127.0.0.1:43992 - "OPTIONS /api/v1/audit-logs/CrmOrganization/66885ba6-3d46-4663-8dca-69d671f78f2d?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:45,680 INFO [uvicorn.access] 127.0.0.1:44000 - "OPTIONS /api/v1/crm/organizations/66885ba6-3d46-4663-8dca-69d671f78f2d HTTP/1.1" 200
+2027-01-02 13:11:45,681 INFO [uvicorn.access] 127.0.0.1:44014 - "OPTIONS /api/v1/audit-logs/CrmOrganization/66885ba6-3d46-4663-8dca-69d671f78f2d?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:45,719 INFO [uvicorn.access] 127.0.0.1:43978 - "GET /api/v1/crm/actions?organization_id=66885ba6-3d46-4663-8dca-69d671f78f2d&limit=50 HTTP/1.1" 200
+2027-01-02 13:11:45,725 INFO [uvicorn.access] 127.0.0.1:43992 - "GET /api/v1/audit-logs/CrmOrganization/66885ba6-3d46-4663-8dca-69d671f78f2d?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:45,739 INFO [uvicorn.access] 127.0.0.1:43976 - "GET /api/v1/crm/organizations/66885ba6-3d46-4663-8dca-69d671f78f2d/history HTTP/1.1" 200
+2027-01-02 13:11:45,773 INFO [uvicorn.access] 127.0.0.1:44014 - "GET /api/v1/audit-logs/CrmOrganization/66885ba6-3d46-4663-8dca-69d671f78f2d?limit=50 HTTP/1.1" 200
+2027-01-02 13:11:45,785 INFO [uvicorn.access] 127.0.0.1:43978 - "GET /api/v1/crm/organizations/66885ba6-3d46-4663-8dca-69d671f78f2d HTTP/1.1" 200
+2027-01-02 13:12:40,721 INFO [uvicorn.access] 127.0.0.1:40044 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:12:46,899 INFO [uvicorn.access] 127.0.0.1:39554 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:13:15,732 INFO [uvicorn.access] 127.0.0.1:44210 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:13:15,742 INFO [uvicorn.access] 127.0.0.1:44196 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:13:21,574 INFO [uvicorn.access] 127.0.0.1:44222 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:13:52,115 INFO [uvicorn.access] 127.0.0.1:55904 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:14:12,394 INFO [uvicorn.access] 127.0.0.1:59684 - "DELETE /api/v1/crm/organizations/4bb91842-265c-4c93-8975-1fce1caaa754 HTTP/1.1" 204
+2027-01-02 13:14:12,467 INFO [uvicorn.access] 127.0.0.1:59684 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:14:32,984 INFO [uvicorn.access] 127.0.0.1:59886 - "DELETE /api/v1/crm/organizations/ea789b5e-0e99-4706-908c-00d4ef527115 HTTP/1.1" 204
+2027-01-02 13:14:33,081 INFO [uvicorn.access] 127.0.0.1:59886 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:14:41,683 INFO [uvicorn.access] 127.0.0.1:48316 - "OPTIONS /api/v1/crm/organizations/041cca42-f102-4670-96d8-f11832eea160 HTTP/1.1" 200
+2027-01-02 13:14:41,714 INFO [uvicorn.access] 127.0.0.1:48320 - "DELETE /api/v1/crm/organizations/041cca42-f102-4670-96d8-f11832eea160 HTTP/1.1" 204
+2027-01-02 13:14:41,851 INFO [uvicorn.access] 127.0.0.1:48320 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:14:44,625 INFO [uvicorn.access] 127.0.0.1:48336 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:14:44,637 INFO [uvicorn.access] 127.0.0.1:48330 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:14:44,648 INFO [uvicorn.access] 127.0.0.1:48316 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:14:44,744 INFO [uvicorn.access] 127.0.0.1:48320 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:14:45,334 INFO [uvicorn.access] 127.0.0.1:48320 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:14:59,214 INFO [uvicorn.access] 127.0.0.1:39018 - "OPTIONS /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02 HTTP/1.1" 200
+2027-01-02 13:14:59,215 INFO [uvicorn.access] 127.0.0.1:39024 - "OPTIONS /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02/history HTTP/1.1" 200
+2027-01-02 13:14:59,215 INFO [uvicorn.access] 127.0.0.1:39036 - "OPTIONS /api/v1/crm/actions?organization_id=ad54f854-e8ae-49c5-97e5-773804784a02&limit=50 HTTP/1.1" 200
+2027-01-02 13:14:59,216 INFO [uvicorn.access] 127.0.0.1:39038 - "OPTIONS /api/v1/audit-logs/CrmOrganization/ad54f854-e8ae-49c5-97e5-773804784a02?limit=50 HTTP/1.1" 200
+2027-01-02 13:14:59,216 INFO [uvicorn.access] 127.0.0.1:39046 - "OPTIONS /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02 HTTP/1.1" 200
+2027-01-02 13:14:59,216 INFO [uvicorn.access] 127.0.0.1:39060 - "OPTIONS /api/v1/audit-logs/CrmOrganization/ad54f854-e8ae-49c5-97e5-773804784a02?limit=50 HTTP/1.1" 200
+2027-01-02 13:14:59,314 INFO [uvicorn.access] 127.0.0.1:39036 - "GET /api/v1/crm/actions?organization_id=ad54f854-e8ae-49c5-97e5-773804784a02&limit=50 HTTP/1.1" 200
+2027-01-02 13:14:59,334 INFO [uvicorn.access] 127.0.0.1:39024 - "GET /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02/history HTTP/1.1" 200
+2027-01-02 13:14:59,360 INFO [uvicorn.access] 127.0.0.1:39046 - "GET /api/v1/audit-logs/CrmOrganization/ad54f854-e8ae-49c5-97e5-773804784a02?limit=50 HTTP/1.1" 200
+2027-01-02 13:14:59,407 INFO [uvicorn.access] 127.0.0.1:39060 - "GET /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02 HTTP/1.1" 200
+2027-01-02 13:15:06,616 INFO [uvicorn.access] 127.0.0.1:44568 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:15:29,055 INFO [uvicorn.access] 127.0.0.1:51184 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:15:30,646 INFO [uvicorn.access] 127.0.0.1:51184 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:15:30,646 INFO [uvicorn.access] 127.0.0.1:51186 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:16:00,683 INFO [uvicorn.access] 127.0.0.1:59580 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:16:30,722 INFO [uvicorn.access] 127.0.0.1:53366 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:16:45,751 INFO [uvicorn.access] 127.0.0.1:57292 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:16:45,753 INFO [uvicorn.access] 127.0.0.1:57294 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:17:05,871 INFO [uvicorn.access] 127.0.0.1:49950 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:17:36,351 INFO [uvicorn.access] 127.0.0.1:60712 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:17:47,558 INFO [uvicorn.access] 127.0.0.1:57788 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:17:47,559 INFO [uvicorn.access] 127.0.0.1:57790 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:18:13,052 INFO [uvicorn.access] 127.0.0.1:55288 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:18:19,767 INFO [uvicorn.access] 127.0.0.1:34540 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:18:19,770 INFO [uvicorn.access] 127.0.0.1:34546 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:18:45,325 INFO [uvicorn.access] 127.0.0.1:50930 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 13:18:45,326 INFO [uvicorn.access] 127.0.0.1:50934 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 13:18:45,327 INFO [uvicorn.access] 127.0.0.1:50950 - "OPTIONS /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 13:18:45,327 INFO [uvicorn.access] 127.0.0.1:50966 - "OPTIONS /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 13:18:45,327 INFO [uvicorn.access] 127.0.0.1:50982 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 13:18:45,328 INFO [uvicorn.access] 127.0.0.1:50984 - "OPTIONS /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 13:18:45,462 INFO [uvicorn.access] 127.0.0.1:50950 - "GET /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 13:18:45,476 INFO [uvicorn.access] 127.0.0.1:50934 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 13:18:45,504 INFO [uvicorn.access] 127.0.0.1:50982 - "GET /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 13:18:45,556 INFO [uvicorn.access] 127.0.0.1:50984 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 13:18:58,878 INFO [uvicorn.access] 127.0.0.1:56564 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:18:58,950 INFO [uvicorn.access] 127.0.0.1:56576 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:19:07,039 INFO [uvicorn.access] 127.0.0.1:47496 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:19:07,041 INFO [uvicorn.access] 127.0.0.1:47502 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 13:19:07,042 INFO [uvicorn.access] 127.0.0.1:47504 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 13:19:07,042 INFO [uvicorn.access] 127.0.0.1:47514 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 13:19:07,047 INFO [uvicorn.access] 127.0.0.1:47526 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:19:07,048 INFO [uvicorn.access] 127.0.0.1:47530 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 13:19:07,049 INFO [uvicorn.access] 127.0.0.1:47496 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 13:19:07,050 INFO [uvicorn.access] 127.0.0.1:47504 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 13:19:07,391 INFO [uvicorn.access] 127.0.0.1:47496 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 13:19:07,457 INFO [uvicorn.access] 127.0.0.1:47548 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:19:07,468 INFO [uvicorn.access] 127.0.0.1:47544 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 13:19:07,501 INFO [uvicorn.access] 127.0.0.1:47504 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 13:19:09,488 INFO [uvicorn.access] 127.0.0.1:47548 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:19:09,767 INFO [uvicorn.access] 127.0.0.1:47544 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:19:09,777 INFO [uvicorn.access] 127.0.0.1:47504 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:19:09,830 INFO [uvicorn.access] 127.0.0.1:47496 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:19:09,912 INFO [uvicorn.access] 127.0.0.1:47496 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:19:39,623 INFO [uvicorn.access] 127.0.0.1:53168 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:20:09,710 INFO [uvicorn.access] 127.0.0.1:47360 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:20:39,752 INFO [uvicorn.access] 127.0.0.1:41604 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:21:09,799 INFO [uvicorn.access] 127.0.0.1:57556 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:21:39,851 INFO [uvicorn.access] 127.0.0.1:55010 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:22:09,890 INFO [uvicorn.access] 127.0.0.1:46902 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:22:27,540 INFO [uvicorn.access] 127.0.0.1:48194 - "OPTIONS /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02 HTTP/1.1" 200
+2027-01-02 13:22:27,596 INFO [uvicorn.access] 127.0.0.1:48210 - "DELETE /api/v1/crm/organizations/ad54f854-e8ae-49c5-97e5-773804784a02 HTTP/1.1" 204
+2027-01-02 13:22:27,713 INFO [uvicorn.access] 127.0.0.1:48210 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:26:54,332 INFO [uvicorn.access] 127.0.0.1:40472 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:27:02,490 INFO [uvicorn.access] 127.0.0.1:34148 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:27:02,598 INFO [uvicorn.access] 127.0.0.1:34162 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:27:04,867 INFO [uvicorn.access] 127.0.0.1:34162 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:27:04,868 INFO [uvicorn.access] 127.0.0.1:34148 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:27:04,871 INFO [uvicorn.access] 127.0.0.1:34176 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:27:04,903 INFO [uvicorn.access] 127.0.0.1:34148 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:27:04,904 INFO [uvicorn.access] 127.0.0.1:34190 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:27:04,906 INFO [uvicorn.access] 127.0.0.1:34162 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:28:08,155 INFO [uvicorn.access] 127.0.0.1:34844 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:29:08,227 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:08,227 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:08,330 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:08,330 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:08,331 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:08,331 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:08,332 INFO [uvicorn.error] Finished server process [11345]
+2027-01-02 13:29:08,332 INFO [uvicorn.error] Finished server process [11345]
+2027-01-02 13:29:12,801 INFO [uvicorn.error] Started server process [29040]
+2027-01-02 13:29:12,801 INFO [uvicorn.error] Started server process [29040]
+2027-01-02 13:29:12,801 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:12,801 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:12,820 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:12,820 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:12,820 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:12,820 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:12,921 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:12,921 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:12,923 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:12,923 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:12,924 INFO [uvicorn.error] Finished server process [29040]
+2027-01-02 13:29:12,924 INFO [uvicorn.error] Finished server process [29040]
+2027-01-02 13:29:15,472 INFO [uvicorn.error] Started server process [29141]
+2027-01-02 13:29:15,472 INFO [uvicorn.error] Started server process [29141]
+2027-01-02 13:29:15,472 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:15,472 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:15,492 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:15,492 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:28,262 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:28,262 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:28,362 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:28,362 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:28,363 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:28,363 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:28,363 INFO [uvicorn.error] Finished server process [29141]
+2027-01-02 13:29:28,363 INFO [uvicorn.error] Finished server process [29141]
+2027-01-02 13:29:32,047 INFO [uvicorn.error] Started server process [29293]
+2027-01-02 13:29:32,047 INFO [uvicorn.error] Started server process [29293]
+2027-01-02 13:29:32,048 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:32,048 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:32,071 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:32,071 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:39,207 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:39,207 INFO [uvicorn.error] Shutting down
+2027-01-02 13:29:39,308 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:39,308 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:29:39,308 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:39,308 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:29:39,309 INFO [uvicorn.error] Finished server process [29293]
+2027-01-02 13:29:39,309 INFO [uvicorn.error] Finished server process [29293]
+2027-01-02 13:29:42,101 INFO [uvicorn.error] Started server process [29491]
+2027-01-02 13:29:42,101 INFO [uvicorn.error] Started server process [29491]
+2027-01-02 13:29:42,101 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:42,101 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:29:42,120 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:29:42,120 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:30:21,692 INFO [uvicorn.error] Shutting down
+2027-01-02 13:30:21,692 INFO [uvicorn.error] Shutting down
+2027-01-02 13:30:21,795 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:30:21,795 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:30:21,796 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:30:21,796 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:30:21,796 INFO [uvicorn.error] Finished server process [29491]
+2027-01-02 13:30:21,796 INFO [uvicorn.error] Finished server process [29491]
+2027-01-02 13:30:42,313 INFO [uvicorn.error] Started server process [29891]
+2027-01-02 13:30:42,313 INFO [uvicorn.error] Started server process [29891]
+2027-01-02 13:30:42,313 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:30:42,313 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:30:42,336 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:30:42,336 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:31:35,024 INFO [uvicorn.access] 127.0.0.1:36258 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:31:35,543 INFO [uvicorn.access] 127.0.0.1:36268 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 401
+2027-01-02 13:31:47,163 ERROR [app.api.routes.auth] Failed to record login audit event
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 92, in _audit_login
+    action=AuditAction.LOGIN,
+           ^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
+2027-01-02 13:31:47,185 INFO [uvicorn.access] 127.0.0.1:58662 - "POST /api/v1/auth/login HTTP/1.1" 200
+2027-01-02 13:31:47,203 INFO [uvicorn.access] 127.0.0.1:58662 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:31:47,250 INFO [uvicorn.access] 127.0.0.1:58678 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:31:48,007 INFO [uvicorn.access] 127.0.0.1:58678 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:31:48,047 INFO [uvicorn.access] 127.0.0.1:58662 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:31:48,071 INFO [uvicorn.access] 127.0.0.1:58662 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:31:48,424 INFO [uvicorn.access] 127.0.0.1:58662 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:31:50,076 INFO [uvicorn.access] 127.0.0.1:58678 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:31:50,149 INFO [uvicorn.access] 127.0.0.1:58690 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:31:50,182 INFO [uvicorn.access] 127.0.0.1:58662 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:31:50,609 INFO [uvicorn.access] 127.0.0.1:58662 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:31:55,144 INFO [uvicorn.access] 127.0.0.1:58662 - "OPTIONS /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:31:55,233 INFO [uvicorn.access] 127.0.0.1:58690 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:32:20,239 INFO [uvicorn.access] 127.0.0.1:48354 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:32:23,567 INFO [uvicorn.access] 127.0.0.1:48364 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:32:23,824 INFO [uvicorn.access] 127.0.0.1:48364 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:32:27,111 INFO [uvicorn.access] 127.0.0.1:42480 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:32:27,117 INFO [uvicorn.access] 127.0.0.1:42484 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:32:27,189 INFO [uvicorn.access] 127.0.0.1:48364 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:32:27,634 INFO [uvicorn.access] 127.0.0.1:48364 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:32:36,213 INFO [uvicorn.access] 127.0.0.1:39914 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:32:40,303 INFO [uvicorn.access] 127.0.0.1:39914 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:32:43,905 INFO [uvicorn.access] 127.0.0.1:39914 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:32:57,328 INFO [uvicorn.access] 127.0.0.1:56242 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:32:57,775 INFO [uvicorn.access] 127.0.0.1:56242 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:33:00,325 INFO [uvicorn.access] 127.0.0.1:56242 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:33:00,325 INFO [uvicorn.access] 127.0.0.1:56250 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:33:15,339 INFO [uvicorn.access] 127.0.0.1:38778 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:33:16,348 INFO [uvicorn.access] 127.0.0.1:38778 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:35:19,373 INFO [uvicorn.access] 127.0.0.1:54448 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:35:49,633 INFO [uvicorn.access] 127.0.0.1:49482 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:36:19,668 INFO [uvicorn.access] 127.0.0.1:43602 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:36:49,830 INFO [uvicorn.access] 127.0.0.1:54446 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:36:54,185 INFO [uvicorn.access] 127.0.0.1:54446 - "OPTIONS /api/v1/crm/audit-logs?limit=25&model=CrmOrganization HTTP/1.1" 200
+2027-01-02 13:36:54,219 INFO [uvicorn.access] 127.0.0.1:54458 - "GET /api/v1/crm/audit-logs?limit=25&model=CrmOrganization HTTP/1.1" 200
+2027-01-02 13:36:56,337 INFO [uvicorn.access] 127.0.0.1:54458 - "OPTIONS /api/v1/crm/audit-logs?limit=25&model=CrmContact HTTP/1.1" 200
+2027-01-02 13:36:56,358 INFO [uvicorn.access] 127.0.0.1:54446 - "GET /api/v1/crm/audit-logs?limit=25&model=CrmContact HTTP/1.1" 200
+2027-01-02 13:36:58,572 INFO [uvicorn.access] 127.0.0.1:54446 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:37:19,905 INFO [uvicorn.access] 127.0.0.1:52766 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:37:39,100 INFO [uvicorn.access] 127.0.0.1:42986 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:37:39,100 INFO [uvicorn.access] 127.0.0.1:42990 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:37:39,101 INFO [uvicorn.access] 127.0.0.1:43002 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:37:39,142 INFO [uvicorn.access] 127.0.0.1:43018 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:37:39,143 INFO [uvicorn.access] 127.0.0.1:42990 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:37:39,145 INFO [uvicorn.access] 127.0.0.1:42986 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:37:45,340 INFO [uvicorn.access] 127.0.0.1:50520 - "GET /api/v1/crm/audit-logs?limit=25 HTTP/1.1" 200
+2027-01-02 13:38:10,510 INFO [uvicorn.access] 127.0.0.1:37444 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:38:36,954 INFO [uvicorn.access] 127.0.0.1:40130 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:38:37,183 INFO [uvicorn.access] 127.0.0.1:40130 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:38:39,349 INFO [uvicorn.access] 127.0.0.1:40130 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:38:39,353 INFO [uvicorn.access] 127.0.0.1:40134 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 13:38:39,354 INFO [uvicorn.access] 127.0.0.1:40148 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 13:38:39,355 INFO [uvicorn.access] 127.0.0.1:40156 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:39,367 INFO [uvicorn.access] 127.0.0.1:40148 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:39,691 INFO [uvicorn.access] 127.0.0.1:40184 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:39,704 INFO [uvicorn.access] 127.0.0.1:40198 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:38:39,720 INFO [uvicorn.access] 127.0.0.1:40156 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 13:38:39,772 INFO [uvicorn.access] 127.0.0.1:40148 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 13:38:40,985 INFO [uvicorn.access] 127.0.0.1:40148 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:38:40,987 INFO [uvicorn.access] 127.0.0.1:40156 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:41,003 INFO [uvicorn.access] 127.0.0.1:40148 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:41,203 INFO [uvicorn.access] 127.0.0.1:40148 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:41,205 INFO [uvicorn.access] 127.0.0.1:40156 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:38:42,517 INFO [uvicorn.access] 127.0.0.1:40156 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:38:42,520 INFO [uvicorn.access] 127.0.0.1:40148 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:42,526 INFO [uvicorn.access] 127.0.0.1:40156 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:42,724 INFO [uvicorn.access] 127.0.0.1:40148 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 13:38:42,733 INFO [uvicorn.access] 127.0.0.1:40156 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 13:38:43,637 INFO [uvicorn.access] 127.0.0.1:40156 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 13:38:43,638 INFO [uvicorn.access] 127.0.0.1:40148 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-02 13:38:43,794 INFO [uvicorn.access] 127.0.0.1:40228 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-02 13:38:43,811 INFO [uvicorn.access] 127.0.0.1:40148 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 13:44:48,895 INFO [uvicorn.access] 127.0.0.1:60234 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:44:48,897 INFO [uvicorn.access] 127.0.0.1:60248 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:44:49,035 INFO [uvicorn.access] 127.0.0.1:60248 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:44:50,232 INFO [uvicorn.access] 127.0.0.1:60248 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:44:50,261 INFO [uvicorn.access] 127.0.0.1:60274 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:44:50,267 INFO [uvicorn.access] 127.0.0.1:60234 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:44:50,307 INFO [uvicorn.access] 127.0.0.1:60278 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:44:50,587 INFO [uvicorn.access] 127.0.0.1:60278 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:47:12,618 INFO [uvicorn.access] 127.0.0.1:39602 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:47:12,620 INFO [uvicorn.access] 127.0.0.1:39606 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:47:12,674 INFO [uvicorn.access] 127.0.0.1:39588 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:48:05,952 INFO [uvicorn.access] 127.0.0.1:39174 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:48:05,972 INFO [uvicorn.access] 127.0.0.1:39184 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:48:06,126 INFO [uvicorn.access] 127.0.0.1:39184 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:50:45,512 INFO [uvicorn.error] Shutting down
+2027-01-02 13:50:45,512 INFO [uvicorn.error] Shutting down
+2027-01-02 13:50:45,615 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:50:45,615 INFO [uvicorn.error] Waiting for application shutdown.
+2027-01-02 13:50:45,616 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:50:45,616 INFO [uvicorn.error] Application shutdown complete.
+2027-01-02 13:50:45,617 INFO [uvicorn.error] Finished server process [29891]
+2027-01-02 13:50:45,617 INFO [uvicorn.error] Finished server process [29891]
+2027-01-02 13:50:47,821 INFO [uvicorn.error] Started server process [37418]
+2027-01-02 13:50:47,821 INFO [uvicorn.error] Started server process [37418]
+2027-01-02 13:50:47,822 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:50:47,822 INFO [uvicorn.error] Waiting for application startup.
+2027-01-02 13:50:47,832 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:50:47,832 INFO [uvicorn.error] Application startup complete.
+2027-01-02 13:55:33,910 INFO [uvicorn.access] 127.0.0.1:50568 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:55:33,910 INFO [uvicorn.access] 127.0.0.1:50570 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:55:33,911 INFO [uvicorn.access] 127.0.0.1:50586 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:55:34,408 INFO [uvicorn.access] 127.0.0.1:50570 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:55:34,409 INFO [uvicorn.access] 127.0.0.1:50568 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:55:34,467 INFO [uvicorn.access] 127.0.0.1:50600 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:55:34,708 INFO [uvicorn.access] 127.0.0.1:50600 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:55:34,724 INFO [uvicorn.access] 127.0.0.1:50568 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:55:38,928 INFO [uvicorn.access] 127.0.0.1:50568 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 13:55:38,999 INFO [uvicorn.access] 127.0.0.1:50600 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 13:55:45,002 INFO [uvicorn.access] 127.0.0.1:60992 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 13:55:45,047 INFO [uvicorn.access] 127.0.0.1:60994 - "GET /api/v1/crm/audit-logs?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 13:56:04,514 INFO [uvicorn.access] 127.0.0.1:44512 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:56:34,549 INFO [uvicorn.access] 127.0.0.1:59004 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:56:55,973 INFO [uvicorn.access] 127.0.0.1:50402 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 13:56:56,016 INFO [uvicorn.access] 127.0.0.1:50412 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 13:56:56,126 INFO [uvicorn.access] 127.0.0.1:50402 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:56:56,216 INFO [uvicorn.access] 127.0.0.1:50418 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:56:56,228 INFO [uvicorn.access] 127.0.0.1:50430 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:56:56,306 INFO [uvicorn.access] 127.0.0.1:50412 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:56:56,338 INFO [uvicorn.access] 127.0.0.1:50414 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:56:56,347 INFO [uvicorn.access] 127.0.0.1:50424 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:56:56,369 INFO [uvicorn.access] 127.0.0.1:50402 - "GET /api/v1/crm/audit-logs?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 13:56:56,486 INFO [uvicorn.access] 127.0.0.1:50418 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:56:56,803 INFO [uvicorn.access] 127.0.0.1:50418 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:57:20,817 INFO [uvicorn.access] 127.0.0.1:43698 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 13:57:21,018 INFO [uvicorn.access] 127.0.0.1:43698 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:57:24,916 INFO [uvicorn.access] 127.0.0.1:43700 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:57:24,920 INFO [uvicorn.access] 127.0.0.1:43710 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:57:24,971 INFO [uvicorn.access] 127.0.0.1:43698 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:57:25,191 INFO [uvicorn.access] 127.0.0.1:43698 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 13:57:55,017 INFO [uvicorn.access] 127.0.0.1:37958 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:57:55,383 INFO [uvicorn.access] 127.0.0.1:37958 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 13:58:17,229 INFO [uvicorn.access] 127.0.0.1:53968 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:58:17,229 INFO [uvicorn.access] 127.0.0.1:53954 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:58:20,647 INFO [uvicorn.access] 127.0.0.1:53954 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:58:20,736 INFO [uvicorn.access] 127.0.0.1:53968 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 13:58:28,752 INFO [uvicorn.access] 127.0.0.1:36056 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 13:58:39,777 INFO [uvicorn.access] 127.0.0.1:38632 - "OPTIONS /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 13:58:39,778 INFO [uvicorn.access] 127.0.0.1:38640 - "OPTIONS /api/v1/roles HTTP/1.1" 200
+2027-01-02 13:58:39,778 INFO [uvicorn.access] 127.0.0.1:38652 - "OPTIONS /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 13:58:39,780 INFO [uvicorn.access] 127.0.0.1:38662 - "OPTIONS /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 13:58:40,157 INFO [uvicorn.access] 127.0.0.1:38632 - "GET /api/v1/roles HTTP/1.1" 200
+2027-01-02 13:58:40,200 INFO [uvicorn.access] 127.0.0.1:38640 - "GET /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 13:58:40,210 INFO [uvicorn.access] 127.0.0.1:38662 - "GET /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 13:58:55,006 INFO [uvicorn.access] 127.0.0.1:57958 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 13:58:55,008 INFO [uvicorn.access] 127.0.0.1:57954 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 13:58:55,032 INFO [uvicorn.access] 127.0.0.1:57968 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 13:58:55,093 INFO [uvicorn.access] 127.0.0.1:57948 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:58:55,180 INFO [uvicorn.access] 127.0.0.1:57994 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 13:59:25,311 INFO [uvicorn.access] 127.0.0.1:55480 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 13:59:55,365 INFO [uvicorn.access] 127.0.0.1:45182 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:00:25,403 INFO [uvicorn.access] 127.0.0.1:33802 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:00:55,441 INFO [uvicorn.access] 127.0.0.1:49048 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:01:25,486 INFO [uvicorn.access] 127.0.0.1:51424 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:01:55,521 INFO [uvicorn.access] 127.0.0.1:35962 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:02:25,586 INFO [uvicorn.access] 127.0.0.1:53792 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:02:55,629 INFO [uvicorn.access] 127.0.0.1:42630 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:03:25,666 INFO [uvicorn.access] 127.0.0.1:39130 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:04:03,016 INFO [uvicorn.access] 127.0.0.1:41192 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:04:06,370 INFO [uvicorn.access] 127.0.0.1:41192 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:04:10,512 INFO [uvicorn.access] 127.0.0.1:41192 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=24 HTTP/1.1" 200
+2027-01-02 14:04:10,545 INFO [uvicorn.access] 127.0.0.1:42742 - "GET /api/v1/crm/audit-logs?page=1&page_size=24 HTTP/1.1" 200
+2027-01-02 14:04:12,389 INFO [uvicorn.access] 127.0.0.1:42742 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=1 HTTP/1.1" 200
+2027-01-02 14:04:12,411 INFO [uvicorn.access] 127.0.0.1:41192 - "GET /api/v1/crm/audit-logs?page=1&page_size=1 HTTP/1.1" 200
+2027-01-02 14:04:33,088 INFO [uvicorn.access] 127.0.0.1:47612 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:05:03,129 INFO [uvicorn.access] 127.0.0.1:52552 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:06:39,593 INFO [uvicorn.access] 127.0.0.1:39802 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:06:39,670 INFO [uvicorn.access] 127.0.0.1:39812 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:07:09,994 INFO [uvicorn.access] 127.0.0.1:47644 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:07:40,030 INFO [uvicorn.access] 127.0.0.1:54344 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:13:06,398 INFO [uvicorn.access] 127.0.0.1:42492 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:13:07,540 INFO [uvicorn.access] 127.0.0.1:42492 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:13:07,541 INFO [uvicorn.access] 127.0.0.1:42498 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:13:07,542 INFO [uvicorn.access] 127.0.0.1:42502 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:13:07,576 INFO [uvicorn.access] 127.0.0.1:42498 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:13:07,584 INFO [uvicorn.access] 127.0.0.1:42518 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:13:07,595 INFO [uvicorn.access] 127.0.0.1:42492 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:13:10,189 INFO [uvicorn.access] 127.0.0.1:42492 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:13:10,189 INFO [uvicorn.access] 127.0.0.1:42518 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:13:10,248 INFO [uvicorn.access] 127.0.0.1:42492 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:13:10,442 INFO [uvicorn.access] 127.0.0.1:42518 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:13:14,103 INFO [uvicorn.access] 127.0.0.1:42492 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:13:14,110 INFO [uvicorn.access] 127.0.0.1:42526 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:13:14,138 INFO [uvicorn.access] 127.0.0.1:42518 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:13:14,225 INFO [uvicorn.access] 127.0.0.1:42518 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:13:56,441 INFO [uvicorn.access] 127.0.0.1:50420 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:14:26,483 INFO [uvicorn.access] 127.0.0.1:38106 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:14:42,163 INFO [uvicorn.access] 127.0.0.1:39470 - "OPTIONS /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 14:14:42,304 INFO [uvicorn.access] 127.0.0.1:39478 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 14:14:42,380 INFO [uvicorn.access] 127.0.0.1:39478 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:14:42,402 INFO [uvicorn.access] 127.0.0.1:39496 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:14:42,406 INFO [uvicorn.access] 127.0.0.1:39510 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:14:42,469 INFO [uvicorn.access] 127.0.0.1:39482 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:14:42,492 INFO [uvicorn.access] 127.0.0.1:39524 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:14:42,505 INFO [uvicorn.access] 127.0.0.1:39470 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:14:42,705 INFO [uvicorn.access] 127.0.0.1:39470 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:14:49,506 INFO [uvicorn.access] 127.0.0.1:55686 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:14:49,532 INFO [uvicorn.access] 127.0.0.1:55702 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:15:12,812 INFO [uvicorn.access] 127.0.0.1:41440 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:15:26,252 INFO [uvicorn.access] 127.0.0.1:41042 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:15:26,396 INFO [uvicorn.access] 127.0.0.1:41042 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:15:30,249 INFO [uvicorn.access] 127.0.0.1:41042 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:15:30,344 INFO [uvicorn.access] 127.0.0.1:41054 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:15:33,357 INFO [uvicorn.access] 127.0.0.1:41054 - "OPTIONS /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:15:33,454 INFO [uvicorn.access] 127.0.0.1:41042 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:15:37,386 INFO [uvicorn.access] 127.0.0.1:41054 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:15:37,421 INFO [uvicorn.access] 127.0.0.1:47380 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:15:37,422 INFO [uvicorn.access] 127.0.0.1:47374 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:15:37,457 INFO [uvicorn.access] 127.0.0.1:41042 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:15:37,540 INFO [uvicorn.access] 127.0.0.1:41042 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:15:37,549 INFO [uvicorn.access] 127.0.0.1:47374 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:15:58,496 INFO [uvicorn.access] 127.0.0.1:34318 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:16:22,392 INFO [uvicorn.access] 127.0.0.1:49924 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:16:28,437 INFO [uvicorn.access] 127.0.0.1:51168 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:16:28,438 INFO [uvicorn.access] 127.0.0.1:51158 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:16:30,559 INFO [uvicorn.access] 127.0.0.1:51158 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:17:01,514 INFO [uvicorn.access] 127.0.0.1:44876 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:17:01,547 INFO [uvicorn.access] 127.0.0.1:44880 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:17:31,580 INFO [uvicorn.access] 127.0.0.1:40750 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:18:01,613 INFO [uvicorn.access] 127.0.0.1:36006 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:18:05,897 INFO [uvicorn.access] 127.0.0.1:36006 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:18:05,899 INFO [uvicorn.access] 127.0.0.1:49024 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 14:18:05,900 INFO [uvicorn.access] 127.0.0.1:49028 - "OPTIONS /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 14:18:05,900 INFO [uvicorn.access] 127.0.0.1:49030 - "OPTIONS /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:18:05,901 INFO [uvicorn.access] 127.0.0.1:49038 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:18:05,901 INFO [uvicorn.access] 127.0.0.1:49040 - "OPTIONS /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:18:06,026 INFO [uvicorn.access] 127.0.0.1:49028 - "GET /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 14:18:06,057 INFO [uvicorn.access] 127.0.0.1:49024 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 14:18:06,063 INFO [uvicorn.access] 127.0.0.1:49038 - "GET /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:18:06,072 INFO [uvicorn.access] 127.0.0.1:49040 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:18:20,671 INFO [uvicorn.access] 127.0.0.1:42772 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:18:37,563 INFO [uvicorn.access] 127.0.0.1:37630 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 14:18:37,625 INFO [uvicorn.access] 127.0.0.1:37630 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:18:37,632 INFO [uvicorn.access] 127.0.0.1:37668 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:18:37,650 INFO [uvicorn.access] 127.0.0.1:37662 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:18:37,704 INFO [uvicorn.access] 127.0.0.1:37672 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:18:37,726 INFO [uvicorn.access] 127.0.0.1:37646 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:18:37,728 INFO [uvicorn.access] 127.0.0.1:37644 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:18:37,801 INFO [uvicorn.access] 127.0.0.1:37646 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:18:42,483 INFO [uvicorn.access] 127.0.0.1:37672 - "GET /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 14:18:42,497 INFO [uvicorn.access] 127.0.0.1:37644 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 14:18:42,541 INFO [uvicorn.access] 127.0.0.1:37668 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:18:42,545 INFO [uvicorn.access] 127.0.0.1:37630 - "GET /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:18:48,988 INFO [uvicorn.access] 127.0.0.1:33266 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:18:59,664 INFO [uvicorn.access] 127.0.0.1:57280 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 14:18:59,754 INFO [uvicorn.access] 127.0.0.1:57280 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:18:59,802 INFO [uvicorn.access] 127.0.0.1:57314 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:18:59,804 INFO [uvicorn.access] 127.0.0.1:57304 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:18:59,809 INFO [uvicorn.access] 127.0.0.1:57308 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:19:00,749 INFO [uvicorn.access] 127.0.0.1:57282 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:19:00,755 INFO [uvicorn.access] 127.0.0.1:57298 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:19:00,829 INFO [uvicorn.access] 127.0.0.1:57298 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:19:06,791 INFO [uvicorn.access] 127.0.0.1:59566 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 14:19:06,869 INFO [uvicorn.access] 127.0.0.1:59566 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:19:06,912 INFO [uvicorn.access] 127.0.0.1:59628 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:19:06,964 INFO [uvicorn.access] 127.0.0.1:59604 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:19:06,976 INFO [uvicorn.access] 127.0.0.1:59588 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:19:06,989 INFO [uvicorn.access] 127.0.0.1:59612 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:19:06,998 INFO [uvicorn.access] 127.0.0.1:59576 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:19:07,075 INFO [uvicorn.access] 127.0.0.1:59576 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:19:11,558 INFO [uvicorn.access] 127.0.0.1:59612 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 14:19:11,564 INFO [uvicorn.access] 127.0.0.1:59588 - "GET /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 14:19:11,598 INFO [uvicorn.access] 127.0.0.1:59566 - "GET /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:19:11,617 INFO [uvicorn.access] 127.0.0.1:59628 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:19:37,289 INFO [uvicorn.access] 127.0.0.1:36106 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:19:40,402 INFO [uvicorn.access] 127.0.0.1:36106 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:19:44,466 INFO [uvicorn.access] 127.0.0.1:36106 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:20:10,438 INFO [uvicorn.access] 127.0.0.1:42428 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:20:38,142 INFO [uvicorn.access] 127.0.0.1:57416 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:20:38,161 INFO [uvicorn.access] 127.0.0.1:57426 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:20:38,321 INFO [uvicorn.access] 127.0.0.1:57426 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:20:41,706 INFO [uvicorn.access] 127.0.0.1:57426 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:20:44,376 INFO [uvicorn.access] 127.0.0.1:57452 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:20:44,379 INFO [uvicorn.access] 127.0.0.1:57460 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:20:44,424 INFO [uvicorn.access] 127.0.0.1:57426 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:20:44,511 INFO [uvicorn.access] 127.0.0.1:57426 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:21:13,186 INFO [uvicorn.access] 127.0.0.1:34694 - "PATCH /api/v1/crm/organizations/bulk HTTP/1.1" 200
+2027-01-02 14:21:13,274 INFO [uvicorn.access] 127.0.0.1:34710 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:21:13,278 INFO [uvicorn.access] 127.0.0.1:34694 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:21:13,279 INFO [uvicorn.access] 127.0.0.1:34728 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:21:13,322 INFO [uvicorn.access] 127.0.0.1:34726 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:21:13,338 INFO [uvicorn.access] 127.0.0.1:34698 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:21:13,346 INFO [uvicorn.access] 127.0.0.1:34696 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:21:13,443 INFO [uvicorn.access] 127.0.0.1:34696 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:21:28,377 INFO [uvicorn.access] 127.0.0.1:45662 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:21:43,678 INFO [uvicorn.access] 127.0.0.1:42754 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:22:13,712 INFO [uvicorn.access] 127.0.0.1:52764 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:22:48,249 INFO [uvicorn.access] 127.0.0.1:53910 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:22:53,377 INFO [uvicorn.access] 127.0.0.1:53918 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:22:53,378 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:22:53,379 INFO [uvicorn.access] 127.0.0.1:53938 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:22:53,380 INFO [uvicorn.access] 127.0.0.1:53940 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:53,388 INFO [uvicorn.access] 127.0.0.1:53918 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:22:53,391 INFO [uvicorn.access] 127.0.0.1:53958 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:22:53,392 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:53,475 INFO [uvicorn.access] 127.0.0.1:53918 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:53,481 INFO [uvicorn.access] 127.0.0.1:53940 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:22:53,579 INFO [uvicorn.access] 127.0.0.1:53976 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:22:53,584 INFO [uvicorn.access] 127.0.0.1:53938 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:22:53,597 INFO [uvicorn.access] 127.0.0.1:53964 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:53,612 INFO [uvicorn.access] 127.0.0.1:53958 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:22:53,621 INFO [uvicorn.access] 127.0.0.1:53926 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:22:54,264 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:22:54,265 INFO [uvicorn.access] 127.0.0.1:53958 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:54,269 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:54,354 INFO [uvicorn.access] 127.0.0.1:53958 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:22:54,358 INFO [uvicorn.access] 127.0.0.1:53926 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:55,054 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:22:55,054 INFO [uvicorn.access] 127.0.0.1:53958 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:55,058 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:55,158 INFO [uvicorn.access] 127.0.0.1:53926 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:22:55,161 INFO [uvicorn.access] 127.0.0.1:53958 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:22:55,901 INFO [uvicorn.access] 127.0.0.1:53958 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:22:55,902 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:22:55,906 INFO [uvicorn.access] 127.0.0.1:39644 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:22:55,907 INFO [uvicorn.access] 127.0.0.1:39654 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:22:55,950 INFO [uvicorn.access] 127.0.0.1:39644 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:22:55,953 INFO [uvicorn.access] 127.0.0.1:53926 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:22:56,857 INFO [uvicorn.access] 127.0.0.1:53926 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:22:56,858 INFO [uvicorn.access] 127.0.0.1:39644 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:22:56,862 INFO [uvicorn.access] 127.0.0.1:53958 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:22:56,898 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:22:56,899 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:22:56,915 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:22:56,922 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:22:56,923 INFO [uvicorn.access] 127.0.0.1:53958 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:22:56,929 INFO [uvicorn.access] 127.0.0.1:39644 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:23:17,950 INFO [uvicorn.access] 127.0.0.1:34978 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:23:19,152 INFO [uvicorn.access] 127.0.0.1:34978 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:23:19,868 INFO [uvicorn.access] 127.0.0.1:34992 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:23:19,886 INFO [uvicorn.access] 127.0.0.1:34996 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:23:19,891 INFO [uvicorn.access] 127.0.0.1:34988 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:23:19,917 INFO [uvicorn.access] 127.0.0.1:34978 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:23:51,688 INFO [uvicorn.access] 127.0.0.1:60270 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:24:32,437 INFO [uvicorn.access] 127.0.0.1:41440 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:24:45,077 INFO [uvicorn.access] 127.0.0.1:39104 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:24:52,768 INFO [uvicorn.access] 127.0.0.1:39122 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:24:52,768 INFO [uvicorn.access] 127.0.0.1:39116 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:24:54,547 INFO [uvicorn.access] 127.0.0.1:39116 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:24:55,704 INFO [uvicorn.access] 127.0.0.1:39116 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:25:04,317 INFO [uvicorn.access] 127.0.0.1:51830 - "OPTIONS /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:25:04,318 INFO [uvicorn.access] 127.0.0.1:51844 - "OPTIONS /api/v1/roles HTTP/1.1" 200
+2027-01-02 14:25:04,319 INFO [uvicorn.access] 127.0.0.1:51848 - "OPTIONS /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 14:25:04,321 INFO [uvicorn.access] 127.0.0.1:51864 - "OPTIONS /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:25:04,363 INFO [uvicorn.access] 127.0.0.1:51830 - "GET /api/v1/roles HTTP/1.1" 200
+2027-01-02 14:25:04,386 INFO [uvicorn.access] 127.0.0.1:51844 - "GET /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 14:25:04,396 INFO [uvicorn.access] 127.0.0.1:51864 - "GET /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:25:07,353 INFO [uvicorn.access] 127.0.0.1:51864 - "OPTIONS /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 14:25:07,353 INFO [uvicorn.access] 127.0.0.1:51844 - "OPTIONS /api/v1/permissions/catalog HTTP/1.1" 200
+2027-01-02 14:25:07,354 INFO [uvicorn.access] 127.0.0.1:51830 - "OPTIONS /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 14:25:07,384 INFO [uvicorn.access] 127.0.0.1:51864 - "GET /api/v1/permissions/catalog HTTP/1.1" 200
+2027-01-02 14:25:07,398 INFO [uvicorn.access] 127.0.0.1:51830 - "GET /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 14:26:58,490 INFO [uvicorn.access] 127.0.0.1:52862 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:26:58,525 INFO [uvicorn.access] 127.0.0.1:52890 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:26:58,530 INFO [uvicorn.access] 127.0.0.1:52868 - "GET /api/v1/roles HTTP/1.1" 200
+2027-01-02 14:26:58,534 INFO [uvicorn.access] 127.0.0.1:52878 - "GET /api/v1/users?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:26:58,537 INFO [uvicorn.access] 127.0.0.1:52876 - "GET /api/v1/tenants?limit=200 HTTP/1.1" 200
+2027-01-02 14:27:20,631 INFO [uvicorn.access] 127.0.0.1:43190 - "GET /api/v1/permissions/catalog HTTP/1.1" 200
+2027-01-02 14:27:20,646 INFO [uvicorn.access] 127.0.0.1:43204 - "GET /api/v1/users/1cba7645-9524-44f6-a733-702ea18ac104 HTTP/1.1" 200
+2027-01-02 14:27:34,062 INFO [uvicorn.access] 127.0.0.1:38252 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:27:34,063 INFO [uvicorn.access] 127.0.0.1:38256 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:27:34,109 INFO [uvicorn.access] 127.0.0.1:38252 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:27:34,109 INFO [uvicorn.access] 127.0.0.1:38268 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:27:34,207 INFO [uvicorn.access] 127.0.0.1:38252 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:27:35,692 INFO [uvicorn.access] 127.0.0.1:38252 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:27:35,693 INFO [uvicorn.access] 127.0.0.1:38268 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:27:35,693 INFO [uvicorn.access] 127.0.0.1:38256 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:27:35,717 INFO [uvicorn.access] 127.0.0.1:40688 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:27:35,718 INFO [uvicorn.access] 127.0.0.1:38268 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:27:35,724 INFO [uvicorn.access] 127.0.0.1:40686 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:27:35,738 INFO [uvicorn.access] 127.0.0.1:38252 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:28:06,527 INFO [uvicorn.access] 127.0.0.1:37236 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:28:11,978 INFO [uvicorn.access] 127.0.0.1:37252 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:28:12,079 INFO [uvicorn.access] 127.0.0.1:37252 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:28:18,351 INFO [uvicorn.access] 127.0.0.1:50216 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:28:18,361 INFO [uvicorn.access] 127.0.0.1:50222 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:28:18,387 INFO [uvicorn.access] 127.0.0.1:50214 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:28:18,472 INFO [uvicorn.access] 127.0.0.1:50214 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:28:21,662 INFO [uvicorn.access] 127.0.0.1:50214 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:28:21,693 INFO [uvicorn.access] 127.0.0.1:50222 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:28:48,427 INFO [uvicorn.access] 127.0.0.1:43410 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:29:01,536 INFO [uvicorn.access] 127.0.0.1:36286 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:29:06,160 INFO [uvicorn.access] 127.0.0.1:37942 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:29:06,252 INFO [uvicorn.access] 127.0.0.1:37942 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:29:07,703 INFO [uvicorn.access] 127.0.0.1:37956 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:29:07,704 INFO [uvicorn.access] 127.0.0.1:37972 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:29:07,704 INFO [uvicorn.access] 127.0.0.1:37942 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:29:09,450 INFO [uvicorn.access] 127.0.0.1:37942 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:29:09,470 INFO [uvicorn.access] 127.0.0.1:37972 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:29:39,538 INFO [uvicorn.access] 127.0.0.1:37714 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:31:32,883 INFO [uvicorn.access] 127.0.0.1:41600 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:31:33,636 INFO [uvicorn.access] 127.0.0.1:41600 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:31:36,483 INFO [uvicorn.access] 127.0.0.1:56362 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:31:36,592 INFO [uvicorn.access] 127.0.0.1:56362 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:31:38,632 INFO [uvicorn.access] 127.0.0.1:56384 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:31:38,651 INFO [uvicorn.access] 127.0.0.1:56368 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:31:38,684 INFO [uvicorn.access] 127.0.0.1:56362 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:31:38,692 INFO [uvicorn.access] 127.0.0.1:56388 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:31:38,764 INFO [uvicorn.access] 127.0.0.1:56388 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:32:04,983 INFO [uvicorn.access] 127.0.0.1:51164 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 401
+2027-01-02 14:32:17,161 ERROR [app.api.routes.auth] Failed to record login audit event
+Traceback (most recent call last):
+  File "/home/simon/EthioPost/backend/app/api/routes/auth.py", line 92, in _audit_login
+    action=AuditAction.LOGIN,
+           ^^^^^^^^^^^^^^^^^
+AttributeError: type object 'AuditAction' has no attribute 'LOGIN'
+2027-01-02 14:32:17,203 INFO [uvicorn.access] 127.0.0.1:53886 - "POST /api/v1/auth/login HTTP/1.1" 200
+2027-01-02 14:32:17,226 INFO [uvicorn.access] 127.0.0.1:53886 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:32:17,401 INFO [uvicorn.access] 127.0.0.1:53892 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:32:17,439 INFO [uvicorn.access] 127.0.0.1:53892 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:32:17,493 INFO [uvicorn.access] 127.0.0.1:53906 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:32:19,860 INFO [uvicorn.access] 127.0.0.1:53930 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:19,864 INFO [uvicorn.access] 127.0.0.1:53934 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:20,038 INFO [uvicorn.access] 127.0.0.1:53930 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:32:20,045 INFO [uvicorn.access] 127.0.0.1:53966 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:32:20,051 INFO [uvicorn.access] 127.0.0.1:53952 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:20,061 INFO [uvicorn.access] 127.0.0.1:53934 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:32:29,726 INFO [uvicorn.access] 127.0.0.1:33106 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:29,731 INFO [uvicorn.access] 127.0.0.1:33112 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:29,791 INFO [uvicorn.access] 127.0.0.1:33106 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:32:29,795 INFO [uvicorn.access] 127.0.0.1:33112 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:30,952 INFO [uvicorn.access] 127.0.0.1:33130 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:32:30,961 INFO [uvicorn.access] 127.0.0.1:33144 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:32:33,764 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:32:33,765 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:32:33,787 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:32:33,788 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:32:33,797 INFO [uvicorn.access] 127.0.0.1:33170 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:32:33,801 INFO [uvicorn.access] 127.0.0.1:33154 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:32:40,340 INFO [uvicorn.access] 127.0.0.1:49608 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:32:40,386 INFO [uvicorn.access] 127.0.0.1:49600 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:32:40,396 INFO [uvicorn.access] 127.0.0.1:49584 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:32:40,445 INFO [uvicorn.access] 127.0.0.1:49568 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:32:40,454 INFO [uvicorn.access] 127.0.0.1:49622 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:32:40,543 INFO [uvicorn.access] 127.0.0.1:49622 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:33:10,498 INFO [uvicorn.access] 127.0.0.1:45632 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:33:38,237 INFO [uvicorn.access] 127.0.0.1:60970 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:33:38,363 INFO [uvicorn.access] 127.0.0.1:60970 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:33:40,283 INFO [uvicorn.access] 127.0.0.1:60986 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:33:40,332 INFO [uvicorn.access] 127.0.0.1:32772 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:33:40,344 INFO [uvicorn.access] 127.0.0.1:60976 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:33:40,390 INFO [uvicorn.access] 127.0.0.1:60970 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:33:40,411 INFO [uvicorn.access] 127.0.0.1:32770 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:33:40,476 INFO [uvicorn.access] 127.0.0.1:32770 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:33:41,089 INFO [uvicorn.access] 127.0.0.1:32770 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:33:41,930 INFO [uvicorn.access] 127.0.0.1:32770 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:33:49,348 INFO [uvicorn.access] 127.0.0.1:39200 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:33:49,350 INFO [uvicorn.access] 127.0.0.1:39210 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:33:49,350 INFO [uvicorn.access] 127.0.0.1:39214 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:33:49,357 INFO [uvicorn.access] 127.0.0.1:39230 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:33:49,362 INFO [uvicorn.access] 127.0.0.1:39236 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:33:49,363 INFO [uvicorn.access] 127.0.0.1:39200 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:33:49,478 INFO [uvicorn.access] 127.0.0.1:39250 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:33:49,485 INFO [uvicorn.access] 127.0.0.1:39244 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:33:49,509 INFO [uvicorn.access] 127.0.0.1:39236 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:33:49,522 INFO [uvicorn.access] 127.0.0.1:39230 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:33:54,896 INFO [uvicorn.access] 127.0.0.1:39258 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:34:24,913 INFO [uvicorn.access] 127.0.0.1:55152 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:34:29,715 INFO [uvicorn.access] 127.0.0.1:55152 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:34:29,718 INFO [uvicorn.access] 127.0.0.1:47904 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 14:34:29,718 INFO [uvicorn.access] 127.0.0.1:47918 - "OPTIONS /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 14:34:29,719 INFO [uvicorn.access] 127.0.0.1:47932 - "OPTIONS /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:34:29,719 INFO [uvicorn.access] 127.0.0.1:47946 - "OPTIONS /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:34:29,719 INFO [uvicorn.access] 127.0.0.1:55152 - "OPTIONS /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:34:29,761 INFO [uvicorn.access] 127.0.0.1:47918 - "GET /api/v1/crm/actions?organization_id=189b94c5-f45b-4c72-ae42-f60015e28c8f&limit=50 HTTP/1.1" 200
+2027-01-02 14:34:29,790 INFO [uvicorn.access] 127.0.0.1:47904 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f/history HTTP/1.1" 200
+2027-01-02 14:34:29,834 INFO [uvicorn.access] 127.0.0.1:47946 - "GET /api/v1/audit-logs/CrmOrganization/189b94c5-f45b-4c72-ae42-f60015e28c8f?limit=50 HTTP/1.1" 200
+2027-01-02 14:34:29,836 INFO [uvicorn.access] 127.0.0.1:55152 - "GET /api/v1/crm/organizations/189b94c5-f45b-4c72-ae42-f60015e28c8f HTTP/1.1" 200
+2027-01-02 14:34:36,133 INFO [uvicorn.access] 127.0.0.1:36420 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:35:06,174 INFO [uvicorn.access] 127.0.0.1:35390 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:35:17,274 INFO [uvicorn.access] 127.0.0.1:58562 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:35:17,278 INFO [uvicorn.access] 127.0.0.1:58586 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:35:17,311 INFO [uvicorn.access] 127.0.0.1:58578 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:35:17,362 INFO [uvicorn.access] 127.0.0.1:58586 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:35:17,362 INFO [uvicorn.access] 127.0.0.1:58562 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:35:17,366 INFO [uvicorn.access] 127.0.0.1:58616 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:35:18,596 INFO [uvicorn.access] 127.0.0.1:58586 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:35:18,600 INFO [uvicorn.access] 127.0.0.1:58624 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:35:19,509 INFO [uvicorn.access] 127.0.0.1:58624 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:35:19,510 INFO [uvicorn.access] 127.0.0.1:58586 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:35:19,516 INFO [uvicorn.access] 127.0.0.1:58624 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:35:19,617 INFO [uvicorn.access] 127.0.0.1:58624 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:35:19,620 INFO [uvicorn.access] 127.0.0.1:58586 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:35:20,443 INFO [uvicorn.access] 127.0.0.1:58586 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:35:20,444 INFO [uvicorn.access] 127.0.0.1:58624 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:35:20,508 INFO [uvicorn.access] 127.0.0.1:58624 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:35:20,511 INFO [uvicorn.access] 127.0.0.1:58672 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:35:22,613 INFO [uvicorn.access] 127.0.0.1:58624 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:35:23,986 INFO [uvicorn.access] 127.0.0.1:58624 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:35:23,987 INFO [uvicorn.access] 127.0.0.1:58684 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:35:23,996 INFO [uvicorn.access] 127.0.0.1:58698 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:35:54,007 INFO [uvicorn.access] 127.0.0.1:55144 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:36:24,065 INFO [uvicorn.access] 127.0.0.1:34888 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:36:44,141 INFO [uvicorn.access] 127.0.0.1:50388 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:36:44,143 INFO [uvicorn.access] 127.0.0.1:50382 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:36:45,008 INFO [uvicorn.access] 127.0.0.1:50382 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:36:45,014 INFO [uvicorn.access] 127.0.0.1:50388 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:36:45,691 INFO [uvicorn.access] 127.0.0.1:50388 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:36:46,529 INFO [uvicorn.access] 127.0.0.1:50388 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:36:52,912 INFO [uvicorn.access] 127.0.0.1:60852 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:36:58,675 INFO [uvicorn.access] 127.0.0.1:59822 - "OPTIONS /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:36:58,676 INFO [uvicorn.access] 127.0.0.1:59836 - "OPTIONS /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:36:58,677 INFO [uvicorn.access] 127.0.0.1:59850 - "OPTIONS /api/v1/branches?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:36:58,677 INFO [uvicorn.access] 127.0.0.1:59858 - "OPTIONS /api/v1/branches?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 14:36:58,890 INFO [uvicorn.access] 127.0.0.1:59850 - "GET /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:36:58,914 INFO [uvicorn.access] 127.0.0.1:59822 - "GET /api/v1/branches?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 14:36:58,929 INFO [uvicorn.access] 127.0.0.1:59858 - "GET /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:36:58,948 INFO [uvicorn.access] 127.0.0.1:59836 - "GET /api/v1/branches?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:37:05,589 INFO [uvicorn.access] 127.0.0.1:43212 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:37:05,590 INFO [uvicorn.access] 127.0.0.1:43214 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:37:05,591 INFO [uvicorn.access] 127.0.0.1:43224 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:37:05,592 INFO [uvicorn.access] 127.0.0.1:43230 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:37:05,627 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:37:05,630 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:37:05,675 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:37:05,678 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:37:05,685 INFO [uvicorn.access] 127.0.0.1:43224 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:37:05,688 INFO [uvicorn.access] 127.0.0.1:43230 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:37:28,671 INFO [uvicorn.access] 127.0.0.1:51468 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:37:28,672 INFO [uvicorn.access] 127.0.0.1:51454 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:37:28,681 INFO [uvicorn.access] 127.0.0.1:51478 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:37:29,418 INFO [uvicorn.access] 127.0.0.1:51454 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:37:29,419 INFO [uvicorn.access] 127.0.0.1:51468 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:37:29,474 INFO [uvicorn.access] 127.0.0.1:51468 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:37:29,480 INFO [uvicorn.access] 127.0.0.1:51454 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:37:30,485 INFO [uvicorn.access] 127.0.0.1:51454 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:37:30,587 INFO [uvicorn.access] 127.0.0.1:51454 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:37:30,589 INFO [uvicorn.access] 127.0.0.1:51486 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:37:31,545 INFO [uvicorn.access] 127.0.0.1:51508 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:37:31,548 INFO [uvicorn.access] 127.0.0.1:51492 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:37:47,640 INFO [uvicorn.access] 127.0.0.1:42294 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:37:47,771 INFO [uvicorn.access] 127.0.0.1:42294 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:39:46,048 INFO [uvicorn.access] 127.0.0.1:43836 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:39:47,280 INFO [uvicorn.access] 127.0.0.1:43880 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:39:47,287 INFO [uvicorn.access] 127.0.0.1:43878 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:39:47,290 INFO [uvicorn.access] 127.0.0.1:43874 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:39:47,304 INFO [uvicorn.access] 127.0.0.1:43868 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:39:49,273 INFO [uvicorn.access] 127.0.0.1:43902 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:39:49,289 INFO [uvicorn.access] 127.0.0.1:43904 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:39:50,144 INFO [uvicorn.access] 127.0.0.1:43920 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:39:50,148 INFO [uvicorn.access] 127.0.0.1:43924 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:39:51,938 INFO [uvicorn.access] 127.0.0.1:43930 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:39:51,939 INFO [uvicorn.access] 127.0.0.1:43932 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:40:39,540 INFO [uvicorn.access] 127.0.0.1:56010 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:40:41,588 INFO [uvicorn.access] 127.0.0.1:56010 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:40:41,621 INFO [uvicorn.access] 127.0.0.1:56012 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:40:42,273 INFO [uvicorn.access] 127.0.0.1:56012 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:40:42,274 INFO [uvicorn.access] 127.0.0.1:56010 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:40:42,278 INFO [uvicorn.access] 127.0.0.1:56020 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:40:42,320 INFO [uvicorn.access] 127.0.0.1:56028 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:40:42,336 INFO [uvicorn.access] 127.0.0.1:56010 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:40:42,350 INFO [uvicorn.access] 127.0.0.1:56052 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:40:42,365 INFO [uvicorn.access] 127.0.0.1:56012 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:40:42,372 INFO [uvicorn.access] 127.0.0.1:56040 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:41:12,564 INFO [uvicorn.access] 127.0.0.1:38148 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:41:21,250 INFO [uvicorn.access] 127.0.0.1:45236 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:41:21,252 INFO [uvicorn.access] 127.0.0.1:45222 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:41:24,025 INFO [uvicorn.access] 127.0.0.1:45222 - "OPTIONS /api/v1/dashboard/overview?date_from=2027-01-01&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:41:24,086 INFO [uvicorn.access] 127.0.0.1:45236 - "GET /api/v1/dashboard/overview?date_from=2027-01-01&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:41:25,063 INFO [uvicorn.access] 127.0.0.1:45236 - "OPTIONS /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:41:25,153 INFO [uvicorn.access] 127.0.0.1:45222 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:42:36,568 INFO [uvicorn.access] 127.0.0.1:56388 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:43:10,204 INFO [uvicorn.access] 127.0.0.1:52594 - "OPTIONS /api/v1/agents?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:43:10,205 INFO [uvicorn.access] 127.0.0.1:52596 - "OPTIONS /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:43:10,206 INFO [uvicorn.access] 127.0.0.1:52602 - "OPTIONS /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:43:10,206 INFO [uvicorn.access] 127.0.0.1:52604 - "OPTIONS /api/v1/agents?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:43:10,207 INFO [uvicorn.access] 127.0.0.1:52606 - "OPTIONS /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:43:10,208 INFO [uvicorn.access] 127.0.0.1:52618 - "OPTIONS /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:43:10,323 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:43:10,372 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:43:10,371 INFO [uvicorn.access] 127.0.0.1:52604 - "GET /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:43:10,473 INFO [uvicorn.access] 127.0.0.1:52594 - "GET /api/v1/agents?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:43:10,514 INFO [uvicorn.access] 127.0.0.1:52602 - "GET /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:49:49,055 INFO [uvicorn.access] 127.0.0.1:56542 - "OPTIONS /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:49:49,058 INFO [uvicorn.access] 127.0.0.1:56556 - "OPTIONS /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:49:49,059 INFO [uvicorn.access] 127.0.0.1:56568 - "OPTIONS /api/v1/dashboard/summary?currency=ETB HTTP/1.1" 200
+2027-01-02 14:49:49,159 INFO [uvicorn.access] 127.0.0.1:56580 - "GET /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:49:49,176 INFO [uvicorn.access] 127.0.0.1:56542 - "GET /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:49:49,332 INFO [uvicorn.access] 127.0.0.1:56556 - "GET /api/v1/dashboard/summary?currency=ETB HTTP/1.1" 200
+2027-01-02 14:49:59,198 INFO [uvicorn.access] 127.0.0.1:42282 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:49:59,203 INFO [uvicorn.access] 127.0.0.1:42298 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:50:07,676 INFO [uvicorn.access] 127.0.0.1:56840 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:50:07,676 INFO [uvicorn.access] 127.0.0.1:56850 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:50:07,677 INFO [uvicorn.access] 127.0.0.1:56860 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:50:07,706 INFO [uvicorn.access] 127.0.0.1:56870 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:50:07,716 INFO [uvicorn.access] 127.0.0.1:56840 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:50:07,763 INFO [uvicorn.access] 127.0.0.1:56828 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:50:07,767 INFO [uvicorn.access] 127.0.0.1:56850 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:50:07,834 INFO [uvicorn.access] 127.0.0.1:56850 - "OPTIONS /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:50:07,844 INFO [uvicorn.access] 127.0.0.1:56828 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:50:11,388 INFO [uvicorn.access] 127.0.0.1:56828 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:50:36,471 INFO [uvicorn.access] 127.0.0.1:50394 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:50:41,403 INFO [uvicorn.access] 127.0.0.1:50394 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:51:11,420 INFO [uvicorn.access] 127.0.0.1:35326 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:51:11,485 INFO [uvicorn.access] 127.0.0.1:35330 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:51:17,691 INFO [uvicorn.access] 127.0.0.1:36820 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:17,692 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:51:17,692 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:17,692 INFO [uvicorn.access] 127.0.0.1:36860 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:17,696 INFO [uvicorn.access] 127.0.0.1:36864 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:17,697 INFO [uvicorn.access] 127.0.0.1:36820 - "OPTIONS /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:51:17,698 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:17,698 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:17,855 INFO [uvicorn.access] 127.0.0.1:36832 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:17,860 INFO [uvicorn.access] 127.0.0.1:36874 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:17,861 INFO [uvicorn.access] 127.0.0.1:36878 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:17,864 INFO [uvicorn.access] 127.0.0.1:36848 - "GET /api/v1/analytics/filters HTTP/1.1" 200
+2027-01-02 14:51:21,589 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-27&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:21,590 INFO [uvicorn.access] 127.0.0.1:36878 - "OPTIONS /api/v1/data/transactions?date_from=2026-12-27&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:21,621 INFO [uvicorn.access] 127.0.0.1:36848 - "GET /api/v1/data/transactions?date_from=2026-12-27&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:21,624 INFO [uvicorn.access] 127.0.0.1:36874 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-27&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:22,729 INFO [uvicorn.access] 127.0.0.1:36874 - "OPTIONS /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:22,730 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:22,735 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:22,817 INFO [uvicorn.access] 127.0.0.1:36832 - "GET /api/v1/data/registrations?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=reg_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:22,820 INFO [uvicorn.access] 127.0.0.1:36848 - "GET /api/v1/analytics/registrations/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:23,967 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:23,968 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:23,974 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:24,081 INFO [uvicorn.access] 127.0.0.1:36832 - "GET /api/v1/analytics/upgrades/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:51:24,086 INFO [uvicorn.access] 127.0.0.1:36848 - "GET /api/v1/data/upgrades?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=upgrade_date&order=desc HTTP/1.1" 200
+2027-01-02 14:51:25,252 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:51:25,253 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:51:25,257 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:51:25,307 INFO [uvicorn.access] 127.0.0.1:36848 - "GET /api/v1/imports?limit=500 HTTP/1.1" 200
+2027-01-02 14:51:25,310 INFO [uvicorn.access] 127.0.0.1:36832 - "GET /api/v1/fsps HTTP/1.1" 200
+2027-01-02 14:51:28,199 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:51:28,200 INFO [uvicorn.access] 127.0.0.1:36848 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:51:28,204 INFO [uvicorn.access] 127.0.0.1:36832 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:51:28,267 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:51:28,274 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:51:28,301 INFO [uvicorn.access] 127.0.0.1:36848 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:51:28,302 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:51:28,319 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:51:28,332 INFO [uvicorn.access] 127.0.0.1:36832 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:51:33,687 INFO [uvicorn.access] 127.0.0.1:54104 - "OPTIONS /api/v1/branches?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:51:33,688 INFO [uvicorn.access] 127.0.0.1:54110 - "OPTIONS /api/v1/branches?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 14:51:33,751 INFO [uvicorn.access] 127.0.0.1:54094 - "GET /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:51:33,763 INFO [uvicorn.access] 127.0.0.1:54086 - "GET /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:51:33,768 INFO [uvicorn.access] 127.0.0.1:54104 - "GET /api/v1/branches?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 14:51:33,789 INFO [uvicorn.access] 127.0.0.1:54122 - "GET /api/v1/branches?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:51:39,051 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:51:39,117 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:51:39,132 INFO [uvicorn.access] 127.0.0.1:56506 - "GET /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:39,139 INFO [uvicorn.access] 127.0.0.1:56526 - "GET /api/v1/agents?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:39,234 INFO [uvicorn.access] 127.0.0.1:56520 - "GET /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:51:43,575 INFO [uvicorn.access] 127.0.0.1:56520 - "OPTIONS /api/v1/fsps?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:43,624 INFO [uvicorn.access] 127.0.0.1:56526 - "GET /api/v1/fsps?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:48,153 INFO [uvicorn.access] 127.0.0.1:56526 - "OPTIONS /api/v1/service-types?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:48,230 INFO [uvicorn.access] 127.0.0.1:49366 - "GET /api/v1/service-types?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:53,004 INFO [uvicorn.access] 127.0.0.1:49366 - "OPTIONS /api/v1/commission-rules?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:53,010 INFO [uvicorn.access] 127.0.0.1:49366 - "OPTIONS /api/v1/service-types?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:53,010 INFO [uvicorn.access] 127.0.0.1:49392 - "OPTIONS /api/v1/service-types?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:53,117 INFO [uvicorn.access] 127.0.0.1:49366 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:53,137 INFO [uvicorn.access] 127.0.0.1:49392 - "GET /api/v1/service-types?limit=200 HTTP/1.1" 200
+2027-01-02 14:51:53,168 INFO [uvicorn.access] 127.0.0.1:49406 - "GET /api/v1/commission-rules?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:58,167 INFO [uvicorn.access] 127.0.0.1:49406 - "OPTIONS /api/v1/commission-rates?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:51:58,270 INFO [uvicorn.access] 127.0.0.1:47676 - "GET /api/v1/commission-rates?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:52:02,875 INFO [uvicorn.access] 127.0.0.1:47676 - "OPTIONS /api/v1/service-type-targets?skip=0&limit=200&status=active HTTP/1.1" 200
+2027-01-02 14:52:02,877 INFO [uvicorn.access] 127.0.0.1:47678 - "OPTIONS /api/v1/service-type-targets?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:52:02,879 INFO [uvicorn.access] 127.0.0.1:47676 - "OPTIONS /api/v1/service-type-targets?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:52:03,098 INFO [uvicorn.access] 127.0.0.1:47704 - "GET /api/v1/service-type-targets?skip=0&limit=200&status=active HTTP/1.1" 200
+2027-01-02 14:52:03,100 INFO [uvicorn.access] 127.0.0.1:47676 - "GET /api/v1/service-type-targets?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:52:03,127 INFO [uvicorn.access] 127.0.0.1:47676 - "OPTIONS /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/performance?metric=amount HTTP/1.1" 200
+2027-01-02 14:52:03,207 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:52:03,207 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:52:03,219 INFO [uvicorn.access] 127.0.0.1:47704 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/performance?metric=amount HTTP/1.1" 200
+2027-01-02 14:53:27,496 INFO [uvicorn.access] 127.0.0.1:59286 - "OPTIONS /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/periods HTTP/1.1" 200
+2027-01-02 14:53:27,497 INFO [uvicorn.access] 127.0.0.1:59296 - "OPTIONS /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8 HTTP/1.1" 200
+2027-01-02 14:53:27,497 INFO [uvicorn.access] 127.0.0.1:59298 - "OPTIONS /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/periods HTTP/1.1" 200
+2027-01-02 14:53:27,497 INFO [uvicorn.access] 127.0.0.1:59304 - "OPTIONS /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8 HTTP/1.1" 200
+2027-01-02 14:53:27,571 INFO [uvicorn.access] 127.0.0.1:59298 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/periods HTTP/1.1" 200
+2027-01-02 14:53:27,596 INFO [app.api.routes.service_type_targets] target detail: {"id":"c1759761-4e77-43a8-b2be-a66a848094e8","name":"Sim Card Distribution Nov-26 to Jun-27","start_date":"2026-11-01","end_date":"2027-06-30","target_value":"1746040.00","status":"active","created_at":"2027-01-02T12:28:52.432395+03:00","updated_at":"2027-01-02T12:28:52.432395+03:00","service_types":[{"id":"729976ae-d1dc-412e-96f8-a5903933d351","code":"SIM_DISTRIBUTION","name":"SIM Distribution"}],"allocated_value":"0","unallocated_value":"1746040.00","allocated_percent":"0.00","unallocated_percent":"100.00","district_targets":[],"audit":{"created_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"},"updated_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"}}}
+2027-01-02 14:53:27,599 INFO [app.api.routes.service_type_targets] target detail: {"id":"c1759761-4e77-43a8-b2be-a66a848094e8","name":"Sim Card Distribution Nov-26 to Jun-27","start_date":"2026-11-01","end_date":"2027-06-30","target_value":"1746040.00","status":"active","created_at":"2027-01-02T12:28:52.432395+03:00","updated_at":"2027-01-02T12:28:52.432395+03:00","service_types":[{"id":"729976ae-d1dc-412e-96f8-a5903933d351","code":"SIM_DISTRIBUTION","name":"SIM Distribution"}],"allocated_value":"0","unallocated_value":"1746040.00","allocated_percent":"0.00","unallocated_percent":"100.00","district_targets":[],"audit":{"created_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"},"updated_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"}}}
+2027-01-02 14:53:27,598 INFO [uvicorn.access] 127.0.0.1:59304 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8 HTTP/1.1" 200
+2027-01-02 14:53:45,586 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:53:45,586 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:53:45,588 INFO [uvicorn.access] 127.0.0.1:45878 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/performance?metric=amount HTTP/1.1" 200
+2027-01-02 14:53:50,668 INFO [uvicorn.access] 127.0.0.1:45888 - "OPTIONS /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/districts HTTP/1.1" 200
+2027-01-02 14:53:50,691 INFO [uvicorn.access] 127.0.0.1:45892 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/districts HTTP/1.1" 200
+2027-01-02 14:54:36,500 INFO [uvicorn.access] 127.0.0.1:58394 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:54:36,653 INFO [uvicorn.access] 127.0.0.1:58394 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:54:37,695 INFO [uvicorn.access] 127.0.0.1:58394 - "OPTIONS /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:54:37,727 INFO [uvicorn.access] 127.0.0.1:58424 - "GET /api/v1/crm/overview HTTP/1.1" 200
+2027-01-02 14:54:38,408 INFO [uvicorn.access] 127.0.0.1:58424 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:54:38,409 INFO [uvicorn.access] 127.0.0.1:58394 - "OPTIONS /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:54:38,410 INFO [uvicorn.access] 127.0.0.1:58428 - "OPTIONS /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:54:38,454 INFO [uvicorn.access] 127.0.0.1:58424 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:54:38,462 INFO [uvicorn.access] 127.0.0.1:58394 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:54:38,476 INFO [uvicorn.access] 127.0.0.1:58434 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:54:38,486 INFO [uvicorn.access] 127.0.0.1:58430 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:54:59,239 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:54:59,239 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:54:59,324 INFO [app.api.routes.service_type_targets] target detail: {"id":"c1759761-4e77-43a8-b2be-a66a848094e8","name":"Sim Card Distribution Nov-26 to Jun-27","start_date":"2026-11-01","end_date":"2027-06-30","target_value":"1746040.00","status":"active","created_at":"2027-01-02T12:28:52.432395+03:00","updated_at":"2027-01-02T12:28:52.432395+03:00","service_types":[{"id":"729976ae-d1dc-412e-96f8-a5903933d351","code":"SIM_DISTRIBUTION","name":"SIM Distribution"}],"allocated_value":"0","unallocated_value":"1746040.00","allocated_percent":"0.00","unallocated_percent":"100.00","district_targets":[],"audit":{"created_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"},"updated_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"}}}
+2027-01-02 14:54:59,354 INFO [uvicorn.access] 127.0.0.1:58438 - "GET /api/v1/service-types?limit=200 HTTP/1.1" 200
+2027-01-02 14:54:59,367 INFO [uvicorn.access] 127.0.0.1:58462 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/periods HTTP/1.1" 200
+2027-01-02 14:54:59,384 INFO [uvicorn.access] 127.0.0.1:58440 - "GET /api/v1/service-type-targets?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:54:59,416 INFO [app.api.routes.service_type_targets] target detail: {"id":"c1759761-4e77-43a8-b2be-a66a848094e8","name":"Sim Card Distribution Nov-26 to Jun-27","start_date":"2026-11-01","end_date":"2027-06-30","target_value":"1746040.00","status":"active","created_at":"2027-01-02T12:28:52.432395+03:00","updated_at":"2027-01-02T12:28:52.432395+03:00","service_types":[{"id":"729976ae-d1dc-412e-96f8-a5903933d351","code":"SIM_DISTRIBUTION","name":"SIM Distribution"}],"allocated_value":"0","unallocated_value":"1746040.00","allocated_percent":"0.00","unallocated_percent":"100.00","district_targets":[],"audit":{"created_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"},"updated_by":{"id":"1cba7645-9524-44f6-a733-702ea18ac104","email":"simontamene.dev@gmail.com","full_name":"Simon Tamene"}}}
+2027-01-02 14:54:59,418 INFO [uvicorn.access] 127.0.0.1:58454 - "GET /api/v1/service-type-targets?skip=0&limit=200&status=active HTTP/1.1" 200
+2027-01-02 14:54:59,422 INFO [uvicorn.access] 127.0.0.1:58476 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8 HTTP/1.1" 200
+2027-01-02 14:54:59,439 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:54:59,439 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:54:59,451 INFO [uvicorn.access] 127.0.0.1:58488 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/performance?metric=amount HTTP/1.1" 200
+2027-01-02 14:55:25,200 INFO [uvicorn.access] 127.0.0.1:48332 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:55:25,312 INFO [uvicorn.access] 127.0.0.1:48292 - "GET /api/v1/crm/scoring-config HTTP/1.1" 200
+2027-01-02 14:55:25,324 INFO [uvicorn.access] 127.0.0.1:48326 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:55:25,325 INFO [uvicorn.access] 127.0.0.1:48318 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:55:25,392 INFO [uvicorn.access] 127.0.0.1:48308 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:55:25,445 INFO [uvicorn.access] 127.0.0.1:48332 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:55:25,489 INFO [uvicorn.access] 127.0.0.1:48318 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:55:27,833 INFO [uvicorn.access] 127.0.0.1:48318 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:55:50,216 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:55:50,216 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:55:50,248 INFO [uvicorn.access] 127.0.0.1:44422 - "GET /api/v1/service-type-targets?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:55:50,266 INFO [uvicorn.access] 127.0.0.1:44408 - "GET /api/v1/service-types?limit=200 HTTP/1.1" 200
+2027-01-02 14:55:50,278 INFO [uvicorn.access] 127.0.0.1:44436 - "GET /api/v1/service-type-targets?skip=0&limit=200&status=active HTTP/1.1" 200
+2027-01-02 14:55:50,293 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:55:50,293 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:55:50,301 INFO [uvicorn.access] 127.0.0.1:44444 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/performance?metric=amount HTTP/1.1" 200
+2027-01-02 14:56:00,129 INFO [uvicorn.access] 127.0.0.1:48846 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:56:00,150 INFO [uvicorn.access] 127.0.0.1:48840 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:56:00,171 INFO [uvicorn.access] 127.0.0.1:48826 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:56:00,195 INFO [uvicorn.access] 127.0.0.1:48850 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:56:00,249 INFO [uvicorn.access] 127.0.0.1:48874 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:56:01,401 INFO [uvicorn.access] 127.0.0.1:48874 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:56:01,403 INFO [uvicorn.access] 127.0.0.1:48850 - "OPTIONS /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:56:01,419 INFO [uvicorn.access] 127.0.0.1:48850 - "OPTIONS /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:56:01,562 INFO [uvicorn.access] 127.0.0.1:48850 - "GET /api/v1/fsps?limit=200 HTTP/1.1" 200
+2027-01-02 14:56:01,578 INFO [uvicorn.access] 127.0.0.1:48886 - "GET /api/v1/analytics/transactions/summary?date_from=2026-12-04&date_to=2027-01-02 HTTP/1.1" 200
+2027-01-02 14:56:01,580 INFO [uvicorn.access] 127.0.0.1:48846 - "GET /api/v1/data/transactions?date_from=2026-12-04&date_to=2027-01-02&skip=0&limit=20&sort=txn_date&order=desc HTTP/1.1" 200
+2027-01-02 14:56:02,866 INFO [uvicorn.access] 127.0.0.1:48846 - "OPTIONS /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:56:02,898 INFO [uvicorn.access] 127.0.0.1:48886 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:56:32,898 INFO [uvicorn.access] 127.0.0.1:60078 - "OPTIONS /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:56:32,932 INFO [uvicorn.access] 127.0.0.1:60084 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:57:01,232 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:57:01,232 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:57:01,287 INFO [uvicorn.access] 127.0.0.1:58050 - "GET /api/v1/service-types?limit=200 HTTP/1.1" 200
+2027-01-02 14:57:01,318 INFO [uvicorn.access] 127.0.0.1:58054 - "GET /api/v1/service-type-targets?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:57:01,328 INFO [uvicorn.access] 127.0.0.1:58060 - "GET /api/v1/service-type-targets?skip=0&limit=200&status=active HTTP/1.1" 200
+2027-01-02 14:57:01,362 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:57:01,362 WARNING [uvicorn.error] Target c1759761-4e77-43a8-b2be-a66a848094e8 (2026-11-01 to 2027-06-30): no transactions matched. Wanted service types ['sim distribution'] with status COMPLETED. Transactions in that range are (service_type, status, rows): []
+2027-01-02 14:57:01,365 INFO [uvicorn.access] 127.0.0.1:58076 - "GET /api/v1/service-type-targets/c1759761-4e77-43a8-b2be-a66a848094e8/performance?metric=amount HTTP/1.1" 200
+2027-01-02 14:57:11,090 INFO [uvicorn.access] 127.0.0.1:38270 - "GET /api/v1/crm/owners?limit=200 HTTP/1.1" 200
+2027-01-02 14:57:11,129 INFO [uvicorn.access] 127.0.0.1:38262 - "GET /api/v1/crm/use-cases?limit=200 HTTP/1.1" 200
+2027-01-02 14:57:11,181 INFO [uvicorn.access] 127.0.0.1:38248 - "GET /api/v1/crm/organizations?skip=0&limit=200 HTTP/1.1" 200
+2027-01-02 14:57:11,219 INFO [uvicorn.access] 127.0.0.1:38272 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:57:11,316 INFO [uvicorn.access] 127.0.0.1:38292 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:57:15,506 INFO [uvicorn.access] 127.0.0.1:38292 - "GET /api/v1/crm/audit-logs?page=1&page_size=25 HTTP/1.1" 200
+2027-01-02 14:57:18,825 INFO [uvicorn.access] 127.0.0.1:38292 - "OPTIONS /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:57:18,903 INFO [uvicorn.access] 127.0.0.1:44466 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:57:32,119 INFO [uvicorn.access] 127.0.0.1:33956 - "OPTIONS /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:57:32,120 INFO [uvicorn.access] 127.0.0.1:33966 - "OPTIONS /api/v1/dashboard/summary?currency=ETB HTTP/1.1" 200
+2027-01-02 14:57:32,170 INFO [uvicorn.access] 127.0.0.1:33942 - "GET /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:57:32,190 INFO [uvicorn.access] 127.0.0.1:33974 - "GET /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:57:32,285 INFO [uvicorn.access] 127.0.0.1:33956 - "GET /api/v1/dashboard/summary?currency=ETB HTTP/1.1" 200
+2027-01-02 14:58:19,117 INFO [uvicorn.access] 127.0.0.1:47452 - "OPTIONS /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:58:19,152 INFO [uvicorn.access] 127.0.0.1:47462 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:58:19,929 INFO [uvicorn.access] 127.0.0.1:47462 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:58:19,960 INFO [uvicorn.access] 127.0.0.1:47452 - "GET /api/v1/dashboard/overview?top=10 HTTP/1.1" 200
+2027-01-02 14:58:32,914 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:58:32,915 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:58:32,946 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:58:32,946 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:58:32,950 INFO [uvicorn.access] 127.0.0.1:59294 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:58:32,957 INFO [uvicorn.access] 127.0.0.1:59300 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:58:34,925 INFO [uvicorn.access] 127.0.0.1:56414 - "OPTIONS /api/v1/branches?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:58:34,926 INFO [uvicorn.access] 127.0.0.1:56428 - "OPTIONS /api/v1/branches?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 14:58:35,013 INFO [uvicorn.access] 127.0.0.1:59294 - "GET /api/v1/tenants?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:58:35,028 INFO [uvicorn.access] 127.0.0.1:59300 - "GET /api/v1/regions?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:58:35,062 INFO [uvicorn.access] 127.0.0.1:56414 - "GET /api/v1/branches?page=1&page_size=10 HTTP/1.1" 200
+2027-01-02 14:58:35,081 INFO [uvicorn.access] 127.0.0.1:56430 - "GET /api/v1/branches?page_size=200&sort=name HTTP/1.1" 200
+2027-01-02 14:58:41,636 INFO [uvicorn.access] 127.0.0.1:56436 - "OPTIONS /api/v1/agents?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:58:41,637 INFO [uvicorn.access] 127.0.0.1:56448 - "OPTIONS /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:58:41,638 INFO [uvicorn.access] 127.0.0.1:56458 - "OPTIONS /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:58:41,644 INFO [uvicorn.access] 127.0.0.1:56436 - "OPTIONS /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:58:41,644 INFO [uvicorn.access] 127.0.0.1:56484 - "OPTIONS /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:58:41,690 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:58:41,730 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:58:41,739 INFO [uvicorn.access] 127.0.0.1:56484 - "GET /api/v1/districts?limit=200 HTTP/1.1" 200
+2027-01-02 14:58:41,776 INFO [uvicorn.access] 127.0.0.1:56458 - "GET /api/v1/agents?skip=0&limit=11 HTTP/1.1" 200
+2027-01-02 14:58:41,831 INFO [uvicorn.access] 127.0.0.1:56436 - "GET /api/v1/branches?page_size=1000 HTTP/1.1" 200
+2027-01-02 14:59:06,576 INFO [uvicorn.access] 127.0.0.1:46870 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:59:06,577 INFO [uvicorn.access] 127.0.0.1:46874 - "OPTIONS /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:59:06,690 INFO [uvicorn.access] 127.0.0.1:46874 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:59:18,827 INFO [uvicorn.access] 127.0.0.1:53824 - "GET /api/v1/auth/me HTTP/1.1" 200
+2027-01-02 14:59:18,967 INFO [uvicorn.access] 127.0.0.1:53824 - "GET /api/v1/dashboard/overview?date_from=2026-12-04&date_to=2027-01-02&top=10 HTTP/1.1" 200
+2027-01-02 14:59:22,598 INFO [uvicorn.access] 127.0.0.1:53824 - "OPTIONS /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
+2027-01-02 14:59:22,600 INFO [uvicorn.access] 127.0.0.1:53828 - "OPTIONS /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:59:22,629 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:59:22,637 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:59:22,675 INFO [app.api.routes.districts] list_districts skip=0 limit=200 q=None sort=None
+2027-01-02 14:59:22,678 INFO [app.api.routes.districts] list_districts skip=0 limit=11 q=None sort=None
+2027-01-02 14:59:22,684 INFO [uvicorn.access] 127.0.0.1:53828 - "GET /api/v1/districts?limit=200&parents_only=true HTTP/1.1" 200
+2027-01-02 14:59:22,686 INFO [uvicorn.access] 127.0.0.1:53852 - "GET /api/v1/districts?skip=0&limit=11&parents_only=true HTTP/1.1" 200
